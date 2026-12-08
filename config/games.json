@@ -1,0 +1,110 @@
+{
+  "c:\\program files (x86)\\steam\\steamapps\\common\\sephiria\\sephiria.exe": {
+    "name": "세피리아",
+    "appid": 2436940
+  },
+  "c:\\program files\\bluestacks_nxt\\hd-player.exe": {
+    "name": "스텔라 커넥트",
+    "appid": null
+  },
+  "c:\\windows\\explorer.exe": {
+    "name": "Desktop Explorer",
+    "appid": 2527160,
+    "history": [
+      {
+        "name": "Desktop Explorer",
+        "appid": 2527160
+      }
+    ],
+    "titles": {
+      "바탕 화면 - 파일 탐색기": {
+        "name": "Desktop Explorer",
+        "appid": 2527160
+      }
+    }
+  },
+  "android:com.aftertime.sos.raise": {
+    "name": "raise",
+    "appid": null,
+    "history": [
+      {
+        "name": "raise",
+        "appid": null
+      }
+    ],
+    "titles": {
+      "폰 화면": {
+        "name": "raise",
+        "appid": null
+      }
+    }
+  },
+  "c:\\program files\\windowsapps\\claude_18.19841.1.0_x64__pzs8sxrjxfjjc\\app\\claude.exe": {
+    "name": "Meet Claude",
+    "appid": 4437280,
+    "history": [
+      {
+        "name": "Meet Claude",
+        "appid": 4437280
+      }
+    ],
+    "titles": {
+      "Claude": {
+        "name": "Meet Claude",
+        "appid": 4437280
+      }
+    }
+  },
+  "android:com.game2gather.mgr": {
+    "name": "무림소녀 키우기: 리바이브",
+    "appid": null,
+    "history": [
+      {
+        "name": "무림소녀 키우기: 리바이브",
+        "appid": null
+      }
+    ],
+    "titles": {
+      "폰 화면": {
+        "name": "무림소녀 키우기: 리바이브",
+        "appid": null
+      }
+    }
+  },
+  "c:\\program files (x86)\\steam\\steamapps\\common\\slotbound demo\\slotbound.exe": {
+    "name": "Slotbound",
+    "appid": null,
+    "history": [
+      {
+        "name": "Slotbound",
+        "appid": null
+      },
+      {
+        "name": "Slotbound Demo",
+        "appid": 4906570
+      }
+    ],
+    "titles": {
+      "SlotBound": {
+        "name": "Slotbound",
+        "appid": null
+      }
+    }
+  },
+  "android:com.byabyak.soda": {
+    "name": "소다전설",
+    "appid": null,
+    "history": [
+      {
+        "name": "소다전설",
+        "appid": null
+      }
+    ],
+    "titles": {
+      "폰 화면": {
+        "name": "소다전설",
+        "appid": null
+      }
+    }
+  }
+}

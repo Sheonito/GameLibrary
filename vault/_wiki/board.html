@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>보드 뷰 - 게임 도서관</title><link rel="stylesheet" href="wiki.css?v=ce133ddeff"></head>
+<body>
+<header class="hdr"><a class="logo" href="index.html"><span class="ms" aria-hidden="true">sports_esports</span><span class="t">게임 도서관</span></a><nav><a href="index.html" class=""><span class="ms" aria-hidden="true">videogame_asset</span><span class="t">최근 게임</span></a><a href="gallery.html" class=""><span class="ms" aria-hidden="true">photo_library</span><span class="t">갤러리</span></a><a href="graph.html" class=""><span class="ms" aria-hidden="true">hub</span><span class="t">그래프</span></a><span class="more"><a href="#" data-more><span class="ms" aria-hidden="true">expand_more</span><span class="t">더 보기</span></a><span class="dd" hidden><a href="board.html"><span class="ms" aria-hidden="true">view_kanban</span>보드 뷰</a><a href="keywords.html"><span class="ms" aria-hidden="true">sell</span>키워드</a><a href="gallery.html#inbox"><span class="ms" aria-hidden="true">inbox</span>미분류함</a></span></span></nav>
+<span class="sp"></span><button class="iconbtn" id="rnd" title="랜덤 문서"><span class="ms" aria-hidden="true">casino</span></button>
+<label class="search"><span class="ms" aria-hidden="true">search</span><input id="q" placeholder="검색" autocomplete="off" aria-label="게임, 키워드 검색"><div id="sug" hidden></div></label>
+<button class="iconbtn" data-claude title="Claude에게 요청"><span class="ms" aria-hidden="true">auto_awesome</span></button></header>
+<div class="body board"><article class="paper"><div class="dhead"><h1 id="bt">보드 뷰</h1><div class="acts"><a class="on" id="bvt" href="index.html" aria-pressed="true" title="다시 누르면 게임 문서로 돌아가요"><span class="ms" aria-hidden="true">view_kanban</span><span>보드 뷰</span></a><button class="live-only" data-act="organize" hidden title="Claude가 미분류 캡처를 나누고, 비어 있는 장르·개요·다른 게임과의 차이를 채워요"><span class="ms" aria-hidden="true">inbox</span><span>분류</span></button><button data-claude><span class="ms" aria-hidden="true">auto_awesome</span><span>Claude</span></button><button class="live-only" data-act="history" hidden><span class="ms" aria-hidden="true">history</span><span>역사</span></button></div></div><div id="board"><div class="zero">불러오는 중…</div></div></article></div>
+<div id="pop" hidden></div><div id="lb"><img alt=""><video controls playsinline></video></div>
+<script type="application/json" id="pageinfo">{"type": "board", "title": "보드 뷰"}</script>
+<script src="site.js"></script><script src="wiki.js?v=ce133ddeff"></script><script src="app.js?v=ce133ddeff"></script>
+<script>
+(async()=>{
+const root=document.getElementById('board');const live=await GL.ready;const h=GL.h;
+if(!live){root.innerHTML=`<div class="notice">보드 뷰는 바탕 화면의 <b>게임 도서관 위키</b>로 열었을 때 쓸 수 있어요. (지금은 파일로 열린 읽기 전용 위키예요)</div>`;return;}
+const qs=new URLSearchParams(location.search);let games=[];let game='';let B=null;let poll=null;
+try{games=(await GL.api('/api/games')).games;}catch(e){root.innerHTML=`<div class="notice">${h(e.message)}</div>`;return;}
+if(!games.length){root.innerHTML='<div class="notice empty">아직 게임이 없습니다. 게임을 하면서 캡처를 남겨 보세요.</div>';return;}
+game=qs.get('game')||localStorage.getItem('gl_game')||'';if(!games.find(g=>g.name===game))game=games[0].name;
+GL.page={type:'board',game,title:'보드 뷰'};
+async function load(){B=await GL.board(game);
+ document.getElementById('bt').textContent=game;document.getElementById('bvt').href=B.page;document.title=game+' 보드 뷰 - '+document.title.split(' - ').pop();
+ render();}
+function card(c){return `<div class="card${c.memo?' memo':''}" draggable="true" data-id="${h(c.id)}"><div class="cv" style="background-image:url('${c.img}')">`
+ +(c.clip?'<span class="p">▶ 영상</span>':'')+`</div><div class="cb"><div class="ct">${c.comment?h(c.comment):'<span class="zero">(의견 없음)</span>'}</div>`
+ +`<div class="pills">${c.area?`<span class="pill">${h(c.area)}</span>`:''}${c.concepts.map(x=>`<span class="pill c">#${h(x)}</span>`).join('')}`
+ +(c.section!=='미분류'&&(c.section_by==='user'||c.section_by==='manual')?'<span class="pill">직접 분류</span>':'')+`</div></div></div>`;}
+function render(){const inbox=B.caps.filter(c=>c.section==='미분류').length;
+ root.innerHTML=`<div class="bd-top"><select id="bg" title="다른 게임 보기">${games.map(g=>`<option ${g.name===game?'selected':''} value="${h(g.name)}">${h(g.name)}</option>`).join('')}</select>
+ <span class="sp"></span><span class="st" id="ost">${inbox?`<a href="gallery.html#inbox" title="미분류함에서 보기">미분류 ${inbox}건</a>`:'모두 분류됨'}</span></div>
+ <div class="rv"><div class="sc"><b>점수</b><div class="v"><button data-d="-0.5" title="0.5 내리기">−</button><span id="scv">${B.score??'–'}</span><button data-d="0.5" title="0.5 올리기">+</button></div></div>
+ <div class="sm"><b>요약 평가</b><textarea id="smv" placeholder="이 게임을 한두 문단으로 평가해 주세요">${h(B.summary)}</textarea></div>
+ <button class="btn" id="rvs">저장</button></div>
+ <div class="cols">${B.sections.filter(s=>s!=='미분류').map(s=>{const cs=B.caps.filter(c=>c.section===s);
+  return `<div class="col" data-s="${h(s)}"><div class="col-h"><i style="background:${GL.SC[s]}"></i>${h(s)}<span class="n">${cs.length}</span></div>`
+  +(cs.map(card).join('')||'<div class="drop">여기로 끌어다 놓기</div>')+'</div>';}).join('')}</div>`;
+ root.querySelector('#bg').onchange=e=>{game=e.target.value;localStorage.setItem('gl_game',game);GL.page.game=game;
+  history.replaceState(null,'','?game='+encodeURIComponent(game));load();};
+ let score=B.score;root.querySelectorAll('.sc button').forEach(b=>b.onclick=()=>{score=Math.max(0,Math.min(10,(score??5)+(+b.dataset.d)));
+  root.querySelector('#scv').textContent=score;});
+ root.querySelector('#rvs').onclick=async()=>{try{await GL.api('/api/review',{game,score,summary:root.querySelector('#smv').value});GL.toast('점수·요약 평가를 저장했어요');}
+  catch(e){GL.toast(e.message);}};
+ if(B.organize.running)root.querySelector('#ost').innerHTML='<span class="dots">Claude가 분류하는 중 (보통 30초~1분)</span>';
+ root.querySelectorAll('.card').forEach(el=>{
+  el.onclick=()=>GL.openCap(game,el.dataset.id,()=>{render();});
+  el.oncontextmenu=e=>{e.preventDefault();const c=B.caps.find(x=>x.id===el.dataset.id);if(!c)return;
+   GL.blockMenu(e.clientX,e.clientY,{sec:c.section,zoom:null,
+    move:async s=>{const old=c.section,oldBy=c.section_by;c.section=s;c.section_by='user';render();
+     try{const r=await GL.api('/api/capture',{game,id:c.id,section:s});Object.assign(c,r.cap);render();}catch(err){c.section=old;render();throw err;}
+     GL.undo(`"${GL.short(c.comment)}"을 ${s}${GL.ro(s)} 옮겼어요`,async()=>{const r=await GL.api('/api/capture',{game,id:c.id,section:old,by:oldBy});Object.assign(c,r.cap);render();});},
+    edit:()=>GL.openCap(game,c.id,()=>render()),detail:()=>GL.openCap(game,c.id,()=>render()),
+    trash:async()=>{await GL.api('/api/capture/trash',{game,id:c.id});B.caps=B.caps.filter(x=>x!==c);render();
+     GL.undo(`"${GL.short(c.comment)}"을 휴지통으로 옮겼어요`,async()=>{await GL.api('/api/capture/restore',{game,id:c.id});await load();});}});};
+  el.ondragstart=e=>{e.dataTransfer.setData('text/plain',el.dataset.id);e.dataTransfer.effectAllowed='move';el.classList.add('drag');};
+  el.ondragend=()=>el.classList.remove('drag');});
+ root.querySelectorAll('.col').forEach(col=>{
+  col.ondragover=e=>{e.preventDefault();col.classList.add('over');};col.ondragleave=()=>col.classList.remove('over');
+  col.ondrop=async e=>{e.preventDefault();col.classList.remove('over');const id=e.dataTransfer.getData('text/plain');
+   const c=B.caps.find(x=>x.id===id);const s=col.dataset.s;if(!c||c.section===s)return;
+   const old=c.section;c.section=s;c.section_by='user';render();
+   try{const r=await GL.api('/api/capture',{game,id,section:s});Object.assign(c,r.cap);render();}
+   catch(err){c.section=old;render();GL.toast(err.message);}};});}
+await load();
+})();
+</script>
+</body></html>

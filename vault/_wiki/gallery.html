@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>갤러리 - 게임 도서관</title><link rel="stylesheet" href="wiki.css?v=ce133ddeff"></head>
+<body>
+<header class="hdr"><a class="logo" href="index.html"><span class="ms" aria-hidden="true">sports_esports</span><span class="t">게임 도서관</span></a><nav><a href="index.html" class=""><span class="ms" aria-hidden="true">videogame_asset</span><span class="t">최근 게임</span></a><a href="gallery.html" class="on"><span class="ms" aria-hidden="true">photo_library</span><span class="t">갤러리</span></a><a href="graph.html" class=""><span class="ms" aria-hidden="true">hub</span><span class="t">그래프</span></a><span class="more"><a href="#" data-more><span class="ms" aria-hidden="true">expand_more</span><span class="t">더 보기</span></a><span class="dd" hidden><a href="board.html"><span class="ms" aria-hidden="true">view_kanban</span>보드 뷰</a><a href="keywords.html"><span class="ms" aria-hidden="true">sell</span>키워드</a><a href="gallery.html#inbox"><span class="ms" aria-hidden="true">inbox</span>미분류함</a></span></span></nav>
+<span class="sp"></span><button class="iconbtn" id="rnd" title="랜덤 문서"><span class="ms" aria-hidden="true">casino</span></button>
+<label class="search"><span class="ms" aria-hidden="true">search</span><input id="q" placeholder="검색" autocomplete="off" aria-label="게임, 키워드 검색"><div id="sug" hidden></div></label>
+<button class="iconbtn" data-claude title="Claude에게 요청"><span class="ms" aria-hidden="true">auto_awesome</span></button></header>
+<div class="body wide"><article class="paper"><div class="g-head"><h1>갤러리</h1><span class="meta" id="gmeta"></span></div><div class="g-tools"><input id="fq" type="search" aria-label="검색"><select id="gsort" data-for="games" aria-label="정렬"><option value="recent">최근 플레이 순</option><option value="caps">캡처 많은 순</option><option value="score">점수 높은 순</option><option value="name">이름 순</option></select><select id="fg" data-for="caps" hidden aria-label="게임"><option value="">모든 게임</option><option>무림소녀 키우기 리바이브</option><option>세피리아</option></select><select id="fc" data-for="caps" hidden aria-label="키워드"><option value="">모든 키워드</option><option>성장 동기부여</option><option>시각적 변화</option><option>초반 난이도</option></select><span class="seg" role="group" aria-label="보기"><button data-v="games" aria-pressed="true">게임별</button><button data-v="caps" aria-pressed="false" title="캡처 한 장씩 보기 (미분류함 · 키워드로 찾기)">캡처별</button></span></div><div class="chips" data-for="caps" hidden><button class="chip" data-sec="">전체</button><button class="chip" data-sec="훅">훅</button><button class="chip" data-sec="핵심 재미">핵심 재미</button><button class="chip" data-sec="차별점">차별점</button><button class="chip" data-sec="장점">장점</button><button class="chip" data-sec="아쉬운 점">아쉬운 점</button><button class="chip" data-sec="미분류">미분류</button></div><div class="ggrid gks" id="games" data-for="games"><div class="gk" data-g="무림소녀 키우기 리바이브" data-t="1796365992" data-caps="3" data-score="3" data-q="무림소녀 키우기 리바이브 무림소녀 키우기: 리바이브 키우기, 방치형"><a class="gl" href="%EB%AC%B4%EB%A6%BC%EC%86%8C%EB%85%80%20%ED%82%A4%EC%9A%B0%EA%B8%B0%20%EB%A6%AC%EB%B0%94%EC%9D%B4%EB%B8%8C.html"><div class="clg"><div class="i"><img loading="lazy" src="thumbs/a0e4562ec3489f99344b.jpg" alt=""></div><div class="i"><img loading="lazy" src="thumbs/3668382f5c0a676e87d8.jpg" alt=""></div><div class="i"><img loading="lazy" src="thumbs/2b129593e5af49b35ce4.jpg" alt=""></div></div><div class="cb"><div class="t"><b>무림소녀 키우기: 리바이브</b><span class="sc">3</span></div><div class="g">키우기, 방치형</div><div class="dist" aria-hidden="true"><i style="width:100.0%;background:#e5534b" title="아쉬운 점 3"></i></div><div class="c"><span>캡처 3</span><span>12월 4일</span></div></div></a><button class="more live-only" hidden aria-label="무림소녀 키우기 리바이브 메뉴" aria-haspopup="menu" title="메뉴">⋯</button></div><div class="gk" data-g="세피리아" data-t="1796351442" data-caps="0" data-score="" data-q="세피리아 세피리아 액션, 어드벤처, 인디, rpg"><a class="gl" href="%EC%84%B8%ED%94%BC%EB%A6%AC%EC%95%84.html"><div class="clg one"><div class="i"><img loading="lazy" src="../Games/%EC%84%B8%ED%94%BC%EB%A6%AC%EC%95%84/cover.jpg" alt=""><span class="tag">캡처 없음</span></div></div><div class="cb"><div class="t"><b>세피리아</b><span class="sc no">점수 없음</span></div><div class="g">액션, 어드벤처, 인디, RPG</div><div class="dist" aria-hidden="true"></div><div class="c"><span>캡처 0</span><span>12월 4일</span></div></div></a><button class="more live-only" hidden aria-label="세피리아 메뉴" aria-haspopup="menu" title="메뉴">⋯</button></div></div><div class="notice empty" id="gnone" hidden>찾는 게임이 없어요.</div><div class="grid" id="grid" data-for="caps" hidden></div><script type="application/json" id="data">[{"id": "20261204-150800", "game": "무림소녀 키우기 리바이브", "page": "%EB%AC%B4%EB%A6%BC%EC%86%8C%EB%85%80%20%ED%82%A4%EC%9A%B0%EA%B8%B0%20%EB%A6%AC%EB%B0%94%EC%9D%B4%EB%B8%8C.html", "section": "아쉬운 점", "area": "시스템/경제/BM", "img": "thumbs/a0e4562ec3489f99344b.jpg", "full": "../Games/%EB%AC%B4%EB%A6%BC%EC%86%8C%EB%85%80%20%ED%82%A4%EC%9A%B0%EA%B8%B0%20%EB%A6%AC%EB%B0%94%EC%9D%B4%EB%B8%8C/captures/media/20261204-150800-marked.png", "clip": "", "secs": "", "comment": "장비나 무기를 뽑아도 외형이 바뀌지 않음. 그랑사가 키우기를 보면 계속 외형이 이쁜 걸 뽑게 하고 도파민을 연속으로 넣어주는데 이 게임은 도전과제만 연속으로 있고 전혀 도파민을 넣어주지 않음. 그렇다고 레벨디자인으로 몰입을 주는 것도 아님", "concepts": ["시각적 변화", "성장 동기부여"], "when": "2026-12-04 15:08", "cpages": {"시각적 변화": "%ED%82%A4%EC%9B%8C%EB%93%9C_%EC%8B%9C%EA%B0%81%EC%A0%81%20%EB%B3%80%ED%99%94.html", "성장 동기부여": "%ED%82%A4%EC%9B%8C%EB%93%9C_%EC%84%B1%EC%9E%A5%20%EB%8F%99%EA%B8%B0%EB%B6%80%EC%97%AC.html"}}, {"id": "20261204-150642", "game": "무림소녀 키우기 리바이브", "page": "%EB%AC%B4%EB%A6%BC%EC%86%8C%EB%85%80%20%ED%82%A4%EC%9A%B0%EA%B8%B0%20%EB%A6%AC%EB%B0%94%EC%9D%B4%EB%B8%8C.html", "section": "아쉬운 점", "area": "레벨/전투/조작감", "img": "thumbs/3668382f5c0a676e87d8.jpg", "full": "../Games/%EB%AC%B4%EB%A6%BC%EC%86%8C%EB%85%80%20%ED%82%A4%EC%9A%B0%EA%B8%B0%20%EB%A6%AC%EB%B0%94%EC%9D%B4%EB%B8%8C/captures/media/20261204-150642-marked.png", "clip": "", "secs": "", "comment": "레벨디자인이 처음부터 쉽기 때문에 강화와 스킬 습득이 몰입에 도움이 되지 않음", "concepts": ["초반 난이도", "성장 동기부여"], "when": "2026-12-04 15:06", "cpages": {"초반 난이도": "%ED%82%A4%EC%9B%8C%EB%93%9C_%EC%B4%88%EB%B0%98%20%EB%82%9C%EC%9D%B4%EB%8F%84.html", "성장 동기부여": "%ED%82%A4%EC%9B%8C%EB%93%9C_%EC%84%B1%EC%9E%A5%20%EB%8F%99%EA%B8%B0%EB%B6%80%EC%97%AC.html"}}, {"id": "20261204-150423", "game": "무림소녀 키우기 리바이브", "page": "%EB%AC%B4%EB%A6%BC%EC%86%8C%EB%85%80%20%ED%82%A4%EC%9A%B0%EA%B8%B0%20%EB%A6%AC%EB%B0%94%EC%9D%B4%EB%B8%8C.html", "section": "아쉬운 점", "area": "아트/사운드", "img": "thumbs/2b129593e5af49b35ce4.jpg", "full": "../Games/%EB%AC%B4%EB%A6%BC%EC%86%8C%EB%85%80%20%ED%82%A4%EC%9A%B0%EA%B8%B0%20%EB%A6%AC%EB%B0%94%EC%9D%B4%EB%B8%8C/captures/media/20261204-150423-marked.png", "clip": "", "secs": "", "comment": "특별히 다를 거 없는 뷰에 그래픽. 동기부여가 너무 부족하다.", "concepts": ["성장 동기부여", "시각적 변화"], "when": "2026-12-04 15:04", "cpages": {"성장 동기부여": "%ED%82%A4%EC%9B%8C%EB%93%9C_%EC%84%B1%EC%9E%A5%20%EB%8F%99%EA%B8%B0%EB%B6%80%EC%97%AC.html", "시각적 변화": "%ED%82%A4%EC%9B%8C%EB%93%9C_%EC%8B%9C%EA%B0%81%EC%A0%81%20%EB%B3%80%ED%99%94.html"}}]</script></article></div>
+<div id="pop" hidden></div><div id="lb"><img alt=""><video controls playsinline></video></div>
+<script type="application/json" id="pageinfo">{"type": "gallery", "title": "갤러리"}</script>
+<script src="site.js"></script><script src="wiki.js?v=ce133ddeff"></script><script src="app.js?v=ce133ddeff"></script>
+<script>
+(()=>{
+const D=JSON.parse(document.getElementById('data').textContent);const $=id=>document.getElementById(id);const esc=window.esc;
+const SC={'미분류':'#9aa0a6','훅':'#f29c38','핵심 재미':'#00a495','차별점':'#8e6cd8','장점':'#3b82f6','아쉬운 점':'#e5534b'};
+const S={q:'',game:'',sec:'',clip:false,concept:''};let view='games',gq='';
+const store={get:k=>{try{return localStorage.getItem(k);}catch(e){return null;}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}}};
+function readHash(){const h=decodeURIComponent(location.hash.slice(1));Object.assign(S,{q:'',game:'',sec:'',clip:false,concept:''});
+ view=h?'caps':'games';
+ if(h==='inbox')S.sec='미분류';else if(h==='clip')S.clip=true;
+ else if(h&&h!=='caps')h.split('&').forEach(kv=>{const i=kv.indexOf('=');if(i<0)return;const k=kv.slice(0,i),v=kv.slice(i+1);if(k in S)S[k]=(k==='clip')?v==='1':v;});}
+function writeHash(){if(view==='games'){history.replaceState(null,'',location.pathname+location.search);return;}
+ const p=[];for(const k in S){const v=S[k];if(v===true)p.push(k+'=1');else if(v)p.push(k+'='+encodeURIComponent(v));}
+ history.replaceState(null,'','#'+(p.length?p.join('&'):'caps'));}
+function sync(){document.querySelectorAll('[data-for]').forEach(el=>el.hidden=el.dataset.for!==view);
+ document.querySelectorAll('.seg [data-v]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===view)));
+ $('fq').value=view==='caps'?S.q:gq;$('fq').placeholder=view==='caps'?'의견 · 게임 · 영역 · 키워드 검색':'게임 이름 · 장르 검색';
+ $('fg').value=S.game;$('fc').value=S.concept;
+ document.querySelectorAll('.chip[data-sec]').forEach(c=>c.classList.toggle('on',c.dataset.sec===S.sec));}
+const games=$('games');const total=()=>games?games.querySelectorAll('.gk').length:0;
+function renderGames(){if(!games){$('gmeta').textContent=`캡처 ${D.length}장`;return;}
+ const q=gq.trim().toLowerCase(),s=$('gsort').value;const cards=[...games.querySelectorAll('.gk')];let shown=0;
+ cards.forEach(c=>{c.hidden=!!q&&!c.dataset.q.includes(q);if(!c.hidden)shown++;});
+ const num=(c,k)=>c.dataset[k]===''?-1:+c.dataset[k];
+ cards.sort(s==='caps'?(a,b)=>num(b,'caps')-num(a,'caps'):s==='score'?(a,b)=>num(b,'score')-num(a,'score')
+  :s==='name'?(a,b)=>a.dataset.g.localeCompare(b.dataset.g,'ko'):(a,b)=>num(b,'t')-num(a,'t')).forEach(c=>games.append(c));
+ $('gnone').hidden=view!=='games'||shown>0||!total();
+ const names=new Set([...games.querySelectorAll('.gk')].map(c=>c.dataset.g));
+ $('gmeta').textContent=`게임 ${total()}개 · 캡처 ${D.filter(c=>names.has(c.game)).length}장`;}
+function renderCaps(){const words=S.q.toLowerCase().split(/\s+/).filter(Boolean);
+ const list=D.filter(c=>(!S.game||c.game===S.game)&&(!S.sec||c.section===S.sec)&&(!S.clip||c.clip)&&(!S.concept||c.concepts.includes(S.concept))
+  &&words.every(w=>(c.comment+' '+c.game+' '+c.area+' '+c.section+' '+c.concepts.join(' ')).toLowerCase().includes(w)));
+ $('gmeta').textContent=list.length===D.length?`캡처 ${D.length}장`:`캡처 ${list.length}장 / 전체 ${D.length}장`;
+ const live=window.GL&&GL.live;
+ $('grid').innerHTML=list.map(c=>`<div class="gcard"><div class="th"><img class="zoom" loading="lazy" src="${c.img}" data-full="${c.full}" ${c.clip?`data-clip="${c.clip}"`:''} alt="">`
+  +(c.clip?`<span class="p">▶ ${esc(c.secs||'')}초</span>`:'')+`</div>`
+  +`<div class="gb"><div class="gt"><a class="g" href="${c.page}" data-game="${esc(c.game)}">${esc(c.game)}</a><span class="s" style="background:${SC[c.section]}">${esc(c.section)}</span>`
+  +(c.area?`<span class="zero">${esc(c.area)}</span>`:'')+`</div>`
+  +`<div class="gc2">${c.comment?esc(c.comment):'<span class="zero">(의견 없음)</span>'}</div>`
+  +(c.concepts.length?`<div class="gt">${c.concepts.map(x=>`<a class="k" href="${c.cpages[x]}" data-kw="${esc(x)}">#${esc(x)}</a>`).join('')}</div>`:'')
+  +`<div class="gf">${esc(c.when)} · <a href="${c.page}#c${esc(c.id)}">게임 문서에서 보기</a>`
+  +(live?`<button class="lnk edit-cap" data-game="${esc(c.game)}" data-id="${esc(c.id)}">편집</button>`:'')+`</div></div></div>`).join('')
+  ||'<div class="notice empty">조건에 맞는 캡처가 없습니다.</div>';}
+function render(){sync();if(view==='games')renderGames();else renderCaps();}
+$('fq').addEventListener('input',e=>{if(view==='caps'){S.q=e.target.value;writeHash();renderCaps();}else{gq=e.target.value;renderGames();}});
+$('gsort').value=store.get('gl_gsort')||'recent';
+$('gsort').addEventListener('change',e=>{store.set('gl_gsort',e.target.value);renderGames();});
+$('fg').addEventListener('change',e=>{S.game=e.target.value;writeHash();render();});
+$('fc').addEventListener('change',e=>{S.concept=e.target.value;writeHash();render();});
+document.querySelectorAll('.chip[data-sec]').forEach(c=>c.addEventListener('click',()=>{S.sec=c.dataset.sec;writeHash();render();}));
+document.querySelectorAll('.seg [data-v]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.v;writeHash();render();}));
+window.addEventListener('hashchange',()=>{readHash();render();});
+document.addEventListener('gl:gone',()=>renderGames());
+readHash();render();
+if(window.GL)GL.ready.then(l=>{if(l&&view==='caps')renderCaps();});
+})();
+</script>
+</body></html>

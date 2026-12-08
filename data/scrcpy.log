@@ -1,0 +1,9 @@
+scrcpy 5.0.1 <https://github.com/Genymobile/scrcpy>
+INFO: ADB device found:
+INFO:     --> (tcpip)  adb-R5KL606W4EE-KjB0AU._adb-tls-connect._tcp            device  SM_S937N
+C:\Game Reference\scrcpy\scrcpy-server: 1 file pushed, 0 skipped. 5.8 MB/s (733930 bytes in 0.120s)
+[server] INFO: Device: [samsung] samsung SM-S937N (Android 17)
+INFO: Renderer: direct3d11
+INFO: Interop: d3d11va
+INFO: Video decoding: d3d11va
+INFO: Texture (D3D11VA): 752x1600

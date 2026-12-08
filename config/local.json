@@ -1,0 +1,10 @@
+﻿{
+    "obs":  {
+                "host":  "localhost",
+                "port":  4455,
+                "password":  "khdDQWDOAfSpH1BuBlV9VImfS1slf",
+                "exe":  "C:\\Program Files\\obs-studio\\bin\\64bit\\obs64.exe"
+            },
+    "ffmpeg":  "C:\\Users\\cjh07\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.1-full_build\\bin\\ffmpeg.exe",
+    "vault":  "C:\\Game Reference\\vault"
+}

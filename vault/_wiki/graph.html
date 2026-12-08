@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>그래프 - 게임 도서관</title><link rel="stylesheet" href="wiki.css?v=ce133ddeff"></head>
+<body>
+<header class="hdr"><a class="logo" href="index.html"><span class="ms" aria-hidden="true">sports_esports</span><span class="t">게임 도서관</span></a><nav><a href="index.html" class=""><span class="ms" aria-hidden="true">videogame_asset</span><span class="t">최근 게임</span></a><a href="gallery.html" class=""><span class="ms" aria-hidden="true">photo_library</span><span class="t">갤러리</span></a><a href="graph.html" class="on"><span class="ms" aria-hidden="true">hub</span><span class="t">그래프</span></a><span class="more"><a href="#" data-more><span class="ms" aria-hidden="true">expand_more</span><span class="t">더 보기</span></a><span class="dd" hidden><a href="board.html"><span class="ms" aria-hidden="true">view_kanban</span>보드 뷰</a><a href="keywords.html"><span class="ms" aria-hidden="true">sell</span>키워드</a><a href="gallery.html#inbox"><span class="ms" aria-hidden="true">inbox</span>미분류함</a></span></span></nav>
+<span class="sp"></span><button class="iconbtn" id="rnd" title="랜덤 문서"><span class="ms" aria-hidden="true">casino</span></button>
+<label class="search"><span class="ms" aria-hidden="true">search</span><input id="q" placeholder="검색" autocomplete="off" aria-label="게임, 키워드 검색"><div id="sug" hidden></div></label>
+<button class="iconbtn" data-claude title="Claude에게 요청"><span class="ms" aria-hidden="true">auto_awesome</span></button></header>
+<div class="body wide"><article class="paper"><div class="dhead"><h1>그래프</h1></div><div class="meta">게임 · 키워드 · 캡처가 어떻게 이어지는지 봅니다. 휠로 확대 · 끌어서 이동 · 누르면 그 문서로 가요.</div><div class="gr-bar"><label><input type="checkbox" id="gcap" checked>캡처 보기</label><label><input type="checkbox" id="gthumb" checked>확대하면 썸네일</label><span class="lg"><span><i style="background:var(--brand)"></i>게임</span><span><i style="background:var(--concept)"></i>키워드</span><span><i style="background:#9aa0a6"></i>미분류</span><span><i style="background:#f29c38"></i>훅</span><span><i style="background:#00a495"></i>핵심 재미</span><span><i style="background:#8e6cd8"></i>차별점</span><span><i style="background:#3b82f6"></i>장점</span><span><i style="background:#e5534b"></i>아쉬운 점</span></span><span class="z"><span class="zero" id="zt" style="font-size:12.5px"></span><button id="zo" title="축소"><span class="ms" aria-hidden="true">zoom_out</span></button><output id="zr">100%</output><button id="zi" title="확대"><span class="ms" aria-hidden="true">zoom_in</span></button><button id="zf" title="한눈에 보기"><span class="ms" aria-hidden="true">fit_screen</span></button></span></div><canvas id="gc" aria-label="게임·키워드·캡처 연결 그래프"></canvas><div class="notice empty" id="gempty" hidden>아직 그래프에 그릴 문서가 없어요.</div><div id="gtip" hidden></div><script type="application/json" id="gdata">{"nodes": [{"id": "g:무림소녀 키우기 리바이브", "type": "game", "label": "무림소녀 키우기 리바이브", "href": "%EB%AC%B4%EB%A6%BC%EC%86%8C%EB%85%80%20%ED%82%A4%EC%9A%B0%EA%B8%B0%20%EB%A6%AC%EB%B0%94%EC%9D%B4%EB%B8%8C.html", "tip": "게임 · 캡처 3개 · 점수 3"}, {"id": "c:무림소녀 키우기 리바이브/20261204-150423", "type": "cap", "label": "특별히 다를 거 없는 뷰에 그래픽. 동기부여가 너무 부족하다.", "sec": "아쉬운 점", "game": "g:무림소녀 키우기 리바이브", "gname": "무림소녀 키우기 리바이브", "img": "../Games/%EB%AC%B4%EB%A6%BC%EC%86%8C%EB%85%80%20%ED%82%A4%EC%9A%B0%EA%B8%B0%20%EB%A6%AC%EB%B0%94%EC%9D%B4%EB%B8%8C/captures/media/20261204-150423-marked.png", "href": "%EB%AC%B4%EB%A6%BC%EC%86%8C%EB%85%80%20%ED%82%A4%EC%9A%B0%EA%B8%B0%20%EB%A6%AC%EB%B0%94%EC%9D%B4%EB%B8%8C.html#c20261204-150423"}, {"id": "c:무림소녀 키우기 리바이브/20261204-150642", "type": "cap", "label": "레벨디자인이 처음부터 쉽기 때문에 강화와 스킬 습득이 몰입에 도움이 되…", "sec": "아쉬운 점", "game": "g:무림소녀 키우기 리바이브", "gname": "무림소녀 키우기 리바이브", "img": "../Games/%EB%AC%B4%EB%A6%BC%EC%86%8C%EB%85%80%20%ED%82%A4%EC%9A%B0%EA%B8%B0%20%EB%A6%AC%EB%B0%94%EC%9D%B4%EB%B8%8C/captures/media/20261204-150642-marked.png", "href": "%EB%AC%B4%EB%A6%BC%EC%86%8C%EB%85%80%20%ED%82%A4%EC%9A%B0%EA%B8%B0%20%EB%A6%AC%EB%B0%94%EC%9D%B4%EB%B8%8C.html#c20261204-150642"}, {"id": "c:무림소녀 키우기 리바이브/20261204-150800", "type": "cap", "label": "장비나 무기를 뽑아도 외형이 바뀌지 않음. 그랑사가 키우기를 보면 계속…", "sec": "아쉬운 점", "game": "g:무림소녀 키우기 리바이브", "gname": "무림소녀 키우기 리바이브", "img": "../Games/%EB%AC%B4%EB%A6%BC%EC%86%8C%EB%85%80%20%ED%82%A4%EC%9A%B0%EA%B8%B0%20%EB%A6%AC%EB%B0%94%EC%9D%B4%EB%B8%8C/captures/media/20261204-150800-marked.png", "href": "%EB%AC%B4%EB%A6%BC%EC%86%8C%EB%85%80%20%ED%82%A4%EC%9A%B0%EA%B8%B0%20%EB%A6%AC%EB%B0%94%EC%9D%B4%EB%B8%8C.html#c20261204-150800"}, {"id": "g:세피리아", "type": "game", "label": "세피리아", "href": "%EC%84%B8%ED%94%BC%EB%A6%AC%EC%95%84.html", "tip": "게임 · 캡처 0개"}, {"id": "k:성장 동기부여", "type": "kw", "label": "성장 동기부여", "href": "%ED%82%A4%EC%9B%8C%EB%93%9C_%EC%84%B1%EC%9E%A5%20%EB%8F%99%EA%B8%B0%EB%B6%80%EC%97%AC.html", "tip": "키워드 · 게임 1개 · 캡처 3개"}, {"id": "k:시각적 변화", "type": "kw", "label": "시각적 변화", "href": "%ED%82%A4%EC%9B%8C%EB%93%9C_%EC%8B%9C%EA%B0%81%EC%A0%81%20%EB%B3%80%ED%99%94.html", "tip": "키워드 · 게임 1개 · 캡처 2개"}, {"id": "k:초반 난이도", "type": "kw", "label": "초반 난이도", "href": "%ED%82%A4%EC%9B%8C%EB%93%9C_%EC%B4%88%EB%B0%98%20%EB%82%9C%EC%9D%B4%EB%8F%84.html", "tip": "키워드 · 게임 1개 · 캡처 1개"}], "links": [["g:무림소녀 키우기 리바이브", "c:무림소녀 키우기 리바이브/20261204-150423"], ["c:무림소녀 키우기 리바이브/20261204-150423", "k:성장 동기부여"], ["c:무림소녀 키우기 리바이브/20261204-150423", "k:시각적 변화"], ["g:무림소녀 키우기 리바이브", "c:무림소녀 키우기 리바이브/20261204-150642"], ["c:무림소녀 키우기 리바이브/20261204-150642", "k:초반 난이도"], ["c:무림소녀 키우기 리바이브/20261204-150642", "k:성장 동기부여"], ["g:무림소녀 키우기 리바이브", "c:무림소녀 키우기 리바이브/20261204-150800"], ["c:무림소녀 키우기 리바이브/20261204-150800", "k:시각적 변화"], ["c:무림소녀 키우기 리바이브/20261204-150800", "k:성장 동기부여"]], "glinks": [["g:무림소녀 키우기 리바이브", "k:성장 동기부여", 3], ["g:무림소녀 키우기 리바이브", "k:시각적 변화", 2], ["g:무림소녀 키우기 리바이브", "k:초반 난이도", 1]]}</script></article></div>
+<div id="pop" hidden></div><div id="lb"><img alt=""><video controls playsinline></video></div>
+<script type="application/json" id="pageinfo">{"type": "graph", "title": "그래프"}</script>
+<script src="site.js"></script><script src="wiki.js?v=ce133ddeff"></script><script src="app.js?v=ce133ddeff"></script>
+<script>
+(()=>{
+const G=JSON.parse(document.getElementById('gdata').textContent);const esc=window.esc;
+const SEC={'미분류':'#9aa0a6','훅':'#f29c38','핵심 재미':'#00a495','차별점':'#8e6cd8','장점':'#3b82f6','아쉬운 점':'#e5534b'};
+const cv=document.getElementById('gc'),ctx=cv.getContext('2d'),tip=document.getElementById('gtip');
+let C={};const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const readC=()=>{C={ink:css('--text'),dim:css('--dim'),brand:css('--brand'),concept:css('--concept'),paper:css('--paper')};};readC();
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readC);}catch(e){}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));const TW=30,TH=TW*9/16;
+let N=[],L=[],by=new Map(),view={x:0,y:0,k:1},alpha=1,hover=null,drag=null,moved=false,showCaps=true,thumbs=true,W=0,H=0;
+const imgs={};function img(n){if(!n.img)return null;let i=imgs[n.id];if(!i){i=imgs[n.id]=new Image();i.src=n.img;}return i.complete&&i.naturalWidth?i:null;}
+function build(){const keep=G.nodes.filter(n=>showCaps||n.type!=='cap');const ids=new Set(keep.map(n=>n.id));
+ const games=keep.filter(n=>n.type==='game');games.forEach((g,i)=>{const a=i/Math.max(1,games.length)*Math.PI*2-Math.PI/2;g.ix=Math.cos(a)*260;g.iy=Math.sin(a)*200;});
+ const gpos=Object.fromEntries(games.map(g=>[g.id,g]));
+ N=keep.map(n=>{const o=by.get(n.id);if(o)return Object.assign(o,n);const s=n.type==='game'?[n.ix,n.iy]:n.type==='cap'&&gpos[n.game]?[gpos[n.game].ix,gpos[n.game].iy]:[0,0];
+  return Object.assign({x:s[0]+(Math.random()-.5)*60,y:s[1]+(Math.random()-.5)*60,vx:0,vy:0},n);});
+ by=new Map(N.map(n=>[n.id,n]));
+ L=(showCaps?G.links:G.glinks).filter(l=>ids.has(l[0])&&ids.has(l[1])).map(l=>({a:by.get(l[0]),b:by.get(l[1]),w:l[2]||1}));
+ const deg={};L.forEach(l=>{deg[l.a.id]=(deg[l.a.id]||0)+1;deg[l.b.id]=(deg[l.b.id]||0)+1;});
+ N.forEach(n=>{const d=deg[n.id]||0;n.r=n.type==='game'?11+Math.min(9,d*.7):n.type==='kw'?6+Math.min(7,d*.9):4.5;});alpha=1;}
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d);ctx.setTransform(d,0,0,d,0,0);}
+const thumbT=()=>thumbs?clamp((view.k-1.25)/.25,0,1):0;
+function tick(){if(alpha<.004)return;const k=alpha,th=thumbT()>0;
+ for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j];let dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy;
+  if(d2>160000)continue;if(d2<1){dx=Math.random()-.5;dy=Math.random()-.5;d2=1;}
+  const cc=a.type==='cap'&&b.type==='cap',gg=a.type==='game'&&b.type==='game';const s=gg?12000:cc?(th?700:420):2600;
+  const d=Math.sqrt(d2);const f=Math.min(10,s/d2)*k;dx/=d;dy/=d;a.vx-=dx*f;a.vy-=dy*f;b.vx+=dx*f;b.vy+=dy*f;}
+ for(const l of L){const a=l.a,b=l.b;let dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)+.01;
+  const len=(a.type==='cap'||b.type==='cap')?((a.type==='kw'||b.type==='kw')?95:(th?58:46)):150;
+  const f=(d-len)*.05*k;dx/=d;dy/=d;a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f;}
+ for(const n of N){n.vx-=n.x*.003*k;n.vy-=n.y*.003*k;if(n===drag){n.vx=n.vy=0;continue;}n.vx*=.55;n.vy*=.55;n.x+=n.vx;n.y+=n.vy;}
+ alpha*=.993;}
+function fit(){if(!N.length||!W)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+ for(const n of N){const m=n.r+(n.type==='cap'?6:34);x0=Math.min(x0,n.x-m);x1=Math.max(x1,n.x+m);y0=Math.min(y0,n.y-m);y1=Math.max(y1,n.y+m+8);}
+ const k=clamp(Math.min(W*.92/(x1-x0),H*.9/(y1-y0)),.3,1.3);view={k,x:-(x0+x1)/2*k,y:-(y0+y1)/2*k};zoomed();}
+function nb(n){const s=new Set([n.id]);for(const l of L){if(l.a===n)s.add(l.b.id);else if(l.b===n)s.add(l.a.id);}return s;}
+function draw(){if(!W)return;const c=ctx,k=view.k;c.clearRect(0,0,W,H);c.save();c.translate(W/2+view.x,H/2+view.y);c.scale(k,k);
+ const hs=hover?nb(hover):null,tt=thumbT();c.lineCap='round';
+ for(const l of L){const on=hs&&hs.has(l.a.id)&&hs.has(l.b.id);c.globalAlpha=hs&&!on?.1:.42;c.strokeStyle=on?C.brand:C.dim;
+  c.lineWidth=(on?1.8:Math.min(3.2,.7+l.w*.5))/k;c.beginPath();c.moveTo(l.a.x,l.a.y);c.lineTo(l.b.x,l.b.y);c.stroke();}
+ const order=[...N].sort((a,b)=>(a.type==='cap'?0:1)-(b.type==='cap'?0:1));
+ for(const n of order){const base=hs&&!hs.has(n.id)?.16:1;const col=n.type==='game'?C.brand:n.type==='kw'?C.concept:(SEC[n.sec]||'#999');
+  const im=n.type==='cap'&&tt>0?img(n):null;
+  if(im){const w=n.r*2+(TW-n.r*2)*tt,hh=w*9/16;c.globalAlpha=base*(1-tt);c.fillStyle=col;c.beginPath();c.arc(n.x,n.y,n.r,0,7);c.fill();
+   c.globalAlpha=base*tt;c.save();c.beginPath();c.roundRect(n.x-w/2,n.y-hh/2,w,hh,2.5);c.clip();c.drawImage(im,n.x-w/2,n.y-hh/2,w,hh);c.restore();
+   c.strokeStyle=col;c.lineWidth=(n===hover?2.4:1.4)/k;c.beginPath();c.roundRect(n.x-w/2,n.y-hh/2,w,hh,2.5);c.stroke();
+   const ca=clamp((k-2.2)/.5,0,1);if(ca>0&&n.label){c.globalAlpha=base*ca;c.fillStyle=C.ink;c.font='500 3.6px "Malgun Gothic",sans-serif';c.textAlign='center';
+    c.fillText(n.label.length>16?n.label.slice(0,16)+'…':n.label,n.x,n.y+hh/2+4.6);}}
+  else{c.globalAlpha=base;c.fillStyle=col;c.beginPath();c.arc(n.x,n.y,n.r,0,7);c.fill();if(n.type==='game'){c.strokeStyle=C.paper;c.lineWidth=2/k;c.stroke();}}
+  if(n.type!=='cap'){const fade=n.type==='game'?clamp((k-.3)/.25,0,1):clamp((k-.55)/.3,0,1);const la=fade*(hs?(hs.has(n.id)?1:.15):1);
+   if(la>0){c.globalAlpha=la;c.fillStyle=C.ink;const fs=n.type==='game'?12.5:11;c.font=(n.type==='game'?'700 ':'500 ')+fs+'px "Malgun Gothic",sans-serif';
+    c.textAlign='center';c.fillText((n.type==='kw'?'#':'')+n.label,n.x,n.y+n.r+fs+1);}}}
+ c.restore();c.globalAlpha=1;}
+function world(e){const r=cv.getBoundingClientRect();return [(e.clientX-r.left-W/2-view.x)/view.k,(e.clientY-r.top-H/2-view.y)/view.k];}
+function hit(e){const [x,y]=world(e),k=view.k,th=thumbT()>.5;let best=null,bd=1e9;
+ for(const n of N){let d;if(n.type==='cap'&&th){if(Math.abs(x-n.x)<=TW/2&&Math.abs(y-n.y)<=TH/2)d=-1;else continue;}else d=Math.hypot(n.x-x,n.y-y)-n.r;
+  if(d<5/k&&d<bd){bd=d;best=n;}}return best;}
+function showTip(n,e){if(!n){tip.hidden=true;return;}
+ tip.innerHTML=n.type==='cap'?(n.img?`<img src="${esc(n.img)}" alt="">`:'')+`<div>${esc(n.label||'(의견 없음)')}</div><div class="m">${esc(n.gname)} · ${esc(n.sec)}</div>`
+  :`<b>${n.type==='kw'?'#':''}${esc(n.label)}</b><div class="m">${esc(n.tip||'')}</div>`;
+ tip.hidden=false;const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;
+ tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px';}
+const zr=document.getElementById('zr'),zt=document.getElementById('zt');
+function zoomed(){zr.textContent=Math.round(view.k*100)+'%';zt.textContent=!thumbs?'':view.k>=1.5?'썸네일로 보는 중 · 더 확대하면 캡처 글도 보여요':'150% 이상 확대하면 캡처가 썸네일로 바뀌어요';}
+function zoomAt(f,sx,sy){const nk=clamp(view.k*f,.2,5);const wx=(sx-W/2-view.x)/view.k,wy=(sy-H/2-view.y)/view.k;view.x+=wx*(view.k-nk);view.y+=wy*(view.k-nk);view.k=nk;zoomed();}
+let down=null;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const n=hit(e);down={x:e.clientX,y:e.clientY,n,vx:view.x,vy:view.y,moved:false};if(n)drag=n;cv.style.cursor='grabbing';});
+cv.addEventListener('pointermove',e=>{if(down){const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.abs(dx)+Math.abs(dy)>4)down.moved=true;
+  if(drag){const [x,y]=world(e);drag.x=x;drag.y=y;alpha=Math.max(alpha,.25);}else{view.x=down.vx+dx;view.y=down.vy+dy;}showTip(null);return;}
+ const n=hit(e);hover=n;cv.style.cursor=n?'pointer':'grab';showTip(n,e);});
+cv.addEventListener('pointerup',()=>{if(!down)return;const d=down;down=null;drag=null;cv.style.cursor='grab';if(!d.moved&&d.n&&d.n.href)location.href=d.n.href;});
+cv.addEventListener('pointercancel',()=>{down=null;drag=null;});
+cv.addEventListener('pointerleave',()=>{if(!down){hover=null;showTip(null);}});
+cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top);},{passive:false});
+document.getElementById('zi').onclick=()=>zoomAt(1.25,W/2,H/2);document.getElementById('zo').onclick=()=>zoomAt(1/1.25,W/2,H/2);
+document.getElementById('zf').onclick=fit;
+document.getElementById('gcap').onchange=e=>{showCaps=e.target.checked;build();for(let i=0;i<300;i++)tick();fit();};
+document.getElementById('gthumb').onchange=e=>{thumbs=e.target.checked;zoomed();};
+new ResizeObserver(size).observe(cv);size();build();for(let i=0;i<400;i++)tick();fit();
+(function loop(){tick();draw();requestAnimationFrame(loop);})();
+if(!G.nodes.length)document.getElementById('gempty').hidden=false;
+})();
+</script>
+</body></html>
