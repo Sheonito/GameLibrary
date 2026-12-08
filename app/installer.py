@@ -337,9 +337,9 @@ def _set_ini(path: Path, section: str, key: str, value: str) -> None:
     path.write_bytes((b"\xef\xbb\xbf" if bom else b"") + data)
 
 
-def setup_obs() -> dict:
+def setup_obs(password: str | None = None, port: int | None = None) -> dict:
     """OBS 웹소켓 켜기 + 비밀번호, 첫 실행 마법사 끄기. OBS가 꺼져 있을 때 호출해야 한다.
-    이미 비밀번호가 있으면 그대로 쓴다. 반환: {host, port, password}"""
+    password/port를 주면 그 값으로 맞추고, 없으면 기존 비밀번호를 그대로 쓴다. 반환: {host, port, password}"""
     base = Path(os.environ["APPDATA"]) / "obs-studio"
     ws = base / "plugin_config" / "obs-websocket" / "config.json"
     cfg = {}
@@ -348,10 +348,11 @@ def setup_obs() -> dict:
             cfg = json.loads(ws.read_text(encoding="utf-8-sig"))
         except ValueError:
             cfg = {}
-    password = cfg.get("server_password") if cfg.get("auth_required") and cfg.get("server_password") else None
+    if not password:
+        password = cfg.get("server_password") if cfg.get("auth_required") and cfg.get("server_password") else None
     if not password:
         password = "".join(secrets.choice(string.ascii_letters + string.digits) for _ in range(20))
-    port = int(cfg.get("server_port") or 4455)
+    port = int(port or cfg.get("server_port") or 4455)
     cfg.update({"server_enabled": True, "auth_required": True, "server_password": password, "server_port": port,
                 "first_load": False, "alerts_enabled": cfg.get("alerts_enabled", False)})
     ws.parent.mkdir(parents=True, exist_ok=True)

@@ -16,7 +16,7 @@ from pathlib import Path
 
 import obsws_python as obs
 
-from . import winutil
+from . import installer, winutil
 
 logging.getLogger("obsws_python").setLevel(logging.CRITICAL)
 
@@ -64,7 +64,14 @@ class Engine:
                     f.unlink()
                 except OSError:
                     pass
-        exe = Path(self.cfg["obs"]["exe"])
+        # 이 PC의 OBS 설정에 웹소켓(비밀번호)이 켜져 있게 맞춘다. 설치 때와 다른 환경(다른 계정·앱 안에서 설치 등)이면
+        # OBS가 처음 실행처럼 '구성 마법사'에서 멈추고 웹소켓도 꺼져 있어 연결이 거부되기 때문
+        o = self.cfg["obs"]
+        try:
+            installer.setup_obs(o.get("password"), o.get("port"))
+        except Exception:
+            pass
+        exe = Path(o["exe"])
         env = os.environ.copy()
         if FROZEN:  # exe 임시 폴더의 DLL을 OBS가 물지 않게
             winutil.kernel32.SetDllDirectoryW(None)
@@ -75,12 +82,24 @@ class Engine:
                          cwd=str(exe.parent), env=env, close_fds=True,
                          creationflags=subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP)
 
-    def connect(self, timeout: float = 45) -> None:
+    def _restart_obs(self) -> None:
+        """웹소켓 없이 켜져 있는 OBS(설정이 안 맞음·마법사에서 멈춤)를 끄고 설정을 맞춰 다시 켠다."""
+        installer.close_obs()
+        self._launch_obs()
+
+    def connect(self, timeout: float = 60) -> None:
         o = self.cfg["obs"]
-        deadline = time.time() + timeout
+        start = time.time()
+        deadline = start + timeout
         launched = False
+        restarted = False
         last = None
         while time.time() < deadline:
+            # 켜져 있는데 계속 연결이 안 되면(직접 켠 OBS는 6초, 우리가 켠 OBS는 25초) 한 번 다시 켠다
+            if not restarted and time.time() - start > (25 if launched else 6) and self._obs_running():
+                restarted = launched = True
+                self._restart_obs()
+                deadline = max(deadline, time.time() + 40)
             try:
                 cl = obs.ReqClient(host=o["host"], port=o["port"], password=o["password"], timeout=15)
                 while time.time() < deadline:
@@ -110,6 +129,14 @@ class Engine:
         except Exception:
             return False
 
+    def _replay_available(self) -> bool:
+        """리플레이 버퍼 출력이 만들어져 있는지 (없으면 OBS가 604를 돌려준다)."""
+        try:
+            self.call("GetReplayBufferStatus")
+            return True
+        except Exception:
+            return False
+
     def _wait_replay(self, active: bool) -> None:
         for _ in range(60):
             if self.replay_active() == active:
@@ -132,18 +159,23 @@ class Engine:
             self.call("CreateProfile", {"profileName": PROFILE})
         elif profiles.get("currentProfileName") != PROFILE:
             self.call("SetCurrentProfile", {"profileName": PROFILE})
-        for cat, name, val in [("Output", "Mode", "Simple"), ("SimpleOutput", "RecRB", "true"),
-                               ("SimpleOutput", "RecRBTime", str(buffer_sec)),
-                               ("SimpleOutput", "RecQuality", "Small"), ("SimpleOutput", "RecEncoder", "nvenc"),
-                               ("SimpleOutput", "RecFormat2", "mp4")]:
-            self.call("SetProfileParameter", {"parameterCategory": cat, "parameterName": name, "parameterValue": val})
         reload_profile = PROFILE + "-reload"
-        if reload_profile not in self.call("GetProfileList").get("profiles", []):
-            self.call("CreateProfile", {"profileName": reload_profile})
-        else:
-            self.call("SetCurrentProfile", {"profileName": reload_profile})
-        self.call("SetCurrentProfile", {"profileName": PROFILE})
-        time.sleep(0.5)
+        # 막 만든 프로필에서는 한 번의 전환으로 리플레이 버퍼가 안 생기는 경우가 있어(OBS 첫 실행) 생길 때까지 반복
+        for attempt in range(4):
+            for cat, name, val in [("Output", "Mode", "Simple"), ("SimpleOutput", "RecRB", "true"),
+                                   ("SimpleOutput", "RecRBTime", str(buffer_sec)),
+                                   ("SimpleOutput", "RecQuality", "Small"), ("SimpleOutput", "RecEncoder", "nvenc"),
+                                   ("SimpleOutput", "RecFormat2", "mp4")]:
+                self.call("SetProfileParameter",
+                          {"parameterCategory": cat, "parameterName": name, "parameterValue": val})
+            if reload_profile not in self.call("GetProfileList").get("profiles", []):
+                self.call("CreateProfile", {"profileName": reload_profile})
+            else:
+                self.call("SetCurrentProfile", {"profileName": reload_profile})
+            self.call("SetCurrentProfile", {"profileName": PROFILE})
+            time.sleep(0.5 + attempt * 0.5)
+            if self._replay_available():
+                break
 
         replays = self.out_dir / "replays"
         replays.mkdir(parents=True, exist_ok=True)
@@ -158,6 +190,8 @@ class Engine:
         self.fps = fps
         self.apply_size(size or (window["client_w"], window["client_h"]), restart=False)
         self.set_target(window)
+        if not self._replay_available():
+            raise RuntimeError("OBS 리플레이 버퍼를 켜지 못했어요. 게임을 다시 연결해 주세요.")
         self.call("StartReplayBuffer")
         self._wait_replay(True)
         return {"size": self.size, "replay": self.replay_active(), "mode": self.mode}

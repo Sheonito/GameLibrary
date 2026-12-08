@@ -106,5 +106,21 @@
         "appid": null
       }
     }
+  },
+  "c:\\program files\\windowsapps\\claude_18.35363.2.0_x64__pzs8sxrjxfjjc\\app\\claude.exe": {
+    "name": "Meet Claude",
+    "appid": 4437280,
+    "history": [
+      {
+        "name": "Meet Claude",
+        "appid": 4437280
+      }
+    ],
+    "titles": {
+      "Claude": {
+        "name": "Meet Claude",
+        "appid": 4437280
+      }
+    }
   }
 }

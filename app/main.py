@@ -259,6 +259,9 @@ class Worker(QObject):
                 continue
             kind = job[0]
             try:
+                if kind == "retarget" and eng.cl is None:  # 앞선 시작이 실패했으면 처음부터 다시 연결
+                    job = ("start", job[1], job[2])
+                    kind = "start"
                 if kind == "start":
                     self.status.emit("OBS 준비 중…")
                     info = eng.start_session(job[1], job[2])

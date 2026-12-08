@@ -130,3 +130,13 @@ AssertionError
   File "app\engine.py", line 101, in connect
 RuntimeError: OBS에 연결하지 못했습니다: [WinError 10061] 대상 컴퓨터에서 연결을 거부했으므로 연결하지 못했습니다
 
+2026-12-09 07:10:58 리뷰 노트: C:\Game Reference\vault\Games\Meet Claude\Meet Claude.md
+2026-12-09 07:11:27 오류: Traceback (most recent call last):
+  File "app\main.py", line 267, in _run
+  File "app\engine.py", line 180, in start_session
+  File "app\engine.py", line 124, in call
+  File "obsws_python\reqs.py", line 53, in send
+obsws_python.error.OBSSDKRequestError: Request StartReplayBuffer returned code 604. With message: Replay buffer is not available.
+
+2026-12-09 07:17:36 리뷰 노트: C:\Game Reference\vault\Games\Desktop Explorer\Desktop Explorer.md
+2026-12-09 07:17:42 세션 시작: explorer.exe 1483x825 → {'size': (1482, 824), 'replay': True, 'mode': '창 캡처'}
