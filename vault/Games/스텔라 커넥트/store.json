@@ -1,0 +1,19 @@
+{
+  "steam_appid": null,
+  "platform": "android",
+  "package": "com.StellarCraft.StellarConnect",
+  "name": "스텔라 커넥트",
+  "short_description": "캐릭터 수집형 퍼즐 디펜스",
+  "about": "귀여운 캐릭터를 활용해 몬스터들을 방어하세요.\n----\n개발자 연락처 :\n스텔라크래프트(주) 대한민국 서울특별시 강남구\n강남구 강남대로112길 47, 2층-제이853호(논현동)\n06121 853-88-03544 제2026-서울강남-02189호 없음",
+  "genres": [
+    "퍼즐"
+  ],
+  "developers": [
+    "스텔라 크래프트"
+  ],
+  "publishers": [],
+  "release_date": "",
+  "header_image": "https://play-lh.googleusercontent.com/m2dH2f03nV1lxPZdFVsKjqnAB9grT_rvTIhyzvIPlyRt6Yn5LdRjg_HM1w1RS4tWVtpzIqHbBZJEMs-CsWy82w=s0-br30",
+  "store_url": "https://play.google.com/store/apps/details?id=com.StellarCraft.StellarConnect",
+  "fetched_at": "2026-12-09T01:16:41+00:00"
+}

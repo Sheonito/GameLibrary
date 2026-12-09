@@ -1,0 +1,67 @@
+[
+ {
+  "id": "c02",
+  "kind": "youtube",
+  "label": "유튜브 · 배팅은 시작됐다! 크래프톤 신작 디펜스… 썸네일",
+  "src": "https://www.youtube.com/watch?v=IKI6z9efq94",
+  "file": "media/cands/c02.jpg",
+  "origin": "배팅은 시작됐다! 크래프톤 신작 디펜스 더비! 배팅의 재미를 알려주마!",
+  "order": 99
+ },
+ {
+  "id": "c03",
+  "kind": "web",
+  "label": "TapTap 스크린샷 1",
+  "src": "https://img.tapimg.net/market/images/8361ae7b8991f5aef59dd58efd6b95df.png",
+  "file": "media/cands/c03.jpg",
+  "order": 0
+ },
+ {
+  "id": "c04",
+  "kind": "web",
+  "label": "TapTap 스크린샷 2",
+  "src": "https://img.tapimg.net/market/images/74480c8ddfe47afd7f77a9535611a61d.png",
+  "file": "media/cands/c04.jpg",
+  "order": 0
+ },
+ {
+  "id": "c05",
+  "kind": "web",
+  "label": "TapTap 스크린샷 3",
+  "src": "https://img.tapimg.net/market/images/876890ae910e23dd9256b5871bab8c01.png",
+  "file": "media/cands/c05.jpg",
+  "order": 0
+ },
+ {
+  "id": "c06",
+  "kind": "web",
+  "label": "TapTap 스크린샷 4",
+  "src": "https://img.tapimg.net/market/images/e1b73b29d5943751a8aa68a3585d6229.png",
+  "file": "media/cands/c06.jpg",
+  "order": 0
+ },
+ {
+  "id": "c07",
+  "kind": "web",
+  "label": "TapTap 스크린샷 5",
+  "src": "https://img.tapimg.net/market/images/90bbc59ef62427db5954b49ebef65ab6.png",
+  "file": "media/cands/c07.jpg",
+  "order": 0
+ },
+ {
+  "id": "c08",
+  "kind": "web",
+  "label": "TapTap 스크린샷 6",
+  "src": "https://img.tapimg.net/market/images/782669e4b6a6da632fafaa7e9f1cff48.png",
+  "file": "media/cands/c08.jpg",
+  "order": 0
+ },
+ {
+  "id": "c09",
+  "kind": "web",
+  "label": "디시 디펜스더비 갤러리 · 전투 기록",
+  "src": "https://gall.dcinside.com/mgallery/board/view/?id=defensederby&no=1890",
+  "file": "media/cands/c09.jpg",
+  "order": 0
+ }
+]

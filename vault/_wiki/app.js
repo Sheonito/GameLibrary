@@ -229,17 +229,144 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-iedit]');
  td.querySelector('[data-a=x]').onclick=cancel;td.querySelector('[data-a=s]').onclick=save;
  f.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();save();}else if(ev.key==='Escape')cancel();};});
 
-/* ---------- Claude 분류 (메뉴 상자의 [분류], 게임 문서·보드 뷰 공용) ---------- */
+/* ---------- Claude 분류 · 리뷰 정리 (메뉴 상자의 [분류]·[리뷰 쓰기], 게임 문서·보드 뷰 공용) ---------- */
 let orgTimer=null;
-const orgBtn=on=>document.querySelectorAll('[data-act=organize]').forEach(b=>{b.disabled=on;b.classList.toggle('busy',on);
+const orgBtn=(on,stage)=>{document.querySelectorAll('[data-act=organize]').forEach(b=>{b.disabled=on;b.classList.toggle('busy',on);
  b.lastElementChild.textContent=on?'분류 중…':'분류';});
+ document.querySelectorAll('[data-act=review]').forEach(b=>b.disabled=on);
+ const p=document.getElementById('rvprog');if(p){p.hidden=!on;if(on)p.innerHTML=`<span class="spin"></span>${h(stage||'Claude가 정리하는 중')}… <span class="zero">창을 닫아도 계속돼요</span>`;}};
 function orgWatch(){orgBtn(true);clearInterval(orgTimer);orgTimer=setInterval(async()=>{const o=await GL.api('/api/organize').catch(()=>null);
- if(!o||o.running)return;clearInterval(orgTimer);orgBtn(false);const r=o.result||{};
- GL.toast(r.ok?`분류를 마쳤어요 (${r.seconds||0}초)`:('분류 실패: '+(r.error||'')).slice(0,120));if(r.ok)setTimeout(()=>location.reload(),1200);},2000);}
+ if(!o)return;if(o.running){orgBtn(true,o.stage);return;}clearInterval(orgTimer);orgBtn(false);const r=o.result||{};const rv=o.kind==='review';
+ GL.toast(r.ok?`${rv?'리뷰를 템플릿에 정리했어요':'분류를 마쳤어요'} (${r.seconds||0}초)`:((rv?'리뷰 정리 실패: ':'분류 실패: ')+(r.error||'')).slice(0,140));
+ if(r.ok)setTimeout(()=>location.reload(),1200);},2000);}
 async function startOrganize(){const g=GL.page.game;if(!g)return;
  try{await GL.api('/api/organize',{game:g});GL.toast('Claude가 분류하고 있어요 (보통 30초~1분)');orgWatch();}catch(e){GL.toast(e.message);}}
-GL.ready.then(async live=>{if(!live||!document.querySelector('[data-act=organize]'))return;
+GL.ready.then(async live=>{if(!live||!document.querySelector('[data-act=organize],#rvprog'))return;
  const o=await GL.api('/api/organize').catch(()=>null);if(o&&o.running)orgWatch();});
+
+/* ---------- 가운데 창 (리뷰 쓰기 · 그림 바꾸기) ---------- */
+const mdim=document.createElement('div');mdim.id='mdim';const md=document.createElement('div');md.id='modal';
+md.setAttribute('role','dialog');md.setAttribute('aria-modal','true');document.body.append(mdim,md);
+GL.closeModal=()=>{md.className='';mdim.classList.remove('open');md.innerHTML='';md._close=null;};
+GL.modal=(title,sub,body,foot,cls)=>{md.className='open '+(cls||'');md.setAttribute('aria-label',title);
+ md.innerHTML=`<div class="md-h"><b>${h(title)}</b><span class="zero">${h(sub||'')}</span><button class="x" title="닫기">${ICON('close')}</button></div>
+  <div class="md">${body}</div><div class="md-f">${foot}</div>`;md._close=GL.closeModal;
+ md.querySelector('.x').onclick=()=>md._close();md.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>md._close());
+ mdim.classList.add('open');return md;};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&md._close){e.preventDefault();e.stopPropagation();md._close();}},true);
+
+/* ---------- 플레이 후 리뷰 쓰기 ---------- */
+const PLAY=['플레이 중','완료','중단'];
+const SRCS=[['store','스토어 스크린샷','상점 페이지의 공식 스크린샷'],['trailer','트레일러 장면','공식 트레일러에서 뽑은 장면'],
+ ['youtube','유튜브 플레이 영상','다른 사람의 플레이 영상 장면'],['web','웹','공략 위키·기사 그림 (Claude가 찾아요)'],['capture','내 캡처','플레이하며 찍어 둔 캡처']];
+const YT_HINT=`<div class="hint ythint">유튜브는 지금 썸네일만 가져와요. 영상 속 장면까지 뽑으려면 무료 도구 yt-dlp가 필요해요. <button class="lnk" data-ytinstall>설치</button></div>`;
+async function installYtdlp(b){if(!confirm('yt-dlp(유튜브 영상 장면을 뽑는 무료 도구)를 설치할까요?\nWindows 앱 설치 도구(winget)로 설치하고, 1분쯤 걸려요.'))return;
+ b.disabled=true;b.textContent='설치 중…';
+ try{await GL.api('/api/tools/ytdlp',{});GL.toast('yt-dlp를 설치했어요. 이제 영상 장면도 뽑아요.');document.querySelectorAll('.ythint').forEach(x=>x.remove());}
+ catch(e){GL.toast(e.message);b.disabled=false;b.textContent='설치';}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ytinstall]');if(b&&GL.live){e.preventDefault();installYtdlp(b);}});
+async function openReview(){const game=GL.page.game;if(!game)return;let info;
+ try{info=await GL.api('/api/review/get?game='+encodeURIComponent(game));}catch(e){GL.toast(e.message);return;}
+ if(info.organize&&info.organize.running){GL.toast('Claude가 정리하고 있어요. 끝난 뒤에 다시 열어 주세요.');return;}
+ const r=info.review||{};const KEY='gl_rv_'+game;
+ const st={id:r.id||null,play:r.play_status||info.play_status||'완료',score:r.score??info.score??'',text:r.text||'',sources:r.sources||SRCS.map(s=>s[0])};
+ let back=null;try{back=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+ const restored=!!(back&&back.id===st.id&&back.text&&back.text!==st.text);if(restored)Object.assign(st,back);
+ const sub=r.state==='organized'?'고쳐 쓰면 Claude가 다시 나눠 넣어요 (직접 고른 그림은 그대로)':r.state==='draft'?'임시 저장한 글':'';
+ GL.modal('리뷰 쓰기 · '+game,sub,`<div class="rvf">
+  ${restored?'<div class="notice">저장하지 않고 닫았던 글을 되살렸어요.</div>':''}
+  <div class="rrow"><span class="l">플레이</span><div class="seg" id="rp">${PLAY.map(p=>`<button type="button" data-p="${h(p)}" aria-pressed="${p===st.play}">${h(p)}</button>`).join('')}</div>
+   <span class="l" style="margin-left:12px">점수</span><input id="rs" type="number" min="0" max="10" step="0.5" value="${h(st.score)}" placeholder="0~10" aria-label="점수"><span class="zero">/ 10</span></div>
+  <textarea id="rt" aria-label="리뷰" placeholder="플레이를 마치고 느낀 점을 자유롭게 써 주세요. 순서와 형식은 상관없어요.&#10;&#10;예) 처음 10분에 무엇이 붙잡았는지, 계속하게 만든 재미, 다른 게임과 다른 점, 좋았던 점, 아쉬웠던 점…&#10;&#10;Claude가 문장을 훅 · 핵심 재미 · 차별점 · 장점 · 아쉬운 점 칸에 나눠 넣고, 장면마다 맞는 그림을 찾아 붙여요.">${h(st.text)}</textarea>
+  <div class="hint" id="rc"></div>
+  <span class="l">그림을 가져올 곳</span>
+  <div class="srcs">${SRCS.map(([k,t,d])=>`<label title="${h(d)}"><input type="checkbox" value="${k}" ${st.sources.includes(k)?'checked':''}><span><b>${h(t)}</b><small>${h(d)}</small></span></label>`).join('')}</div>
+  ${info.ytdlp?'':YT_HINT}</div>`,
+  `<span class="zero" id="rsv"></span><span class="sp"></span><button class="btn" id="rd">임시 저장</button>
+   <button class="btn pri" id="ro">${ICON('auto_awesome')}템플릿으로 정리하기</button>`,'rvm');
+ const ta=md.querySelector('#rt'),rc=md.querySelector('#rc');let dirty=restored;
+ const val=()=>({id:st.id,text:ta.value,play:st.play,score:md.querySelector('#rs').value,
+  sources:[...md.querySelectorAll('.srcs input:checked')].map(x=>x.value)});
+ const cnt=()=>{const n=ta.value.trim().length;rc.textContent=n?`${n}자 · 길게 쓸수록 칸이 풍부해져요`:'몇 문장이어도 괜찮아요';};cnt();
+ const keep=()=>{dirty=true;try{localStorage.setItem(KEY,JSON.stringify(val()));}catch(e){}};
+ ta.oninput=()=>{cnt();keep();};md.querySelector('#rs').oninput=keep;md.querySelectorAll('.srcs input').forEach(x=>x.onchange=keep);
+ md.querySelectorAll('#rp button').forEach(b=>b.onclick=()=>{st.play=b.dataset.p;keep();
+  md.querySelectorAll('#rp button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+ md._close=()=>{if(dirty&&ta.value.trim()&&!confirm('쓰던 리뷰를 닫을까요?\n(이 컴퓨터에 남겨 둬서 다시 열면 되살아나요)'))return;GL.closeModal();};
+ const send=async draft=>{const v=val();if(!v.text.trim()){GL.toast('리뷰를 먼저 써 주세요');ta.focus();return;}
+  if(!draft&&!v.sources.length){GL.toast('그림을 가져올 곳을 하나 이상 골라 주세요');return;}
+  md.querySelectorAll('.md-f .btn').forEach(b=>b.disabled=true);
+  try{const res=await GL.api('/api/review/write',{game,id:v.id,play_status:v.play,score:v.score,text:v.text,sources:v.sources,draft});
+   st.id=res.review.id;dirty=false;try{localStorage.removeItem(KEY);}catch(e){}
+   if(draft){md.querySelector('#rsv').textContent='임시 저장했어요 · '+new Date().toTimeString().slice(0,5);}
+   else{GL.closeModal();GL.toast('그림을 모으고 Claude가 칸에 나눠 넣어요 (보통 1~3분)');orgWatch();return;}}
+  catch(e){GL.toast(e.message);}
+  md.querySelectorAll('.md-f .btn').forEach(b=>b.disabled=false);};
+ md.querySelector('#rd').onclick=()=>send(true);md.querySelector('#ro').onclick=()=>send(false);
+ ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-rv]');if(!a)return;e.preventDefault();
+ if(a.dataset.rv==='write'){if(GL.live)openReview();return;}
+ const list=GL.page.reviews||[];if(!list.length){GL.toast('아직 정리한 리뷰가 없어요');return;}
+ GL.drawer('리뷰 원문',GL.page.game,list.slice().reverse().map(r=>`<div class="rvorig"><div class="m">${r.play_status?`<b>${h(r.play_status)}</b>`:''}
+  ${r.score!=null?`<span>${h(r.score)} / 10</span>`:''}<span class="zero">${h((r.updated||r.created||'').slice(0,16))}</span></div><div class="t">${h(r.text)}</div></div>`).join(''),
+  `<span class="sp"></span>${GL.live?'<button class="btn" id="rvw">리뷰 다시 쓰기</button>':''}<button class="btn pri" data-x>닫기</button>`);
+ const w=dr.querySelector('#rvw');if(w)w.onclick=()=>{GL.closeDrawer();openReview();};});
+
+/* 캡처 없이 플레이한 게임: 이름만 정하고 리뷰부터 */
+document.addEventListener('click',e=>{const a=e.target.closest('[data-newgame]');if(!a||!GL.live)return;e.preventDefault();let plat='PC';
+ GL.modal('새 게임 리뷰','캡처 없이 플레이한 게임도 리뷰부터 쓸 수 있어요',`<div class="rvf">
+  <label class="l" for="ng">게임 이름</label><input id="ng" class="ngin" placeholder="예: 하데스, Hades" autocomplete="off">
+  <div class="rrow"><span class="l">플랫폼</span><div class="seg" id="np"><button type="button" data-p="PC" aria-pressed="true">PC (스팀)</button><button type="button" data-p="Mobile" aria-pressed="false">모바일</button></div></div>
+  <div class="hint">상점 정보와 그림은 Claude가 이름으로 찾아요. 이름은 상점에 나오는 이름이 가장 잘 찾아져요.</div></div>`,
+  `<span class="sp"></span><button class="btn" data-x>취소</button><button class="btn pri" id="nok">${ICON('edit')}리뷰 쓰러 가기</button>`);
+ const inp=md.querySelector('#ng');inp.focus();
+ md.querySelectorAll('#np button').forEach(b=>b.onclick=()=>{plat=b.dataset.p;md.querySelectorAll('#np button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+ const go=async()=>{const name=inp.value.trim();if(!name){inp.focus();return;}
+  try{const r=await GL.api('/api/game/new',{name,platform:plat});location.href=r.page+'#review';}catch(err){GL.toast(err.message);}};
+ md.querySelector('#nok').onclick=go;inp.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();go();}};});
+GL.ready.then(live=>{if(live&&GL.page.type==='game'&&location.hash==='#review'){history.replaceState(null,'',location.pathname);openReview();}});
+
+/* ---------- 리뷰 블록의 그림: 바꾸기 · 출처 열기 · 빼기 ---------- */
+const KIND={capture:'내 캡처',store:'스토어',trailer:'트레일러',youtube:'유튜브',web:'웹'};
+async function setImage(el,cand){await GL.api('/api/block/image',{game:GL.page.game,id:el.dataset.id,cand});}
+async function unimg(el){const old=el.dataset.cand;try{await setImage(el,null);}catch(e){GL.toast(e.message);return;}
+ const im=el.querySelector('.im');if(im)im.outerHTML='<div class="im add"><button data-pick>+ 그림 넣기</button></div>';el.dataset.cand='';
+ GL.undo('그림을 뺐어요',old?async()=>{await setImage(el,old);location.reload();}:null);}
+async function openPicker(el){const game=GL.page.game,cur=el.dataset.cand||'';let data;
+ try{data=await GL.api('/api/media?game='+encodeURIComponent(game));}catch(e){GL.toast(e.message);return;}
+ let items=data.items||[],tab='all',sel=cur;
+ GL.modal(cur?'그림 바꾸기':'그림 넣기',GL.short(el.dataset.raw),`<div class="pk-top"><div class="pk-tabs" role="tablist" aria-label="출처"></div>
+  <form class="pk-find" id="pf"><input placeholder="유튜브에서 더 찾기 (예: ${h(game)} 보스전)" aria-label="유튜브 검색어"><button class="btn">찾기</button></form></div>
+  <div class="pk-grid" id="pg"></div>
+  <form class="pk-url" id="pu"><input placeholder="그림 · 웹 페이지 · 유튜브 주소 붙여넣기 (유튜브는 주소 끝 &t=초 로 장면을 골라요)" aria-label="주소"><button class="btn">가져오기</button></form>
+  ${data.ytdlp?'':YT_HINT}`,
+  `${cur?'<button class="btn danger" id="pn">그림 빼기</button>':''}<span class="sp"></span><button class="btn" data-x>취소</button><button class="btn pri" id="pok" disabled>이 이미지로</button>`,'pkm');
+ const apply=async c=>{try{await setImage(el,c);GL.closeModal();location.reload();}catch(e){GL.toast(e.message);}};
+ const draw=()=>{const n=k=>k==='all'?items.length:items.filter(x=>x.kind===k).length;
+  md.querySelector('.pk-tabs').innerHTML=['all',...Object.keys(KIND)].filter(k=>k==='all'||n(k)).map(k=>
+   `<button type="button" role="tab" data-k="${k}" aria-selected="${k===tab}">${k==='all'?'전체':KIND[k]}<span>${n(k)}</span></button>`).join('');
+  const list=items.filter(x=>tab==='all'||x.kind===tab);
+  md.querySelector('#pg').innerHTML=list.length?list.map(x=>`<button type="button" class="pk" data-c="${h(x.id)}" aria-pressed="${x.id===sel}" title="${h(x.label)}">
+   <img loading="lazy" src="${h(x.url)}" alt=""><span class="lb">${h(x.label)}</span>${x.id===cur?`<span class="bd">${el.dataset.imgby==='claude'?'Claude 추천':'지금 그림'}</span>`:''}</button>`).join('')
+   :'<div class="zero" style="padding:30px;text-align:center">아직 후보가 없어요. 위에서 찾거나 아래에 주소를 붙여 넣어 보세요.</div>';
+  md.querySelector('#pok').disabled=!sel||sel===cur;
+  md.querySelectorAll('.pk-tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.k;draw();});
+  md.querySelectorAll('.pk').forEach(b=>{b.onclick=()=>{sel=b.dataset.c;draw();};b.ondblclick=()=>apply(b.dataset.c);});};
+ const busy=(f,on)=>f.querySelectorAll('input,button').forEach(x=>x.disabled=on);
+ md.querySelector('#pf').onsubmit=async e=>{e.preventDefault();const f=e.target,q=f.querySelector('input').value.trim()||(game+' 게임 플레이');
+  busy(f,true);GL.toast('유튜브에서 찾는 중… (10~30초)');
+  try{const r=await GL.api('/api/media/youtube',{game,q});items=items.concat(r.items);if(r.items.length)tab='youtube';draw();
+   GL.toast(r.items.length?`${r.items.length}장을 더 찾았어요`:'새 그림을 찾지 못했어요');}catch(err){GL.toast(err.message);}busy(f,false);};
+ md.querySelector('#pu').onsubmit=async e=>{e.preventDefault();const f=e.target,url=f.querySelector('input').value.trim();if(!url)return;
+  busy(f,true);try{const r=await GL.api('/api/media/add',{game,url});if(!r.items.length)throw new Error('그 주소에서 그림을 찾지 못했어요');
+   items=items.concat(r.items);sel=r.items[0].id;tab='all';f.querySelector('input').value='';draw();
+   md.querySelector('#pg [aria-pressed="true"]')?.scrollIntoView({block:'nearest'});}catch(err){GL.toast(err.message);}busy(f,false);};
+ const pn=md.querySelector('#pn');if(pn)pn.onclick=()=>{GL.closeModal();unimg(el);};
+ md.querySelector('#pok').onclick=()=>apply(sel);draw();}
+GL.ready.then(live=>{if(!live||GL.page.type!=='game')return;
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-pick],[data-srcopen],[data-unimg]');if(!b)return;
+  const el=b.closest('.cap[data-id]');if(!el)return;e.preventDefault();e.stopPropagation();
+  if(b.matches('[data-pick]'))openPicker(el);else if(b.matches('[data-srcopen]'))window.open(el.dataset.srcurl,'_blank','noopener');else unimg(el);});});
 
 /* ---------- 역사 ---------- */
 async function openHistory(){const p=GL.page;const kind=p.type==='kw'?'kw':'game';const name=kind==='kw'?p.kw:p.game;let list;
@@ -255,7 +382,7 @@ async function openHistory(){const p=GL.page;const kind=p.type==='kw'?'kw':'game
  dr.querySelector('#hr').onclick=async()=>{if(!cur||!confirm('이 버전으로 되돌릴까요?\n(지금 내용도 역사에 남아서 다시 돌아올 수 있어요)'))return;
   try{await GL.api('/api/history/restore',{kind,name,id:cur});location.reload();}catch(e){GL.toast(e.message);}};}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a||!GL.live)return;e.preventDefault();
- if(a.dataset.act==='history')openHistory();else if(a.dataset.act==='organize')startOrganize();});
+ if(a.dataset.act==='history')openHistory();else if(a.dataset.act==='organize')startOrganize();else if(a.dataset.act==='review')openReview();});
 
 /* ---------- Claude에게 요청 ---------- */
 GL.ready.then(live=>{if(!live)return;

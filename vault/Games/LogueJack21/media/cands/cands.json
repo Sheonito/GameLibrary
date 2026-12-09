@@ -1,0 +1,66 @@
+[
+ {
+  "id": "c01",
+  "kind": "store",
+  "label": "스팀 스크린샷 1",
+  "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3446840/83796f1862b819199c287d4600ea1ea0a1c80d53/ss_83796f1862b819199c287d4600ea1ea0a1c80d53.1920x1080.jpg?t=1769076068",
+  "file": "media/cands/c01.jpg",
+  "order": 1
+ },
+ {
+  "id": "c02",
+  "kind": "store",
+  "label": "스팀 스크린샷 2",
+  "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3446840/56db0f7e5b41efa571a9107c431aaf137d098b45/ss_56db0f7e5b41efa571a9107c431aaf137d098b45.1920x1080.jpg?t=1769076068",
+  "file": "media/cands/c02.jpg",
+  "order": 2
+ },
+ {
+  "id": "c03",
+  "kind": "store",
+  "label": "스팀 스크린샷 3",
+  "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3446840/1a9df587a174fee655fe6231a9978d3204ca0ae1/ss_1a9df587a174fee655fe6231a9978d3204ca0ae1.1920x1080.jpg?t=1769076068",
+  "file": "media/cands/c03.jpg",
+  "order": 3
+ },
+ {
+  "id": "c04",
+  "kind": "store",
+  "label": "스팀 스크린샷 4",
+  "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3446840/b62b328ec6885d4e12b36aa80c04400136f2830e/ss_b62b328ec6885d4e12b36aa80c04400136f2830e.1920x1080.jpg?t=1769076068",
+  "file": "media/cands/c04.jpg",
+  "order": 4
+ },
+ {
+  "id": "c05",
+  "kind": "store",
+  "label": "스팀 스크린샷 5",
+  "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3446840/116fd699a48c14123cc6870505612ec863f51730/ss_116fd699a48c14123cc6870505612ec863f51730.1920x1080.jpg?t=1769076068",
+  "file": "media/cands/c05.jpg",
+  "order": 5
+ },
+ {
+  "id": "c06",
+  "kind": "store",
+  "label": "스팀 스크린샷 6",
+  "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3446840/a91ba4236474cfdd52c4ada5be6076b311b7d694/ss_a91ba4236474cfdd52c4ada5be6076b311b7d694.1920x1080.jpg?t=1769076068",
+  "file": "media/cands/c06.jpg",
+  "order": 6
+ },
+ {
+  "id": "c07",
+  "kind": "store",
+  "label": "스팀 스크린샷 7",
+  "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3446840/b727e5e531cd6a308cb8829ebc13511349bc0420/ss_b727e5e531cd6a308cb8829ebc13511349bc0420.1920x1080.jpg?t=1769076068",
+  "file": "media/cands/c07.jpg",
+  "order": 7
+ },
+ {
+  "id": "c08",
+  "kind": "store",
+  "label": "스팀 스크린샷 8",
+  "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3446840/e74f93c1cba1fbe01175354d969343ebea879ee4/ss_e74f93c1cba1fbe01175354d969343ebea879ee4.1920x1080.jpg?t=1769076068",
+  "file": "media/cands/c08.jpg",
+  "order": 8
+ }
+]
