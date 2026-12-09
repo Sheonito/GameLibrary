@@ -1,6 +1,6 @@
 ---
 name: organize
-description: 게임 레퍼런스 볼트(vault/)의 미분류 캡처를 훅/핵심 재미/차별점/장점/아쉬운 점으로 분류하고 키워드를 붙이며, 스팀 정보·개요·키워드 정의·다른 게임과의 차이를 채워 게임 문서를 갱신한다. 사용자가 /organize, "정리해줘", "캡처 분류해줘"라고 하거나 게임 도서관이 분류 버튼/세션 종료 시 실행할 때 사용.
+description: 게임 레퍼런스 볼트(vault/)의 플레이 후 리뷰를 템플릿 칸과 이미지로 정리하고, 미분류 캡처를 훅/핵심 재미/차별점/장점/아쉬운 점으로 분류하고 키워드를 붙이며, 스팀 정보·개요·키워드 정의·다른 게임과의 차이를 채워 게임 문서를 갱신한다. 사용자가 /organize, "정리해줘", "캡처 분류해줘"라고 하거나 게임 도서관이 분류 버튼/세션 종료 시 실행할 때 사용.
 ---
 
 # 캡처 정리 (/organize)
@@ -8,7 +8,7 @@ description: 게임 레퍼런스 볼트(vault/)의 미분류 캡처를 훅/핵�
 `vault/Games/*/captures/*.md` 중 `status: inbox`인 캡처를 분류하고 키워드를 붙인 뒤, 해당 게임의 문서(`vault/Games/<게임>/<게임>.md`)와 키워드 문서(`vault/Concepts/<키워드>.md`)를 갱신한다. 이 노트들로 '게임 도서관' 위키가 만들어진다.
 
 인자가 있으면 그 게임 폴더만 처리한다 (예: `/organize Hades`). 없으면 모든 게임을 처리한다.
-인자에 `--vault "<경로>"`가 있으면 이 문서의 `vault/`를 모두 그 경로로 바꿔 읽는다 (스크립트도 `--vault "<경로>"`를 붙여 실행: `python tools/review_sync.py --vault "<경로>" --game …`, `fetch_game_info.py`는 `--out "<경로>/Games/<게임>"`).
+인자에 `--vault "<경로>"`가 있으면 이 문서의 `vault/`를 모두 그 경로로 바꿔 읽는다 (스크립트도 `--vault "<경로>"`를 붙여 실행: `python tools/review_sync.py --vault "<경로>" --game …`, `python tools/media_fetch.py <명령> "<게임>" … --vault "<경로>"`, `fetch_game_info.py`는 `--out "<경로>/Games/<게임>"`).
 
 설계 배경은 `docs/DESIGN.md`, 필드 정의는 `vault/_templates/README.md`를 본다.
 
@@ -26,9 +26,37 @@ description: 게임 레퍼런스 볼트(vault/)의 미분류 캡처를 훅/핵�
 - 이미 내용이 있는 개요·정의·다른 게임과의 차이는 다시 쓰지 않는다 (대화 중 사용자가 고쳐 달라고 한 경우만).
 - 캡처의 `concepts`는 **비어 있을 때만** 채운다. 이미 있으면 사용자가 붙인 것이므로 그대로 둔다 (대화 중 "이 캡처에 ○○ 키워드 붙여" 같은 요청은 추가).
 - `section_by: manual` 또는 `section_by: user`인 캡처의 `section`은 바꾸지 않는다 (`area`, `status`, 빈 `concepts`는 채운다).
-- `vault/` 밖의 파일은 수정하지 않는다. 실행하는 명령은 `python tools/fetch_game_info.py …`와 `python tools/review_sync.py …`뿐이다.
+- 명령은 **한 번에 하나씩, 이 문서에 적힌 모양 그대로** 실행한다. `cd`, `&&`, `;`, `|`, 변수(`$V`), 여러 줄 스크립트, `python -c`는 쓰지 않는다 — 허용 규칙과 모양이 다르면 묻지 않고 거절된다. 경로는 따옴표 안에 전체 경로를 그대로 쓴다. 거절되면 이 모양으로 고쳐 다시 실행하고, 그래도 안 되면 그 단계만 건너뛴다.
+- 보고는 한국어로 쓴다.
+- `vault/` 밖의 파일은 수정하지 않는다. 실행하는 명령은 `python tools/fetch_game_info.py …`, `python tools/review_sync.py …`, `python tools/media_fetch.py …`뿐이다. 인터넷은 리뷰 정리(0번)의 웹 이미지 찾기와 모바일 게임의 상점 찾기에만 쓴다.
 - 게임 앱은 캡처를 저장할 때마다 `/organize <게임>`을 실행한다. 한 번에 1~몇 건이므로 빨리 끝내고, 개요·키워드 정의·다른 게임과의 차이처럼 이미 채운 곳은 다시 보지 않는다.
-- 정리할 캡처가 없으면 "정리할 캡처가 없습니다"라고만 말하고 끝낸다 (개요·정의가 비어 있으면 그것만 채운다).
+- 정리할 리뷰(0번)도 캡처도 없으면 "정리할 캡처가 없습니다"라고만 말하고 끝낸다 (개요·정의가 비어 있으면 그것만 채운다).
+
+## 0. 플레이 후 리뷰 정리 (먼저 확인)
+
+`vault/Games/<게임>/reviews/*.md` 중 frontmatter가 `state: pending`인 리뷰가 있으면 **캡처 분류보다 먼저** 처리한다. 사람이 플레이를 끝내고 자유롭게 쓴 글이다. 이 글을 템플릿 칸(훅·핵심 재미·차별점·장점·아쉬운 점 + 요약 평가)에 나누고, 칸마다 알맞은 이미지를 고른다.
+
+1. **원문 읽기**: 리뷰 본문, `play_status`, `score`, `sources`(사람이 고른 이미지 출처: store·trailer·youtube·web·capture). 게임 정보(store.json)가 없으면 2번 절차로 먼저 가져온다.
+   - 캡처 없이 리뷰부터 쓴 게임은 `exe_path`가 없다. 게임 문서의 `platform`이 `PC`면 `--name "<게임>"`으로, `Mobile`이면 WebSearch로 Google Play 페이지를 찾아 패키지 이름(`id=` 뒤)을 알아낸 뒤 `--exe "android:<패키지>"`로 가져온다. 후보가 여럿이면 2번 규칙대로 추측하지 않는다.
+2. **이미지 후보 확인**: `python tools/media_fetch.py list "<게임>"` 으로 후보 목록(id·kind·label)을 본다. 비어 있거나 `sources`의 출처가 빠져 있으면 `python tools/media_fetch.py collect "<게임>" --sources "<sources를 쉼표로>"`.
+3. **웹 이미지** (`sources`에 `web`이 있을 때만): 원문에서 말한 장면·시스템을 WebSearch로 찾아(게임 이름 + 시스템 이름, 공략 위키·공식 사이트·기사), 그 장면이 실제로 보이는 그림 주소나 페이지 주소를 `python tools/media_fetch.py add-url "<게임>" "<주소>" --label "웹 · <사이트 이름>"`으로 넣는다. 항목당 최대 1~2개, 전체 6개 이내. 받기에 실패하면 넘어간다. 유튜브에서 특정 장면이 필요하면 `python tools/media_fetch.py youtube "<게임>" "<검색어>"` (영상 장면은 yt-dlp가 있을 때만 나온다).
+4. **후보 보기**: `python tools/media_fetch.py sheets "<게임>"` 이 만든 모음 이미지(`media/cands/sheets/sheet*.jpg`, 왼쪽 위에 후보 id)를 Read로 본다. 개별 그림 파일은 열지 않는다 (사용량 절약).
+5. **나누기**: 원문을 의미 단위(보통 한두 문장)로 나눠 아래 '분류 기준'(3번)으로 칸을 정한다.
+   - `text`: 그 칸에 들어갈 **한국어 1~2문장**. 원문의 뜻과 말투를 살려 다듬되 없는 내용을 지어내지 않는다.
+   - `quote`: 근거가 된 **원문 그대로의 구절** (원문에서 복사, 바꾸지 않음).
+   - `cand`: 그 내용이 가장 잘 보이는 후보 id. 맞는 그림이 없으면 `null` (억지로 붙이지 않는다). 같은 그림을 두 칸에 쓰지 않는다. 사람 캡처(kind `capture`)가 맞으면 그것을 먼저 쓴다.
+   - `area`, `concepts`: 3번 기준과 같다 (키워드 1~2개, 이미 있는 키워드 먼저).
+   - `summary`: 원문 전체를 2~3문장으로 요약한 **요약 평가** (점수는 쓰지 않는다).
+6. **쓰기**: (같은 이름의 plan.json이 이미 있어도 그대로 쓰지 말고 지금 원문으로 새로 만든다) 다음 JSON을 `vault/Games/<게임>/reviews/<리뷰 id>.plan.json`에 Write로 저장한다.
+   ```json
+   {"summary": "…", "items": [
+     {"section": "핵심 재미", "text": "…", "quote": "…", "cand": "c07", "area": "레벨/전투/조작감", "concepts": ["빌드 선택"]}
+   ]}
+   ```
+7. **반영**: `python tools/review_sync.py --game "<게임>" --apply-review <리뷰 id>` — 분류 블록이 만들어지고, 요약 평가가 게임 문서에 들어가고, 리뷰가 `state: organized`가 된다. 같은 리뷰를 다시 정리하면 전 블록은 휴지통으로 가고, 사람이 직접 고른 그림은 이어받는다.
+8. 키워드 정의(5번)·개요(2-4)·다른 게임과의 차이(6번)가 비어 있으면 평소처럼 채운다.
+
+리뷰에서 쓰는 요약 평가는 사람이 쓴 원문에서 나온 것이므로 '사람의 영역' 규칙의 예외다 (apply-review가 쓴다).
 
 ## 1. 대상 찾기
 

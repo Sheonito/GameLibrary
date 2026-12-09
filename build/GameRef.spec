@@ -4,7 +4,7 @@ import os
 
 ROOT = os.path.abspath(os.path.join(SPECPATH, ".."))
 ICON = os.path.join(SPECPATH, "gameref.ico")
-HIDDEN = ["tools.wiki_build", "tools.review_sync"]
+HIDDEN = ["tools.wiki_build", "tools.review_sync", "tools.media_fetch"]
 
 a1 = Analysis([os.path.join(ROOT, "GameRef.py")], pathex=[ROOT], hiddenimports=HIDDEN)
 a2 = Analysis([os.path.join(ROOT, "GameRef_setup.py")], pathex=[ROOT], hiddenimports=HIDDEN)

@@ -25,7 +25,8 @@ SETUP_EXE = "게임 도서관 설치.exe"
 OLD_EXES = ["GameRef.exe", "GameRef 설치.exe"]  # 이름 바꾸기 전 실행 파일
 VAULT_NAME = "GameRef Vault"
 
-WINGET_IDS = {"obs": "OBSProject.OBSStudio", "ffmpeg": "Gyan.FFmpeg", "python": "Python.Python.3.13"}
+WINGET_IDS = {"obs": "OBSProject.OBSStudio", "ffmpeg": "Gyan.FFmpeg", "python": "Python.Python.3.13",
+              "ytdlp": "yt-dlp.yt-dlp"}  # yt-dlp: 리뷰 그림용 유튜브 영상 장면 (선택, 위키의 [설치]로)
 DOWNLOAD_PAGES = {
     "obs": "https://obsproject.com/download",
     "ffmpeg": "https://www.gyan.dev/ffmpeg/builds/",

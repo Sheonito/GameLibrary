@@ -25,9 +25,11 @@ from http.cookies import SimpleCookie
 from pathlib import Path
 from urllib.parse import parse_qs, quote, unquote, urlparse
 
+from tools import fetch_game_info, media_fetch
 from tools import review_sync as rs
 from tools import wiki_build
 
+from . import installer
 from .organizer import CREATE_NO_WINDOW, allowed_tools, find_claude, run_organize
 
 PORTS = range(47615, 47630)
@@ -160,7 +162,7 @@ class WikiServer:
         self.port = 0
         self.httpd: http.server.ThreadingHTTPServer | None = None
         self.lock = threading.Lock()  # 노트 쓰기는 한 번에 하나
-        self.organize = {"running": False, "game": None, "result": None}
+        self.organize = {"running": False, "game": None, "result": None, "stage": "", "kind": ""}
         self.on_changed = None  # (게임 이름|None) -> None : 앱 쪽 미분류 개수 등 갱신용
         self.last_seen = time.time()  # 마지막 요청 시각 (창이 다 닫히면 스스로 꺼지기 위해)
         self.busy = 0  # 진행 중인 Claude 대화 수
@@ -351,7 +353,34 @@ class WikiServer:
                 "comment": c["comment"], "concepts": c["concepts"], "status": c["status"],
                 "img": wiki_build.thumb_url(self.vault, c["marked_image"]) or self.media_url(c["marked_image"]),
                 "clip": self.media_url(c["clip"]),
-                "when": wiki_build._when(c["id"]), "deferred": c["deferred"], "memo": c.get("memo", False)}
+                "when": wiki_build._when(c["id"]), "deferred": c["deferred"], "memo": c.get("memo", False),
+                "review": c.get("review", ""), "quote": c.get("quote", ""), "source_label": c.get("source_label", ""),
+                "source_url": c.get("source_url", "")}
+
+    def tools_paths(self) -> tuple[str | None, str | None]:
+        try:
+            cfg = json.loads((self.root / "config" / "local.json").read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError):
+            cfg = {}
+        ff = cfg.get("ffmpeg") if cfg.get("ffmpeg") and Path(cfg["ffmpeg"]).exists() else shutil.which("ffmpeg")
+        yt = cfg.get("ytdlp") if cfg.get("ytdlp") and Path(cfg["ytdlp"]).exists() else media_fetch.find_ytdlp()
+        return ff, yt
+
+    def review_info(self, game: str) -> dict:
+        g = self.gdir(game)
+        revs = rs.load_reviews(g)
+        cur = rs.get_review(g)
+        try:
+            play = str(rs.fm_dict(rs.split_note(rs.review_path(g).read_text(encoding="utf-8"))[0]).get("play_status") or "")
+        except OSError:
+            play = ""
+        return {"game": g.name, "review": revs[-1] if revs else None, "count": len(revs), "score": cur["score"],
+                "play_status": play, "ytdlp": bool(self.tools_paths()[1]), "organize": self.organize}
+
+    def media_list(self, game: str) -> dict:
+        g = self.gdir(game)
+        items = [dict(c, url=self.media_url(str(g / c["file"]))) for c in media_fetch.load(g)]
+        return {"game": g.name, "items": items, "ytdlp": bool(self.tools_paths()[1])}
 
     def games(self) -> list[dict]:
         out = []
@@ -385,7 +414,33 @@ class WikiServer:
     # -------------------------------------------------- 동작 (POST)
 
     def act(self, path: str, d: dict) -> dict:
+        if path == "/api/media/add":  # 그림 받기는 오래 걸릴 수 있어 노트 잠금 밖에서
+            g = self.gdir(d["game"])
+            ff, yt = self.tools_paths()
+            res = media_fetch.add_url(g, str(d.get("url", "")), str(d.get("label", "")), ff, yt)
+            return {"ok": True, "items": [dict(c, url=self.media_url(str(g / c["file"]))) for c in res["items"]]}
+        if path == "/api/media/youtube":
+            g = self.gdir(d["game"])
+            ff, yt = self.tools_paths()
+            bag = media_fetch.Bag(g, ff)
+            media_fetch.from_youtube(bag, str(d.get("q") or f"{g.name} 게임 플레이"), yt, videos=2)
+            return {"ok": True, "items": [dict(c, url=self.media_url(str(g / c["file"]))) for c in bag.added]}
+        if path == "/api/review/write":
+            return self.write_review(d)
+        if path == "/api/tools/ytdlp":  # 사용자가 위키에서 [설치]를 눌렀을 때만
+            return self.install_ytdlp()
         with self.lock:
+            if path == "/api/game/new":
+                g = rs.create_game(self.vault, str(d.get("name", "")), str(d.get("platform", "PC")))
+                wiki_build.build_all(self.vault)
+                return {"ok": True, "game": g.name, "page": wiki_build.href(g.name)}
+            if path == "/api/block/image":
+                p = self.cap_path(d["game"], d["id"])
+                g = self.gdir(d["game"])
+                cand = d.get("cand") or None
+                rs.set_block_image(g, p, str(cand) if cand else None, by="user")
+                self.changed(g)
+                return {"ok": True, "cap": self.cap_json(rs.read_capture(p))}
             if path == "/api/capture":
                 p = self.cap_path(d["game"], d["id"])
                 if "section" in d:
@@ -484,12 +539,91 @@ class WikiServer:
             return self.start_organize(d.get("game") or None)
         raise ValueError("알 수 없는 요청")
 
+    def ensure_store(self, g: Path) -> None:
+        """리뷰부터 쓴 PC 게임: 상점 정보(store.json)가 없으면 이름이 정확히 같은 스팀 게임에서 가져온다
+        (스크린샷·트레일러 후보를 모으려면 앱 ID가 필요하다). 애매하면 Claude에게 맡긴다."""
+        if (g / "store.json").exists():
+            return
+        try:
+            fm = rs.fm_dict(rs.split_note(rs.review_path(g).read_text(encoding="utf-8"))[0])
+            if str(fm.get("platform") or "PC") == "Mobile" or any(c.get("exe_path") for c in rs.load_captures(g)):
+                return
+            appid = fetch_game_info.exact_match(fetch_game_info.search_store(g.name), g.name)
+            if appid:
+                fetch_game_info.save(fetch_game_info.build_info(appid), g)
+        except Exception:  # noqa: BLE001  못 가져오면 Claude가 2번 절차로 다시 해 본다
+            pass
+
+    def install_ytdlp(self) -> dict:
+        if not self.tools_paths()[1]:
+            ok, out = installer.winget_install("ytdlp")
+            yt = media_fetch.find_ytdlp()
+            if not yt:
+                return {"ok": False, "error": "yt-dlp를 설치하지 못했어요. " + (out.strip().splitlines() or [""])[-1][:120]}
+            cfgp = self.root / "config" / "local.json"
+            try:
+                cfg = json.loads(cfgp.read_text(encoding="utf-8-sig"))
+                cfg["ytdlp"] = yt
+                cfgp.write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
+            except (OSError, ValueError):
+                pass
+        return {"ok": True}
+
+    def write_review(self, d: dict) -> dict:
+        g = self.gdir(d["game"])
+        draft = bool(d.get("draft"))
+        if not draft and self.organize["running"]:
+            return {"ok": False, "error": "Claude가 다른 정리를 하고 있어요. 끝난 뒤 다시 눌러 주세요."}
+        score = d.get("score")
+        score = None if score in ("", None) else max(0.0, min(10.0, round(float(score) * 2) / 2))
+        with self.lock:
+            self.snapshot("game", g.name, "리뷰 쓰기 전 내용")
+            r = rs.write_review(g, d.get("id") or None, str(d.get("play_status", "")), score, str(d.get("text", "")),
+                                [str(x) for x in (d.get("sources") or [])], "draft" if draft else "pending")
+            rs.sync_game(g, build=False)
+            wiki_build.build_all(self.vault)
+        if not draft:
+            self.start_review_job(g, r)
+        return {"ok": True, "review": r}
+
+    def start_review_job(self, g: Path, r: dict) -> None:
+        """이미지 모으기 → Claude 정리(/organize <게임>: 정리 대기 리뷰를 템플릿 블록으로)."""
+        self.organize.update(running=True, game=g.name, result=None, stage="이미지를 모으는 중", kind="review")
+
+        def work():
+            snaps = self.snapshot_all("Claude 리뷰 정리 전 내용")
+            t0 = time.time()
+            try:
+                ff, yt = self.tools_paths()
+                self.ensure_store(g)
+                try:
+                    media_fetch.collect(g, ff, yt, r.get("sources") or None, log=lambda *_: None)
+                except Exception:  # noqa: BLE001  이미지가 없어도 글 정리는 한다
+                    pass
+                self.organize["stage"] = "Claude가 정리하는 중"
+                res = run_organize(self.root, self.vault, g.name, self.model)
+                left = [x for x in rs.load_reviews(g) if x["state"] == "pending"]
+                if res.get("ok") and left:
+                    res = {"ok": False, "error": "Claude가 리뷰를 정리하지 못했어요. 다시 눌러 주세요."}
+                res["seconds"] = round(time.time() - t0)
+            except Exception as e:  # noqa: BLE001
+                res = {"ok": False, "error": f"{type(e).__name__}: {e}"}
+            self.prune_unchanged(snaps)
+            self.organize.update(running=False, stage="",
+                                 result={k: res.get(k) for k in ("ok", "error", "seconds", "remaining")})
+            if self.on_changed:
+                try:
+                    self.on_changed(g.name)
+                except Exception:  # noqa: BLE001
+                    pass
+        threading.Thread(target=work, daemon=True).start()
+
     def start_organize(self, game: str | None) -> dict:
         if self.organize["running"]:
             return {"ok": False, "error": "이미 분류 중이에요."}
         if game:
             self.gdir(game)
-        self.organize.update(running=True, game=game, result=None)
+        self.organize.update(running=True, game=game, result=None, stage="Claude가 분류하는 중", kind="organize")
 
         def work():
             snaps = self.snapshot_all("Claude 분류 전 내용")
@@ -498,7 +632,7 @@ class WikiServer:
             except Exception as e:  # noqa: BLE001
                 res = {"ok": False, "error": f"{type(e).__name__}: {e}"}
             self.prune_unchanged(snaps)
-            self.organize.update(running=False, result={k: res.get(k) for k in ("ok", "error", "seconds", "remaining")})
+            self.organize.update(running=False, stage="", result={k: res.get(k) for k in ("ok", "error", "seconds", "remaining")})
             if self.on_changed:
                 try:
                     self.on_changed(game)
@@ -641,6 +775,10 @@ class WikiServer:
                         return self._json(srv.board(q.get("game", "")))
                     if u.path == "/api/organize":
                         return self._json(srv.organize)
+                    if u.path == "/api/review/get":
+                        return self._json(srv.review_info(q.get("game", "")))
+                    if u.path == "/api/media":
+                        return self._json(srv.media_list(q.get("game", "")))
                     if u.path == "/api/doc":
                         return self._json(srv.doc(q.get("type", ""), q.get("name", "")))
                     if u.path == "/api/history":

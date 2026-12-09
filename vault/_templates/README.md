@@ -19,6 +19,24 @@
 
 본문 = 마크를 새긴 이미지 + 코멘트 (그대로 둠).
 
+플레이 후 리뷰에서 나온 블록(`review`가 있는 캡처 노트)은 다음 필드가 더 있습니다. `media`는 그림이 있으면 `web`, 글만 있으면 `note`.
+
+| 필드 | 값 | 누가 채우나 |
+|---|---|---|
+| `review` | 근거가 된 리뷰 원문 id (`reviews/<id>.md`) | 툴 |
+| `quote` | 원문에서 그대로 옮긴 구절 | Claude |
+| `source_kind` | `store` · `trailer` · `youtube` · `web` · `capture` | 툴 |
+| `source_label` | 그림 출처 표시 (예: `트레일러 장면 0:42`) | 툴 |
+| `source_url` | 그림 원본 주소 | 툴 |
+| `source_cand` | 그림 후보 id (`media/cands/cands.json`) | 툴 |
+| `image_by` | `claude`(Claude가 고름) · `user`(위키에서 바꿈, 다시 정리해도 유지) | 툴 |
+
+## reviews/*.md (플레이 후 리뷰 원문)
+
+`Games/<게임>/reviews/<YYYYmmdd-HHMMSS>.md`. frontmatter: `type: review`, `id`, `game`, `play_status`(플레이 중·완료·중단), `score`, `sources`(그림 출처), `state`(`draft` 임시 저장 · `pending` 정리 대기 · `organized` 정리됨), `created`, `updated`. 본문 = 사람이 쓴 글 그대로. Claude가 나눈 결과는 옆의 `<id>.plan.json`에 남습니다.
+
+그림 후보는 `Games/<게임>/media/cands/` (`cNN.jpg` + `cands.json`, 후보 모음 이미지 `sheets/`).
+
 ## game-review.md (리뷰 노트)
 
 - `<!-- auto:… -->` … `<!-- /auto:… -->` 사이만 자동으로 수정됩니다.

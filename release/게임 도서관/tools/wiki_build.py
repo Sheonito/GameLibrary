@@ -164,7 +164,7 @@ background:var(--soft);font-size:14px}
 /* 캡처 */
 .caps{display:flex;flex-direction:column;gap:10px}
 .cap{display:flex;gap:14px;border:1px solid var(--line);border-radius:6px;padding:9px;background:var(--paper);scroll-margin-top:70px}
-.cap .im{position:relative;width:240px;max-width:42%;flex:0 0 auto}
+.cap .im{position:relative;width:240px;max-width:42%;flex:0 0 auto;align-self:flex-start}
 .cap img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:3px;cursor:zoom-in;background:#111}
 .cap .im .p{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.7);color:#fff;border-radius:4px;padding:0 6px;font-size:12px;pointer-events:none}
 .cap .tx{min-width:0;flex:1}
@@ -210,6 +210,79 @@ a.drop{outline:2px dashed var(--brand);background:var(--soft);font-weight:700}
 #utoast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;background:#1d2725;color:#fff;border-radius:7px;
  padding:9px 10px 9px 16px;font-size:14px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100vw - 32px)}
 #utoast button{border:0;background:none;color:#7fe3d6;font:inherit;font-weight:700;cursor:pointer;padding:2px 6px}
+/* 플레이 후 리뷰 */
+.rvbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:10px 0 4px;
+background:var(--paper);font-size:14px}
+.rvbar .sp{flex:1}.rvbar a{white-space:nowrap}
+.rvbar.empty{background:var(--soft);border-style:dashed}.rvbar.empty span{flex:1 1 300px}
+.rvbar .pst{border-radius:10px;padding:1px 10px;font-weight:700;font-size:13px;background:var(--chip);color:var(--chip-ink)}
+.rvbar .pst.stop{background:#fdecea;color:#c0392b}.rvbar .pst.ing{background:#fff3e0;color:#b25e00}
+.rvbar .rsc b{font-size:1.25em;color:var(--brand)}
+.rvprog{display:flex;align-items:center;gap:8px;border:1px solid var(--brand);border-radius:8px;padding:8px 12px;margin:6px 0;background:var(--chip);
+color:var(--chip-ink);font-size:14px;font-weight:700}
+.rvprog[hidden]{display:none}
+.rvprog .zero{font-weight:400}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+.rvorig{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.rvorig .m{display:flex;gap:10px;font-size:13px;margin-bottom:6px}.rvorig .t{white-space:pre-wrap;font-size:15px;line-height:1.65}
+.cap .im .src{position:absolute;left:6px;bottom:6px;max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+background:rgba(0,0,0,.68);color:#fff;border-radius:4px;padding:1px 7px;font-size:11.5px;pointer-events:none}
+.cap .im .ia{position:absolute;right:6px;top:6px;display:flex;gap:4px;opacity:0;transition:opacity .12s}
+.cap .im .ia[hidden]{display:none}
+.cap .im:hover .ia,.cap .im:focus-within .ia{opacity:1}
+.cap .im .ia button{border:0;border-radius:5px;background:rgba(0,0,0,.72);color:#fff;font:inherit;font-size:12px;padding:3px 8px;cursor:pointer}
+.cap .im .ia button:hover{background:var(--brand)}
+@media(hover:none){.cap .im .ia{opacity:1}}
+.cap .im.add{display:flex}.cap .im.add[hidden]{display:none}
+.cap .im.add button{width:100%;aspect-ratio:16/9;border:1.5px dashed var(--line);border-radius:4px;background:var(--soft);
+color:var(--dim);font:inherit;font-size:13.5px;cursor:pointer}
+.cap .im.add button:hover{border-color:var(--brand);color:var(--brand)}
+details.orig{font-size:12.5px;margin-top:4px}
+details.orig summary{cursor:pointer;color:var(--link);width:max-content;list-style:none}
+details.orig summary::-webkit-details-marker{display:none}
+details.orig summary::before{content:"❝ "}
+details.orig blockquote{margin:4px 0 0;padding:6px 10px;border-left:3px solid var(--line);background:var(--soft);color:var(--dim);white-space:pre-wrap;font-size:13.5px}
+#mdim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:60;display:none}#mdim.open{display:block}
+#modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:61;width:min(680px,calc(100vw - 24px));max-height:calc(100vh - 40px);
+background:var(--paper);border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.35);display:none;flex-direction:column}
+#modal.open{display:flex}#modal.pkm{width:min(980px,calc(100vw - 24px))}
+.md-h{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.md-h b{font-size:16px;white-space:nowrap}.md-h .zero{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.md-h .x{margin-left:auto;border:0;background:none;cursor:pointer;color:var(--dim);line-height:1;padding:4px}
+.md{padding:16px 18px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:12px}
+.md-f{display:flex;align-items:center;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}.md-f .sp{flex:1}
+.md .l{font-size:13px;font-weight:700;color:var(--dim)}.md .hint{font-size:12.5px;color:var(--dim);margin-top:-6px}
+.rvf{display:flex;flex-direction:column;gap:12px}
+.ngin{border:1px solid var(--line);border-radius:7px;padding:8px 11px;font:inherit;font-size:15px;background:var(--paper);color:var(--text)}
+.rvf .rrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.rvf .seg button[aria-pressed="true"]{background:var(--chip);color:var(--brand);font-weight:700}
+.rvf input[type=number]{width:80px;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit;background:var(--paper);color:var(--text)}
+.rvf textarea{width:100%;min-height:260px;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font:inherit;font-size:15px;line-height:1.65;
+background:var(--paper);color:var(--text);resize:vertical}
+.rvf textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--chip)}
+.srcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.srcs label{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;font-size:14px}
+.srcs label:has(input:checked){border-color:var(--brand);background:var(--chip)}
+.srcs input{margin-top:3px;accent-color:var(--brand)}.srcs span{display:flex;flex-direction:column}.srcs small{color:var(--dim);font-size:12px}
+.pk-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.pk-tabs{display:flex;flex-wrap:wrap;gap:4px}
+.pk-tabs button{border:1px solid var(--line);background:var(--paper);color:var(--text);border-radius:16px;padding:4px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+.pk-tabs button span{margin-left:5px;color:var(--dim);font-size:12px}
+.pk-tabs button[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.pk-tabs button[aria-selected="true"] span{color:#fff}
+.md>*{flex-shrink:0}
+.pk-find,.pk-url{display:flex;gap:6px;flex:1 1 260px;max-width:420px}.pk-url{flex:none;max-width:none}
+.pk-find input,.pk-url input{flex:1;min-width:0;border:1px solid var(--line);border-radius:7px;padding:6px 10px;font:inherit;font-size:14px;background:var(--paper);color:var(--text)}
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;min-height:120px}
+.pk{position:relative;border:2px solid transparent;border-radius:8px;padding:0;background:var(--soft);cursor:pointer;overflow:hidden;text-align:left;color:var(--text);font:inherit}
+.pk img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#111}
+.pk .lb{display:block;padding:4px 7px;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk .bd{position:absolute;left:6px;top:6px;background:var(--brand);color:#fff;border-radius:4px;padding:1px 7px;font-size:11.5px;font-weight:700}
+.pk:hover{border-color:var(--chip-line)}.pk[aria-pressed="true"]{border-color:var(--brand);box-shadow:0 0 0 2px var(--chip)}
+.pk[aria-pressed="true"]::after{content:"✓";position:absolute;right:6px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;
+display:grid;place-items:center;font-size:13px;font-weight:800}
 .card.memo .cv{display:none}
 .tblwrap{overflow-x:auto}
 table.sim{width:100%;border-collapse:collapse;border:2px solid var(--brand);font-size:14px}
@@ -753,17 +826,144 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-iedit]');
  td.querySelector('[data-a=x]').onclick=cancel;td.querySelector('[data-a=s]').onclick=save;
  f.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();save();}else if(ev.key==='Escape')cancel();};});
 
-/* ---------- Claude 분류 (메뉴 상자의 [분류], 게임 문서·보드 뷰 공용) ---------- */
+/* ---------- Claude 분류 · 리뷰 정리 (메뉴 상자의 [분류]·[리뷰 쓰기], 게임 문서·보드 뷰 공용) ---------- */
 let orgTimer=null;
-const orgBtn=on=>document.querySelectorAll('[data-act=organize]').forEach(b=>{b.disabled=on;b.classList.toggle('busy',on);
+const orgBtn=(on,stage)=>{document.querySelectorAll('[data-act=organize]').forEach(b=>{b.disabled=on;b.classList.toggle('busy',on);
  b.lastElementChild.textContent=on?'분류 중…':'분류';});
+ document.querySelectorAll('[data-act=review]').forEach(b=>b.disabled=on);
+ const p=document.getElementById('rvprog');if(p){p.hidden=!on;if(on)p.innerHTML=`<span class="spin"></span>${h(stage||'Claude가 정리하는 중')}… <span class="zero">창을 닫아도 계속돼요</span>`;}};
 function orgWatch(){orgBtn(true);clearInterval(orgTimer);orgTimer=setInterval(async()=>{const o=await GL.api('/api/organize').catch(()=>null);
- if(!o||o.running)return;clearInterval(orgTimer);orgBtn(false);const r=o.result||{};
- GL.toast(r.ok?`분류를 마쳤어요 (${r.seconds||0}초)`:('분류 실패: '+(r.error||'')).slice(0,120));if(r.ok)setTimeout(()=>location.reload(),1200);},2000);}
+ if(!o)return;if(o.running){orgBtn(true,o.stage);return;}clearInterval(orgTimer);orgBtn(false);const r=o.result||{};const rv=o.kind==='review';
+ GL.toast(r.ok?`${rv?'리뷰를 템플릿에 정리했어요':'분류를 마쳤어요'} (${r.seconds||0}초)`:((rv?'리뷰 정리 실패: ':'분류 실패: ')+(r.error||'')).slice(0,140));
+ if(r.ok)setTimeout(()=>location.reload(),1200);},2000);}
 async function startOrganize(){const g=GL.page.game;if(!g)return;
  try{await GL.api('/api/organize',{game:g});GL.toast('Claude가 분류하고 있어요 (보통 30초~1분)');orgWatch();}catch(e){GL.toast(e.message);}}
-GL.ready.then(async live=>{if(!live||!document.querySelector('[data-act=organize]'))return;
+GL.ready.then(async live=>{if(!live||!document.querySelector('[data-act=organize],#rvprog'))return;
  const o=await GL.api('/api/organize').catch(()=>null);if(o&&o.running)orgWatch();});
+
+/* ---------- 가운데 창 (리뷰 쓰기 · 그림 바꾸기) ---------- */
+const mdim=document.createElement('div');mdim.id='mdim';const md=document.createElement('div');md.id='modal';
+md.setAttribute('role','dialog');md.setAttribute('aria-modal','true');document.body.append(mdim,md);
+GL.closeModal=()=>{md.className='';mdim.classList.remove('open');md.innerHTML='';md._close=null;};
+GL.modal=(title,sub,body,foot,cls)=>{md.className='open '+(cls||'');md.setAttribute('aria-label',title);
+ md.innerHTML=`<div class="md-h"><b>${h(title)}</b><span class="zero">${h(sub||'')}</span><button class="x" title="닫기">${ICON('close')}</button></div>
+  <div class="md">${body}</div><div class="md-f">${foot}</div>`;md._close=GL.closeModal;
+ md.querySelector('.x').onclick=()=>md._close();md.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>md._close());
+ mdim.classList.add('open');return md;};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&md._close){e.preventDefault();e.stopPropagation();md._close();}},true);
+
+/* ---------- 플레이 후 리뷰 쓰기 ---------- */
+const PLAY=['플레이 중','완료','중단'];
+const SRCS=[['store','스토어 스크린샷','상점 페이지의 공식 스크린샷'],['trailer','트레일러 장면','공식 트레일러에서 뽑은 장면'],
+ ['youtube','유튜브 플레이 영상','다른 사람의 플레이 영상 장면'],['web','웹','공략 위키·기사 그림 (Claude가 찾아요)'],['capture','내 캡처','플레이하며 찍어 둔 캡처']];
+const YT_HINT=`<div class="hint ythint">유튜브는 지금 썸네일만 가져와요. 영상 속 장면까지 뽑으려면 무료 도구 yt-dlp가 필요해요. <button class="lnk" data-ytinstall>설치</button></div>`;
+async function installYtdlp(b){if(!confirm('yt-dlp(유튜브 영상 장면을 뽑는 무료 도구)를 설치할까요?\nWindows 앱 설치 도구(winget)로 설치하고, 1분쯤 걸려요.'))return;
+ b.disabled=true;b.textContent='설치 중…';
+ try{await GL.api('/api/tools/ytdlp',{});GL.toast('yt-dlp를 설치했어요. 이제 영상 장면도 뽑아요.');document.querySelectorAll('.ythint').forEach(x=>x.remove());}
+ catch(e){GL.toast(e.message);b.disabled=false;b.textContent='설치';}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ytinstall]');if(b&&GL.live){e.preventDefault();installYtdlp(b);}});
+async function openReview(){const game=GL.page.game;if(!game)return;let info;
+ try{info=await GL.api('/api/review/get?game='+encodeURIComponent(game));}catch(e){GL.toast(e.message);return;}
+ if(info.organize&&info.organize.running){GL.toast('Claude가 정리하고 있어요. 끝난 뒤에 다시 열어 주세요.');return;}
+ const r=info.review||{};const KEY='gl_rv_'+game;
+ const st={id:r.id||null,play:r.play_status||info.play_status||'완료',score:r.score??info.score??'',text:r.text||'',sources:r.sources||SRCS.map(s=>s[0])};
+ let back=null;try{back=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+ const restored=!!(back&&back.id===st.id&&back.text&&back.text!==st.text);if(restored)Object.assign(st,back);
+ const sub=r.state==='organized'?'고쳐 쓰면 Claude가 다시 나눠 넣어요 (직접 고른 그림은 그대로)':r.state==='draft'?'임시 저장한 글':'';
+ GL.modal('리뷰 쓰기 · '+game,sub,`<div class="rvf">
+  ${restored?'<div class="notice">저장하지 않고 닫았던 글을 되살렸어요.</div>':''}
+  <div class="rrow"><span class="l">플레이</span><div class="seg" id="rp">${PLAY.map(p=>`<button type="button" data-p="${h(p)}" aria-pressed="${p===st.play}">${h(p)}</button>`).join('')}</div>
+   <span class="l" style="margin-left:12px">점수</span><input id="rs" type="number" min="0" max="10" step="0.5" value="${h(st.score)}" placeholder="0~10" aria-label="점수"><span class="zero">/ 10</span></div>
+  <textarea id="rt" aria-label="리뷰" placeholder="플레이를 마치고 느낀 점을 자유롭게 써 주세요. 순서와 형식은 상관없어요.&#10;&#10;예) 처음 10분에 무엇이 붙잡았는지, 계속하게 만든 재미, 다른 게임과 다른 점, 좋았던 점, 아쉬웠던 점…&#10;&#10;Claude가 문장을 훅 · 핵심 재미 · 차별점 · 장점 · 아쉬운 점 칸에 나눠 넣고, 장면마다 맞는 그림을 찾아 붙여요.">${h(st.text)}</textarea>
+  <div class="hint" id="rc"></div>
+  <span class="l">그림을 가져올 곳</span>
+  <div class="srcs">${SRCS.map(([k,t,d])=>`<label title="${h(d)}"><input type="checkbox" value="${k}" ${st.sources.includes(k)?'checked':''}><span><b>${h(t)}</b><small>${h(d)}</small></span></label>`).join('')}</div>
+  ${info.ytdlp?'':YT_HINT}</div>`,
+  `<span class="zero" id="rsv"></span><span class="sp"></span><button class="btn" id="rd">임시 저장</button>
+   <button class="btn pri" id="ro">${ICON('auto_awesome')}템플릿으로 정리하기</button>`,'rvm');
+ const ta=md.querySelector('#rt'),rc=md.querySelector('#rc');let dirty=restored;
+ const val=()=>({id:st.id,text:ta.value,play:st.play,score:md.querySelector('#rs').value,
+  sources:[...md.querySelectorAll('.srcs input:checked')].map(x=>x.value)});
+ const cnt=()=>{const n=ta.value.trim().length;rc.textContent=n?`${n}자 · 길게 쓸수록 칸이 풍부해져요`:'몇 문장이어도 괜찮아요';};cnt();
+ const keep=()=>{dirty=true;try{localStorage.setItem(KEY,JSON.stringify(val()));}catch(e){}};
+ ta.oninput=()=>{cnt();keep();};md.querySelector('#rs').oninput=keep;md.querySelectorAll('.srcs input').forEach(x=>x.onchange=keep);
+ md.querySelectorAll('#rp button').forEach(b=>b.onclick=()=>{st.play=b.dataset.p;keep();
+  md.querySelectorAll('#rp button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+ md._close=()=>{if(dirty&&ta.value.trim()&&!confirm('쓰던 리뷰를 닫을까요?\n(이 컴퓨터에 남겨 둬서 다시 열면 되살아나요)'))return;GL.closeModal();};
+ const send=async draft=>{const v=val();if(!v.text.trim()){GL.toast('리뷰를 먼저 써 주세요');ta.focus();return;}
+  if(!draft&&!v.sources.length){GL.toast('그림을 가져올 곳을 하나 이상 골라 주세요');return;}
+  md.querySelectorAll('.md-f .btn').forEach(b=>b.disabled=true);
+  try{const res=await GL.api('/api/review/write',{game,id:v.id,play_status:v.play,score:v.score,text:v.text,sources:v.sources,draft});
+   st.id=res.review.id;dirty=false;try{localStorage.removeItem(KEY);}catch(e){}
+   if(draft){md.querySelector('#rsv').textContent='임시 저장했어요 · '+new Date().toTimeString().slice(0,5);}
+   else{GL.closeModal();GL.toast('그림을 모으고 Claude가 칸에 나눠 넣어요 (보통 1~3분)');orgWatch();return;}}
+  catch(e){GL.toast(e.message);}
+  md.querySelectorAll('.md-f .btn').forEach(b=>b.disabled=false);};
+ md.querySelector('#rd').onclick=()=>send(true);md.querySelector('#ro').onclick=()=>send(false);
+ ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-rv]');if(!a)return;e.preventDefault();
+ if(a.dataset.rv==='write'){if(GL.live)openReview();return;}
+ const list=GL.page.reviews||[];if(!list.length){GL.toast('아직 정리한 리뷰가 없어요');return;}
+ GL.drawer('리뷰 원문',GL.page.game,list.slice().reverse().map(r=>`<div class="rvorig"><div class="m">${r.play_status?`<b>${h(r.play_status)}</b>`:''}
+  ${r.score!=null?`<span>${h(r.score)} / 10</span>`:''}<span class="zero">${h((r.updated||r.created||'').slice(0,16))}</span></div><div class="t">${h(r.text)}</div></div>`).join(''),
+  `<span class="sp"></span>${GL.live?'<button class="btn" id="rvw">리뷰 다시 쓰기</button>':''}<button class="btn pri" data-x>닫기</button>`);
+ const w=dr.querySelector('#rvw');if(w)w.onclick=()=>{GL.closeDrawer();openReview();};});
+
+/* 캡처 없이 플레이한 게임: 이름만 정하고 리뷰부터 */
+document.addEventListener('click',e=>{const a=e.target.closest('[data-newgame]');if(!a||!GL.live)return;e.preventDefault();let plat='PC';
+ GL.modal('새 게임 리뷰','캡처 없이 플레이한 게임도 리뷰부터 쓸 수 있어요',`<div class="rvf">
+  <label class="l" for="ng">게임 이름</label><input id="ng" class="ngin" placeholder="예: 하데스, Hades" autocomplete="off">
+  <div class="rrow"><span class="l">플랫폼</span><div class="seg" id="np"><button type="button" data-p="PC" aria-pressed="true">PC (스팀)</button><button type="button" data-p="Mobile" aria-pressed="false">모바일</button></div></div>
+  <div class="hint">상점 정보와 그림은 Claude가 이름으로 찾아요. 이름은 상점에 나오는 이름이 가장 잘 찾아져요.</div></div>`,
+  `<span class="sp"></span><button class="btn" data-x>취소</button><button class="btn pri" id="nok">${ICON('edit')}리뷰 쓰러 가기</button>`);
+ const inp=md.querySelector('#ng');inp.focus();
+ md.querySelectorAll('#np button').forEach(b=>b.onclick=()=>{plat=b.dataset.p;md.querySelectorAll('#np button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+ const go=async()=>{const name=inp.value.trim();if(!name){inp.focus();return;}
+  try{const r=await GL.api('/api/game/new',{name,platform:plat});location.href=r.page+'#review';}catch(err){GL.toast(err.message);}};
+ md.querySelector('#nok').onclick=go;inp.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();go();}};});
+GL.ready.then(live=>{if(live&&GL.page.type==='game'&&location.hash==='#review'){history.replaceState(null,'',location.pathname);openReview();}});
+
+/* ---------- 리뷰 블록의 그림: 바꾸기 · 출처 열기 · 빼기 ---------- */
+const KIND={capture:'내 캡처',store:'스토어',trailer:'트레일러',youtube:'유튜브',web:'웹'};
+async function setImage(el,cand){await GL.api('/api/block/image',{game:GL.page.game,id:el.dataset.id,cand});}
+async function unimg(el){const old=el.dataset.cand;try{await setImage(el,null);}catch(e){GL.toast(e.message);return;}
+ const im=el.querySelector('.im');if(im)im.outerHTML='<div class="im add"><button data-pick>+ 그림 넣기</button></div>';el.dataset.cand='';
+ GL.undo('그림을 뺐어요',old?async()=>{await setImage(el,old);location.reload();}:null);}
+async function openPicker(el){const game=GL.page.game,cur=el.dataset.cand||'';let data;
+ try{data=await GL.api('/api/media?game='+encodeURIComponent(game));}catch(e){GL.toast(e.message);return;}
+ let items=data.items||[],tab='all',sel=cur;
+ GL.modal(cur?'그림 바꾸기':'그림 넣기',GL.short(el.dataset.raw),`<div class="pk-top"><div class="pk-tabs" role="tablist" aria-label="출처"></div>
+  <form class="pk-find" id="pf"><input placeholder="유튜브에서 더 찾기 (예: ${h(game)} 보스전)" aria-label="유튜브 검색어"><button class="btn">찾기</button></form></div>
+  <div class="pk-grid" id="pg"></div>
+  <form class="pk-url" id="pu"><input placeholder="그림 · 웹 페이지 · 유튜브 주소 붙여넣기 (유튜브는 주소 끝 &t=초 로 장면을 골라요)" aria-label="주소"><button class="btn">가져오기</button></form>
+  ${data.ytdlp?'':YT_HINT}`,
+  `${cur?'<button class="btn danger" id="pn">그림 빼기</button>':''}<span class="sp"></span><button class="btn" data-x>취소</button><button class="btn pri" id="pok" disabled>이 이미지로</button>`,'pkm');
+ const apply=async c=>{try{await setImage(el,c);GL.closeModal();location.reload();}catch(e){GL.toast(e.message);}};
+ const draw=()=>{const n=k=>k==='all'?items.length:items.filter(x=>x.kind===k).length;
+  md.querySelector('.pk-tabs').innerHTML=['all',...Object.keys(KIND)].filter(k=>k==='all'||n(k)).map(k=>
+   `<button type="button" role="tab" data-k="${k}" aria-selected="${k===tab}">${k==='all'?'전체':KIND[k]}<span>${n(k)}</span></button>`).join('');
+  const list=items.filter(x=>tab==='all'||x.kind===tab);
+  md.querySelector('#pg').innerHTML=list.length?list.map(x=>`<button type="button" class="pk" data-c="${h(x.id)}" aria-pressed="${x.id===sel}" title="${h(x.label)}">
+   <img loading="lazy" src="${h(x.url)}" alt=""><span class="lb">${h(x.label)}</span>${x.id===cur?`<span class="bd">${el.dataset.imgby==='claude'?'Claude 추천':'지금 그림'}</span>`:''}</button>`).join('')
+   :'<div class="zero" style="padding:30px;text-align:center">아직 후보가 없어요. 위에서 찾거나 아래에 주소를 붙여 넣어 보세요.</div>';
+  md.querySelector('#pok').disabled=!sel||sel===cur;
+  md.querySelectorAll('.pk-tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.k;draw();});
+  md.querySelectorAll('.pk').forEach(b=>{b.onclick=()=>{sel=b.dataset.c;draw();};b.ondblclick=()=>apply(b.dataset.c);});};
+ const busy=(f,on)=>f.querySelectorAll('input,button').forEach(x=>x.disabled=on);
+ md.querySelector('#pf').onsubmit=async e=>{e.preventDefault();const f=e.target,q=f.querySelector('input').value.trim()||(game+' 게임 플레이');
+  busy(f,true);GL.toast('유튜브에서 찾는 중… (10~30초)');
+  try{const r=await GL.api('/api/media/youtube',{game,q});items=items.concat(r.items);if(r.items.length)tab='youtube';draw();
+   GL.toast(r.items.length?`${r.items.length}장을 더 찾았어요`:'새 그림을 찾지 못했어요');}catch(err){GL.toast(err.message);}busy(f,false);};
+ md.querySelector('#pu').onsubmit=async e=>{e.preventDefault();const f=e.target,url=f.querySelector('input').value.trim();if(!url)return;
+  busy(f,true);try{const r=await GL.api('/api/media/add',{game,url});if(!r.items.length)throw new Error('그 주소에서 그림을 찾지 못했어요');
+   items=items.concat(r.items);sel=r.items[0].id;tab='all';f.querySelector('input').value='';draw();
+   md.querySelector('#pg [aria-pressed="true"]')?.scrollIntoView({block:'nearest'});}catch(err){GL.toast(err.message);}busy(f,false);};
+ const pn=md.querySelector('#pn');if(pn)pn.onclick=()=>{GL.closeModal();unimg(el);};
+ md.querySelector('#pok').onclick=()=>apply(sel);draw();}
+GL.ready.then(live=>{if(!live||GL.page.type!=='game')return;
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-pick],[data-srcopen],[data-unimg]');if(!b)return;
+  const el=b.closest('.cap[data-id]');if(!el)return;e.preventDefault();e.stopPropagation();
+  if(b.matches('[data-pick]'))openPicker(el);else if(b.matches('[data-srcopen]'))window.open(el.dataset.srcurl,'_blank','noopener');else unimg(el);});});
 
 /* ---------- 역사 ---------- */
 async function openHistory(){const p=GL.page;const kind=p.type==='kw'?'kw':'game';const name=kind==='kw'?p.kw:p.game;let list;
@@ -779,7 +979,7 @@ async function openHistory(){const p=GL.page;const kind=p.type==='kw'?'kw':'game
  dr.querySelector('#hr').onclick=async()=>{if(!cur||!confirm('이 버전으로 되돌릴까요?\n(지금 내용도 역사에 남아서 다시 돌아올 수 있어요)'))return;
   try{await GL.api('/api/history/restore',{kind,name,id:cur});location.reload();}catch(e){GL.toast(e.message);}};}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a||!GL.live)return;e.preventDefault();
- if(a.dataset.act==='history')openHistory();else if(a.dataset.act==='organize')startOrganize();});
+ if(a.dataset.act==='history')openHistory();else if(a.dataset.act==='organize')startOrganize();else if(a.dataset.act==='review')openReview();});
 
 /* ---------- Claude에게 요청 ---------- */
 GL.ready.then(live=>{if(!live)return;
@@ -1187,6 +1387,7 @@ class Ctx:
         self.games = {g.name: g for g in self.gdirs}
         self.caps = {g.name: rs.load_captures(g) for g in self.gdirs}
         self.info = {g.name: read_review(g) for g in self.gdirs}
+        self.reviews = {g.name: rs.load_reviews(g) for g in self.gdirs}  # 플레이 후 리뷰 원문 (reviews/*.md)
         self.store = {}
         for g in self.gdirs:
             try:
@@ -1387,7 +1588,9 @@ def acts_html(board_game: str | None, board_on: bool = False) -> str:
         b = ""
     org = (f'<button class="live-only" data-act="organize" hidden title="Claude가 미분류 캡처를 나누고, 비어 있는 장르·개요·다른 게임과의 차이를 채워요">'
            f'{ic("inbox")}<span>분류</span></button>' if b else "")
-    return (f'<div class="acts">{b}{org}'
+    rv = (f'<button class="live-only" data-act="review" hidden title="플레이를 마친 뒤 리뷰를 쓰면 Claude가 템플릿 칸에 나눠 넣고 그림을 찾아 붙여요">'
+          f'{ic("edit")}<span>리뷰 쓰기</span></button>' if b else "")
+    return (f'<div class="acts">{b}{rv}{org}'
             f'<button data-claude>{ic("claude")}<span>Claude</span></button>'
             f'<button class="live-only" data-act="history" hidden>{ic("history")}<span>역사</span></button></div>')
 
@@ -1419,18 +1622,35 @@ def cap_html(ctx: Ctx, doc: Doc, game: str, c: dict, show_sec: bool = False, sho
     if c["section_by"] in ("manual", "user") and c["section"] != rs.UNSORTED:
         tags.append('<span class="zero">직접 분류</span>')
     comment = esc(c["comment"]) if c["comment"] else '<span class="zero">(의견 없음)</span>'
-    memo = c.get("memo")
+    rv = bool(c.get("review"))  # 플레이 후 리뷰에서 나온 블록 (그림은 스토어·영상·웹 후보에서)
+    memo = c.get("memo") and not rv
+    if rv:
+        tags.append('<span class="zero">리뷰에서</span>')
     attrs = (f' data-game="{esc(game)}" data-id="{esc(c["id"])}" data-sec="{esc(c["section"])}" data-by="{esc(c["section_by"])}"'
              f' data-raw="{esc(c["comment"])}"' if block else "")
-    media = "" if memo or not img else (
-        f'<div class="im"><img class="zoom" loading="lazy" src="{ctx.thumb(game, c["marked_image"])}" data-full="{img}"'
-        + (f' data-clip="{clip}"' if clip else "") + ' alt="">'
-        + ('<span class="p">▶ 영상</span>' if clip else "") + '</div>')
+    if rv and block:
+        m = re.search(r"-(c\d+)\.jpg$", c.get("marked_image") or "")
+        cand = "" if c.get("memo") else (c.get("source_cand") or (m.group(1) if m else ""))
+        attrs += (f' data-review="{esc(c["review"])}" data-cand="{esc(cand)}" data-imgby="{esc(c.get("image_by", ""))}"'
+                  f' data-srcurl="{esc(c.get("source_url", "") if c.get("source_url", "").startswith("http") else "")}"')
+    chip = (f'<span class="src" title="그림 출처">{esc(c.get("source_label"))}</span>' if rv and c.get("source_label") else "")
+    acts = ('<span class="ia live-only" hidden><button data-pick>바꾸기</button>'
+            + ('<button data-srcopen>출처 열기</button>' if rv and str(c.get("source_url", "")).startswith("http") else "")
+            + '<button data-unimg>빼기</button></span>') if rv and block else ""
+    if rv and (c.get("memo") or not img):
+        media = ('<div class="im add live-only" hidden><button data-pick>+ 그림 넣기</button></div>' if block else "")
+    else:
+        media = "" if memo or not img else (
+            f'<div class="im"><img class="zoom" loading="lazy" src="{ctx.thumb(game, c["marked_image"])}" data-full="{img}"'
+            + (f' data-clip="{clip}"' if clip else "") + ' alt="">'
+            + ('<span class="p">▶ 영상</span>' if clip else "") + chip + acts + '</div>')
+    orig = (f'<details class="orig"><summary>원문</summary><blockquote>{esc(c["quote"])}</blockquote></details>'
+            if rv and c.get("quote") else "")
     handle = ('<button class="hd live-only" hidden title="끌어서 다른 분류로 옮기기 · 누르면 메뉴" aria-label="블록 메뉴"></button>'
               if block else "")
     return (f'<div class="cap{" memo" if memo else ""}" id="c{esc(c["id"])}"{attrs}>{handle}{media}'
-            f'<div class="tx"><div class="cm">{comment}</div><div class="tg">{"".join(tags)}</div>'
-            f'<div class="when">{"메모" if memo else "캡처"} {esc(_when(c["id"]))}<button class="lnk live-only edit-cap" data-game="{esc(game)}" '
+            f'<div class="tx"><div class="cm">{comment}</div>{orig}<div class="tg">{"".join(tags)}</div>'
+            f'<div class="when">{"리뷰" if rv else "메모" if memo else "캡처"} {esc(_when(c["id"]))}<button class="lnk live-only edit-cap" data-game="{esc(game)}" '
             f'data-id="{esc(c["id"])}" hidden>편집</button></div></div></div>')
 
 
@@ -1537,13 +1757,30 @@ def build_game(ctx: Ctx, game: str) -> str:
                  '<span class="live-only" hidden>[편집]으로 직접 쓸 수도 있어요.</span></div>')
     sec("s-compare", "다른 게임과의 차이", cbody, edit="compare", subs=subs)
 
+    revs = ctx.reviews.get(game, [])
+    last = revs[-1] if revs else None
+    if last:
+        play = str(info.get("play_status") or last["play_status"] or "")
+        pcls = {"완료": "done", "중단": "stop", "플레이 중": "ing"}.get(play, "ing")
+        st = {"draft": " · 임시 저장", "pending": " · 정리 대기"}.get(last["state"], "")
+        rvbar = (f'<div class="rvbar">' + (f'<span class="pst {pcls}">{esc(play)}</span>' if play else "")
+                 + (f'<span class="rsc"><b>{score}</b> / 10</span>' if score != "–" else "")
+                 + f'<span class="zero">리뷰 {esc(last["updated"][:10] or last["created"][:10])}{st}</span><span class="sp"></span>'
+                 f'<a href="#" data-rv="orig">원문 보기</a><a href="#" class="live-only" data-rv="write" hidden>리뷰 다시 쓰기</a></div>')
+    else:
+        rvbar = (f'<div class="rvbar empty live-only" hidden><span>플레이를 마쳤다면 <b>리뷰</b>를 써 보세요. Claude가 훅·핵심 재미·장점 같은 칸에 나눠 넣고, '
+                 f'스토어·트레일러·유튜브·웹에서 맞는 그림을 찾아 붙여요.</span><button class="btn pri" data-rv="write">{ic("edit")}리뷰 쓰기</button></div>')
+    rvbar += '<div class="rvprog" id="rvprog" hidden></div>'
     years = sorted({str(s)[:4] for s in (info.get("sessions") or []) if str(s)[:4].isdigit()})
     cats = [f'<span class="c">{doc.link(g, fn=False)}</span>' for g in genres] + [f'<span class="c">{y}년 플레이</span>' for y in years]
     body = (f'<article class="paper"><div class="dhead"><h1>{esc(title)}</h1>{acts_html(game)}</div>'
-            f'<div class="meta">최근 수정 {esc(info.get("updated") or "")}</div>'
+            f'<div class="meta">최근 수정 {esc(info.get("updated") or "")}</div>{rvbar}'
             f'<div class="cats"><b>분류</b>{"".join(cats) or "<span class=zero>없음</span>"}</div>'
             f'{infobox}{toc_box(toc)}{"".join(parts)}{doc.footnotes()}{BACK}</article>')
-    return shell(ctx, title, body, {"type": "game", "game": game, "title": title}, toc=toc)
+    page = {"type": "game", "game": game, "title": title,
+            "reviews": [{k: r[k] for k in ("id", "play_status", "score", "state", "created", "updated", "text")}
+                        for r in revs if r["state"] != "draft"]}
+    return shell(ctx, title, body, page, toc=toc)
 
 
 # ======================================================================== 키워드 문서
@@ -1657,7 +1894,8 @@ def build_index(ctx: Ctx) -> str:
             f'<div class="meta">게임 {len(ctx.games)}개 · 캡처 {total}건 · 키워드 {len(ctx.kws)}개</div>'
             f'<div class="welcome"><b><span>{SITE}</span>에 오신 것을 환영합니다!</b><br>'
             f'게임을 하며 남긴 레퍼런스를 게임 문서와 키워드 문서로 모아 둡니다.</div>'
-            + h3(1, "s-games", "최근 게임", f'<span class="cnt">{len(order)}개</span>')
+            + h3(1, "s-games", "최근 게임", f'<span class="cnt">{len(order)}개</span>'
+                 '<a class="ed live-only" href="#" data-newgame hidden title="캡처 없이 플레이한 게임도 리뷰부터 쓸 수 있어요">[+ 새 게임 리뷰]</a>')
             + (f'<div class="ggrid gks">{"".join(cards)}</div>' if cards else
                '<div class="notice empty">아직 게임이 없습니다. 게임 도서관으로 캡처를 시작해 보세요.</div>')
             + "</article>")

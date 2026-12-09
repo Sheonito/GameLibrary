@@ -52,7 +52,10 @@ def allowed_tools(real: Path) -> list[str]:
             f"Write({real_rule})", f"Edit({abs_rule})", f"Write({abs_rule})",
             # 윈도의 Claude Code는 명령을 Bash 대신 PowerShell 도구로 돌리기도 한다 (둘 다 같은 두 스크립트만)
             "Bash(python tools/fetch_game_info.py *)", "Bash(python tools/review_sync.py *)",
-            "PowerShell(python tools/fetch_game_info.py *)", "PowerShell(python tools/review_sync.py *)"]
+            "PowerShell(python tools/fetch_game_info.py *)", "PowerShell(python tools/review_sync.py *)",
+            # 리뷰 정리: 이미지 후보 모으기·웹에서 그림 찾기
+            "Bash(python tools/media_fetch.py *)", "PowerShell(python tools/media_fetch.py *)",
+            "WebSearch", "WebFetch"]
 
 
 def run_organize(root: Path, vault: Path, game: str | None = None, model: str = "sonnet",

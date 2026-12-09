@@ -85,6 +85,14 @@ def search_store(term: str, limit: int = 5) -> list[dict]:
     ]
 
 
+def exact_match(cands: list[dict], term: str) -> int | None:
+    """후보 중 이름이 정확히 같은(띄어쓰기·기호·대소문자 무시) 게임이 하나뿐이면 그 앱 ID."""
+    def norm(s):
+        return re.sub(r"[\W_]+", "", str(s)).casefold()
+    hit = [c["appid"] for c in cands if norm(c["name"]) == norm(term)]
+    return hit[0] if len(hit) == 1 else None
+
+
 # ---------------------------------------------------------------- 상점 정보
 
 def strip_html(text: str) -> str:
@@ -245,11 +253,16 @@ def main(argv: list[str] | None = None) -> int:
             term = args.name or (Path(args.exe).stem if args.exe else None)
             if not term:
                 return emit({"ok": False, "error": "--exe, --appid, --name 중 하나가 필요합니다"})
-            return emit({
-                "ok": False,
-                "error": "앱 ID를 확정하지 못했습니다. 후보 중 하나를 --appid로 지정하세요",
-                "candidates": search_store(term),
-            })
+            cands = search_store(term)
+            exact = exact_match(cands, term)
+            if exact:  # 이름이 정확히 같은 게임이 하나면 그것 (리뷰부터 쓴 게임은 이름만 있다)
+                appid, source = exact, "name_exact"
+            else:
+                return emit({
+                    "ok": False,
+                    "error": "앱 ID를 확정하지 못했습니다. 후보 중 하나를 --appid로 지정하세요",
+                    "candidates": cands,
+                })
 
         info = build_info(appid)
         result = {"ok": True, "source": source, "steam_appid": appid, "name": info["name"]}

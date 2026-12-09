@@ -106,6 +106,11 @@ def read_capture(path: Path) -> dict:
         "concepts": [str(x).strip() for x in (fm.get("concepts") or []) if str(x).strip()]
         if isinstance(fm.get("concepts"), list) else [],
         "game": game_of(path),
+        # 리뷰에서 나온 블록 (media: web — 웹·스토어·영상 이미지)
+        "review": str(fm.get("review") or ""), "quote": str(fm.get("quote") or ""),
+        "source_kind": str(fm.get("source_kind") or ""), "source_label": str(fm.get("source_label") or ""),
+        "source_url": str(fm.get("source_url") or ""), "image_by": str(fm.get("image_by") or ""),
+        "source_cand": str(fm.get("source_cand") or ""),
     }
 
 
@@ -250,7 +255,9 @@ def capture_line(c: dict) -> str:
     first = c["comment"].splitlines()[0] if c["comment"] else "(의견 없음)"
     if len(first) > 80:
         first = first[:79] + "…"
-    parts = [f"- (메모) {first}" if c.get("memo") else f"- ![[{c['id']}-marked.png|240]] {first}"]
+    parts = [f"- (메모) {first}" if c.get("memo") else f"- ![[{Path(c['marked_image']).name}|240]] {first}"]
+    if c.get("source_label"):
+        parts.append(f"출처: {c['source_label']}")
     if c["star"]:
         parts[0] += " ★"
     if c["area"]:
@@ -311,8 +318,194 @@ def set_review(game_dir: Path, score: float | None, summary: str) -> None:
     sync_game(game_dir)
 
 
+# ---------------------------------------------------------------- 플레이 후 리뷰 (reviews/<id>.md)
+#  사람이 쓴 원문은 그대로 보관하고, Claude가 reviews/<id>.plan.json 에 정리 결과를 쓰면 apply_review 가
+#  분류 블록(캡처 노트와 같은 꼴, media: web)으로 만든다. 그래서 보드 뷰·키워드·갤러리가 그대로 동작한다.
+
+PLAY_STATUS = ["플레이 중", "완료", "중단"]
+REVIEW_SOURCES = ["store", "trailer", "youtube", "web", "capture"]
+
+
+def reviews_dir(game_dir: Path) -> Path:
+    return game_dir / "reviews"
+
+
+def read_review_note(path: Path) -> dict:
+    head, body = split_note(path.read_text(encoding="utf-8"))
+    fm = fm_dict(head)
+    try:
+        score = float(fm.get("score"))
+    except (TypeError, ValueError):
+        score = None
+    src = fm.get("sources")
+    return {"id": str(fm.get("id") or path.stem), "path": str(path), "play_status": str(fm.get("play_status") or ""),
+            "score": score, "state": str(fm.get("state") or "draft"), "created": str(fm.get("created") or ""),
+            "updated": str(fm.get("updated") or ""), "text": body.strip(),
+            "sources": [s for s in src if s in REVIEW_SOURCES] if isinstance(src, list) else list(REVIEW_SOURCES)}
+
+
+def load_reviews(game_dir: Path) -> list[dict]:
+    d = reviews_dir(game_dir)
+    return [read_review_note(p) for p in sorted(d.glob("*.md"))] if d.exists() else []
+
+
+def write_review(game_dir: Path, rid: str | None, play_status: str, score: float | None, text: str,
+                 sources: list[str], state: str) -> dict:
+    """리뷰 원문 저장. state: draft(임시 저장) · pending(정리 대기) · organized(정리됨)."""
+    if play_status not in PLAY_STATUS:
+        raise ValueError("상태가 이상합니다")
+    text = text.strip()
+    if state == "pending" and rid:  # 다시 정리할 때 예전 나눔 결과를 쓰지 않도록
+        (reviews_dir(game_dir) / f"{rid}.plan.json").unlink(missing_ok=True)
+    if state != "draft" and not text:
+        raise ValueError("리뷰 내용이 비었어요")
+    d = reviews_dir(game_dir)
+    d.mkdir(parents=True, exist_ok=True)
+    now = datetime.now()
+    if rid:
+        if not re.fullmatch(r"\d{8}-\d{6}", rid) or not (d / f"{rid}.md").exists():
+            raise ValueError("리뷰를 찾을 수 없습니다")
+        created = read_review_note(d / f"{rid}.md")["created"]
+    else:
+        rid, created = now.strftime("%Y%m%d-%H%M%S"), now.strftime("%Y-%m-%d %H:%M")
+    head = "\n".join(["type: review", f"id: {q(rid)}", f"game: {q('[[' + game_dir.name + ']]')}",
+                      f"play_status: {q(play_status)}", f"score: {'' if score is None else f'{score:g}'}",
+                      f"sources: {q([s for s in sources if s in REVIEW_SOURCES])}", f"state: {state}",
+                      f"created: {q(created)}", f"updated: {q(now.strftime('%Y-%m-%d %H:%M'))}"])
+    path = d / f"{rid}.md"
+    path.write_text(join_note(head, "\n" + text + "\n"), encoding="utf-8")
+    # 게임 문서: 플레이 상태와 점수
+    note = review_path(game_dir)
+    if note.exists():
+        h, b = split_note(note.read_text(encoding="utf-8"))
+        h = fm_set(h, "play_status", q(play_status))
+        if score is not None:
+            h = fm_set(h, "score", f"{score:g}")
+        note.write_text(join_note(h, b), encoding="utf-8")
+    return read_review_note(path)
+
+
+def set_review_state(path: Path, state: str) -> None:
+    head, body = split_note(Path(path).read_text(encoding="utf-8"))
+    Path(path).write_text(join_note(fm_set(head, "state", state), body), encoding="utf-8")
+
+
+def _new_cap_id(cdir: Path, now: datetime) -> tuple[str, datetime]:
+    while True:
+        cid = now.strftime("%Y%m%d-%H%M%S")
+        if not (cdir / f"{cid}.md").exists():
+            return cid, now
+        now = now + timedelta(seconds=1)
+
+
+def _cand(game_dir: Path, cid: str | None) -> dict | None:
+    if not cid:
+        return None
+    try:
+        items = json.loads((game_dir / "media" / "cands" / "cands.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    for c in items:
+        if c.get("id") == cid and (game_dir / c.get("file", "")).exists():
+            return c
+    return None
+
+
+def set_block_image(game_dir: Path, path: Path, cand_id: str | None, by: str = "user") -> None:
+    """분류 블록의 그림을 후보(media/cands)로 바꾸거나(cand_id) 뺀다(None → 글만 남은 블록)."""
+    head, body = split_note(Path(path).read_text(encoding="utf-8"))
+    fm = fm_dict(head)
+    cid = str(fm.get("id") or Path(path).stem)
+    media = Path(path).parent / "media"
+    old = str(fm.get("marked_image") or "")
+    cand = _cand(game_dir, cand_id)
+    if cand_id and not cand:
+        raise ValueError("고른 그림을 찾지 못했어요")
+    if old and fm.get("media") == "web":  # 리뷰 블록의 그림은 우리가 복사한 사본이라 지워도 된다
+        (Path(path).parent / old).unlink(missing_ok=True)
+    if cand:
+        media.mkdir(parents=True, exist_ok=True)
+        name = f"{cid}-{cand['id']}.jpg"
+        shutil.copy2(game_dir / cand["file"], media / name)
+        for k, v in [("media", "web"), ("image", q(f"media/{name}")), ("marked_image", q(f"media/{name}")),
+                     ("source_kind", q(cand.get("kind", ""))), ("source_label", q(cand.get("label", ""))),
+                     ("source_url", q(cand.get("src", ""))), ("source_cand", q(cand["id"])), ("image_by", by)]:
+            head = fm_set(head, k, v)
+    else:
+        for k, v in [("media", "note"), ("image", '""'), ("marked_image", '""'), ("source_kind", '""'),
+                     ("source_label", '""'), ("source_url", '""'), ("source_cand", '""'), ("image_by", by)]:
+            head = fm_set(head, k, v)
+    body = re.sub(r"^!\[\[[^\]]*\]\]\n*", "", body.lstrip("\n"), flags=re.M)
+    if cand:
+        body = f"![[{cid}-{cand['id']}.jpg]]\n\n" + body
+    Path(path).write_text(join_note(head, "\n" + body.strip() + "\n"), encoding="utf-8")
+
+
+def apply_review(vault: Path, game_dir: Path, rid: str) -> dict:
+    """reviews/<rid>.plan.json → 분류 블록. 같은 리뷰로 전에 만든 블록은 휴지통으로 (사람이 고른 그림은 이어받는다).
+    plan: {"summary": "...", "items": [{"section","text","quote","cand","area","concepts"}]}"""
+    rp = reviews_dir(game_dir) / f"{rid}.md"
+    plan_p = reviews_dir(game_dir) / f"{rid}.plan.json"
+    if not rp.exists() or not plan_p.exists():
+        raise ValueError("리뷰 또는 정리 결과(plan.json)가 없습니다")
+    plan = json.loads(plan_p.read_text(encoding="utf-8"))
+    review = read_review_note(rp)
+    cdir = game_dir / "captures"
+    cdir.mkdir(parents=True, exist_ok=True)
+    kept = {}  # (분류, 원문) → 사람이 고른 그림
+    for c in load_captures(game_dir):
+        if c["review"] == rid:
+            trash_capture(vault, Path(c["path"]))
+            if c["image_by"] == "user" and c["marked_image"]:  # 휴지통으로 옮겨진 그림에서 이어받는다
+                kept[(c["section"], c["quote"])] = dict(
+                    c, marked_image=str(vault / "_trash" / c["game"] / "media" / Path(c["marked_image"]).name))
+    now, made = datetime.now(), []
+    for it in plan.get("items") or []:
+        sec = ALIASES.get(str(it.get("section", "")), str(it.get("section", "")))
+        text = str(it.get("text") or "").strip()
+        if sec not in SECTIONS or not text:
+            continue
+        cid, now = _new_cap_id(cdir, now)
+        concepts = [str(x).strip() for x in (it.get("concepts") or []) if str(x).strip()][:3]
+        quote = str(it.get("quote") or "").strip()
+        head = "\n".join([
+            "---", "type: capture", f"id: {q(cid)}", f"game: {q('[[' + game_dir.name + ']]')}",
+            f"session: {now:%Y-%m-%d}", f"section: {sec}", "section_by: claude", "star: false",
+            f"area: {q(str(it.get('area') or ''))}", "status: sorted", "media: note", 'image: ""', 'marked_image: ""',
+            'clip: ""', "clip_seconds:", "marks: []", f"concepts: {q(concepts)}", 'exe_path: ""',
+            f"review: {q(rid)}", f"quote: {q(quote)}", 'source_kind: ""', 'source_label: ""', 'source_url: ""', 'source_cand: ""',
+            "image_by: claude", f"captured_at: {now.astimezone().isoformat(timespec='seconds')}", "---", ""])
+        path = cdir / f"{cid}.md"
+        path.write_text(head + "\n" + text + "\n", encoding="utf-8")
+        old = kept.get((sec, quote))
+        if old and old["marked_image"] and Path(old["marked_image"]).exists():
+            # 사람이 골랐던 그림을 그대로 이어받는다
+            media = cdir / "media"
+            media.mkdir(parents=True, exist_ok=True)
+            name = f"{cid}-keep{Path(old['marked_image']).suffix}"
+            shutil.copy2(old["marked_image"], media / name)
+            h, b = split_note(path.read_text(encoding="utf-8"))
+            for k, v in [("media", "web"), ("image", q(f"media/{name}")), ("marked_image", q(f"media/{name}")),
+                         ("source_kind", q(old["source_kind"])), ("source_label", q(old["source_label"])),
+                         ("source_url", q(old["source_url"])), ("source_cand", q(old["source_cand"])), ("image_by", "user")]:
+                h = fm_set(h, k, v)
+            path.write_text(join_note(h, f"\n![[{name}]]\n\n{text}\n"), encoding="utf-8")
+        elif it.get("cand"):
+            try:
+                set_block_image(game_dir, path, str(it["cand"]), by="claude")
+            except ValueError:
+                pass
+        made.append(cid)
+        now = now + timedelta(seconds=1)
+    summary = str(plan.get("summary") or "").strip()
+    if summary:
+        set_review(game_dir, review["score"] if review["score"] is not None else get_review(game_dir)["score"], summary)
+    set_review_state(rp, "organized")
+    return {"ok": True, "review": rid, "items": len(made), "kept_images": len(kept)}
+
+
 COMPARE = "다른 게임과의 차이"
-SEC_RE = r"^## {t}[ \t]*\n(.*?)(?=^## |\Z)"
+SEC_RE =r"^## {t}[ \t]*\n(.*?)(?=^## |\Z)"
 
 
 def _section(body: str, title: str) -> str:
@@ -581,6 +774,30 @@ def sync_concepts(vault: Path) -> dict:
     return {name: len(caps) for name, caps in idx.items()}
 
 
+def create_game(vault: Path, name: str, platform: str = "PC") -> Path:
+    """캡처 없이 리뷰부터 쓰는 게임: 템플릿으로 게임 문서를 만든다. 이미 있으면 그 폴더."""
+    safe = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "", str(name)).strip().rstrip(".")
+    if not safe or safe.startswith("_"):
+        raise ValueError("게임 이름을 확인해 주세요")
+    gdir = vault / "Games" / safe
+    note = review_path(gdir)
+    if note.exists():
+        return gdir
+    gdir.mkdir(parents=True, exist_ok=True)
+    today = datetime.now().strftime("%Y-%m-%d")
+    here = Path(__file__).resolve().parent.parent  # 볼트에 템플릿이 없으면 프로그램 폴더의 것
+    tpl = next((t for t in (vault / "_templates" / "game-review.md", here / "templates" / "_templates" / "game-review.md",
+                            here / "vault" / "_templates" / "game-review.md") if t.exists()), None)
+    if tpl is None:
+        raise ValueError("게임 문서 템플릿(_templates/game-review.md)을 찾지 못했어요")
+    text = tpl.read_text(encoding="utf-8")
+    text = text.replace('"{{title}}"', q(safe)).replace("{{title}}", safe).replace("{{steam_appid}}", "").replace("{{date}}", today)
+    head, body = split_note(text)
+    head = fm_set(head, "platform", "Mobile" if platform == "Mobile" else "PC")
+    note.write_text(join_note(head, body), encoding="utf-8")
+    return gdir
+
+
 def list_games(vault: Path) -> list[Path]:
     gdir = vault / "Games"
     return sorted(d for d in gdir.iterdir() if d.is_dir()) if gdir.exists() else []
@@ -598,8 +815,21 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--vault", type=Path, default=None)
     ap.add_argument("--game", default=None)
+    ap.add_argument("--apply-review", default=None, help="reviews/<id>.plan.json 을 분류 블록으로 (--game 필요)")
     a = ap.parse_args()
     vault = a.vault or default_vault()
+    if a.apply_review:
+        sys.stdout.reconfigure(encoding="utf-8")
+        if not a.game:
+            print(json.dumps({"ok": False, "error": "--game 이 필요합니다"}, ensure_ascii=False))
+            return 1
+        try:
+            res = apply_review(vault, vault / "Games" / a.game, a.apply_review)
+            res["sync"] = sync_game(vault / "Games" / a.game)
+        except (ValueError, OSError) as e:
+            res = {"ok": False, "error": str(e)}
+        print(json.dumps(res, ensure_ascii=False))
+        return 0 if res.get("ok") else 1
     games = [vault / "Games" / a.game] if a.game else list_games(vault)
     out = [sync_game(g) for g in games if g.exists()]
     sys.stdout.reconfigure(encoding="utf-8")

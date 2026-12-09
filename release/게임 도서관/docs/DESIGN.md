@@ -224,6 +224,19 @@
  └────────┴────────┴───────────┴──────────┴──────────┴───────────┘  끌어서 옮기면 분류 수정, 누르면 편집 칸
 ```
 
+### 5.4 플레이 후 리뷰 (2026-12-09, 시안 승인 후)
+
+플레이 중 캡처·피드백이 몰입을 깨서, 다 끝낸 뒤 한 번에 쓰는 흐름을 더했다. 캡처 흐름은 그대로 둔다.
+
+- 쓰기: 위키 [리뷰 쓰기] → 가운데 창 (플레이 상태 · 점수 · 자유 글 · 그림 출처 체크) → `/api/review/write` → `reviews/<id>.md` (`state: pending`, 임시 저장은 `draft`). 쓰던 글은 브라우저 localStorage에도 남겨 창을 닫아도 되살린다.
+- 정리 작업 (`WikiServer.start_review_job`, 진행 단계는 `/api/organize`의 `stage`·`kind`): ① `tools/media_fetch.py collect` — 키 없이 모으는 그림 후보: 스팀 appdetails 스크린샷·트레일러(HLS를 ffmpeg로 장면 추출), 구글 플레이 스크린샷·트레일러, 유튜브 검색(`ytInitialData`) 썸네일, yt-dlp가 있으면 영상 장면, 내 캡처. ② `claude -p "/organize <게임>"` — SKILL.md 0번: 후보 모음 이미지(`sheets`, 4×3 · id 표시)를 보고, 필요하면 WebSearch/WebFetch로 웹 그림을 `add-url`로 더하고, 글을 칸별 항목(`text`·`quote`·`cand`·`area`·`concepts`)과 요약 평가로 나눠 `<id>.plan.json`을 쓴 뒤 `review_sync.py --apply-review`. ③ 리뷰가 아직 pending이면 실패로 알린다.
+- 반영 (`review_sync.apply_review`): 항목마다 캡처 노트(블록)를 만든다 → 보드 뷰·키워드·위키가 그대로 동작. 다시 정리하면 그 리뷰의 예전 블록은 휴지통으로, 사람이 고른 그림(`image_by: user`)은 같은 칸·같은 원문 블록이 이어받는다.
+- 위키: 리뷰 줄(플레이 상태 · 점수 · 원문 보기 · 리뷰 다시 쓰기), 블록 그림의 출처 칩, ❝ 원문(`<details>`), 그림 위 [바꾸기 · 출처 열기 · 빼기]. 바꾸기 창은 출처 탭(개수) · 유튜브 더 찾기(`/api/media/youtube`) · 주소 붙여넣기(`/api/media/add`, 웹 페이지는 og:image, 유튜브 `t=`는 장면) · 'Claude 추천'/'지금 그림' 표시 → `/api/block/image`.
+- 캡처 없는 게임: 대문 [+ 새 게임 리뷰] → `/api/game/new` (`review_sync.create_game`, frontmatter `platform: PC|Mobile`) → 문서가 열리며 리뷰 창. PC 게임은 정리 작업 처음에 `ensure_store`가 스팀 검색에서 이름이 정확히 같은 게임 하나(`fetch_game_info.exact_match`)를 골라 store.json을 받는다 (그래야 스크린샷·트레일러 후보가 생김). 모바일은 Claude가 WebSearch로 Google Play 패키지를 찾는다.
+- Claude 명령은 허용 규칙과 모양이 같아야 실행된다 (`cd … &&`·변수로 감싸면 묻지 않고 거절됨 — 점검에서 실제로 겪음). SKILL.md 절대 규칙에 '한 번에 하나, 적힌 모양 그대로'를 적었다.
+- yt-dlp는 선택: 위키의 [설치]를 누를 때만 winget(`yt-dlp.yt-dlp`)으로 설치하고 `config/local.json`의 `ytdlp`에 경로를 남긴다.
+- Claude 허용 명령에 `python tools/media_fetch.py *`, WebSearch, WebFetch를 더했다 (인터넷은 리뷰 그림 찾기에만).
+
 ---
 
 ## 6. 게임 정보 (웹 자동 수집)
