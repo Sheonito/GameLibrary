@@ -1,0 +1,58 @@
+[
+ {
+  "id": "c01",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 1",
+  "src": "https://play-lh.googleusercontent.com/eYlOtt8SNKtnv3jq12OGgwipibUetL-zt-YfFdUevM7x9ZCYyQ579mJChOXlLGTjpRVF3J5fFMaXdWlMZVmAuQ=w1280",
+  "file": "media/cands/c01.jpg",
+  "order": 1
+ },
+ {
+  "id": "c02",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 2",
+  "src": "https://play-lh.googleusercontent.com/06-5m0RlQSes_S_62vj-JkuK2TWKnAxC23BILzLpcYSawWNXm5N1H6zXMzubBFcsKfLGT08SH4lgxDiXcJHrpQ=w1280",
+  "file": "media/cands/c02.jpg",
+  "order": 2
+ },
+ {
+  "id": "c03",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 3",
+  "src": "https://play-lh.googleusercontent.com/B0MPK-zboLlQ4lkeUGQ5hUXTMv8HXsWTX75PhqE6z7tnfPosOFZpuqeuy-I2ZTX8QQX_Nztjgr5hflrPUjlZLmw=w1280",
+  "file": "media/cands/c03.jpg",
+  "order": 3
+ },
+ {
+  "id": "c04",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 4",
+  "src": "https://play-lh.googleusercontent.com/rfjhtmITGsef5rTpgERwcufKxOdtISu9qJ5K2uPO4eKEeMXfkMx52uGEvvO1wphszJZFHcxkXDOINItryv4WoQ=w1280",
+  "file": "media/cands/c04.jpg",
+  "order": 4
+ },
+ {
+  "id": "c05",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 5",
+  "src": "https://play-lh.googleusercontent.com/dPP5P4quRrmVDZaJwWDS-izdavGTqS7RHlsMj-aGHghPvqOlG4ssSKQY4gY4x9UrthjuKX8KVL2JenqdhnVj=w1280",
+  "file": "media/cands/c05.jpg",
+  "order": 5
+ },
+ {
+  "id": "c06",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 6",
+  "src": "https://play-lh.googleusercontent.com/uvMCvokDRO22oqXeEX7VpxKE3sOLCqY-ip-N8iWn7khl9rUZcKSjtSAR4-0fmOSR4-M_beqi5OUff4y_edjZzdI=w1280",
+  "file": "media/cands/c06.jpg",
+  "order": 6
+ },
+ {
+  "id": "c07",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 7",
+  "src": "https://play-lh.googleusercontent.com/E8AnyZIs7FsqyO_gkMUEdmU8BGpC2aXfheIGtE500AqFXaqO4UERLQFGo4rBK6dsOPub5r8DPLt0lvvBmplvqKM=w1280",
+  "file": "media/cands/c07.jpg",
+  "order": 7
+ }
+]

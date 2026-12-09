@@ -1,0 +1,66 @@
+[
+ {
+  "id": "c01",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 1",
+  "src": "https://play-lh.googleusercontent.com/NK1vd024sqQh0BQxyjI3s-LHDg1d4Hugq1L0En4IoSggL3p_U4vr0QNG1Ix99mxu878JCahWfTGJHmk2WNH0=w1280",
+  "file": "media/cands/c01.jpg",
+  "order": 1
+ },
+ {
+  "id": "c02",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 2",
+  "src": "https://play-lh.googleusercontent.com/SrQLR2dOsnu0RNZedI5c8MY1ZU9bo6zo34khqjV0IrrZEob1AJaSVDBAc74ZLjxsJkLs9m2HSsNgdNVd3B7o=w1280",
+  "file": "media/cands/c02.jpg",
+  "order": 2
+ },
+ {
+  "id": "c03",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 3",
+  "src": "https://play-lh.googleusercontent.com/7mIHyj7i05B3fWMLSUVRv5gNAOfSU_X12G4svxb7tpJl501veKHYioP4Fg-pKw2cQQMHKENYu0Mqa7RNgfMNtQ=w1280",
+  "file": "media/cands/c03.jpg",
+  "order": 3
+ },
+ {
+  "id": "c04",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 4",
+  "src": "https://play-lh.googleusercontent.com/fc8z5-PFoeT0t-acwtOSEHA5J2Gfg2I57QNKrzmYf_vsArKTXmi0amvt7QcJXXtlyik9PQvLP59SmhcLW4Z2=w1280",
+  "file": "media/cands/c04.jpg",
+  "order": 4
+ },
+ {
+  "id": "c05",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 5",
+  "src": "https://play-lh.googleusercontent.com/Dtx8Y3Tg_GKt9434yMOwAWdaSlh-QJt95WpfLnz0gQR2ZOeuGDFXf4A23LyV8npvjN-tG7D91am_3p-msGZPAw=w1280",
+  "file": "media/cands/c05.jpg",
+  "order": 5
+ },
+ {
+  "id": "c06",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 6",
+  "src": "https://play-lh.googleusercontent.com/p8pZSbtMS3TfnTbzDuQhKPa76bD3vV3K9v5DSMVKbB_nWCGoK9JjV2xfvClngG0CHRo08PwFxn2lazr9atHk=w1280",
+  "file": "media/cands/c06.jpg",
+  "order": 6
+ },
+ {
+  "id": "c07",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 7",
+  "src": "https://play-lh.googleusercontent.com/a16J8MS0S2T6SaaxHv7Yrf7C5OFGQR1T47R-AVOy1iiODNJRQT4F3CfsUJKLICFVk3QNJm38NJG8dW6gzV4C=w1280",
+  "file": "media/cands/c07.jpg",
+  "order": 7
+ },
+ {
+  "id": "c08",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 8",
+  "src": "https://play-lh.googleusercontent.com/pM1MZBUkA6V9l9l2ar05m40teHNBUfbcQWzovKESnwd-l0oy7s7q1Zx-R-lVlmova0yuq5GcAvYo05_Gl9gR=w1280",
+  "file": "media/cands/c08.jpg",
+  "order": 8
+ }
+]
