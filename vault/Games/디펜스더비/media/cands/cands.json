@@ -1,0 +1,20 @@
+[
+ {
+  "id": "c01",
+  "kind": "youtube",
+  "label": "유튜브 · 그래서 준비한 갓겜!!!! 디펜스 더비✨ 썸네일",
+  "src": "https://www.youtube.com/watch?v=p4NI4ZKJvmI",
+  "file": "media/cands/c01.jpg",
+  "origin": "그래서 준비한 갓겜!!!! 디펜스 더비✨",
+  "order": 99
+ },
+ {
+  "id": "c02",
+  "kind": "youtube",
+  "label": "유튜브 · 배팅은 시작됐다! 크래프톤 신작 디펜스… 썸네일",
+  "src": "https://www.youtube.com/watch?v=IKI6z9efq94",
+  "file": "media/cands/c02.jpg",
+  "origin": "배팅은 시작됐다! 크래프톤 신작 디펜스 더비! 배팅의 재미를 알려주마!",
+  "order": 99
+ }
+]

@@ -1,0 +1,84 @@
+[
+ {
+  "id": "c03",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 1",
+  "src": "https://play-lh.googleusercontent.com/MFlINh5hsf8VstBv4txfwcHfMPtRHasa_1tBc7sz8c0RU--Bw0wST4oU4TNFzA7e165yIRtYXW937SIYXd3h=w1280",
+  "file": "media/cands/c03.jpg",
+  "order": 1
+ },
+ {
+  "id": "c04",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 2",
+  "src": "https://play-lh.googleusercontent.com/IZu1pzoPP5FcoKmUGDKmNW-eZRz715t7swVdBw5NluBgzwa4O9OzTzh4vNJFFgQV_UMVbkd4WzQApg0w_gnanQ=w1280",
+  "file": "media/cands/c04.jpg",
+  "order": 2
+ },
+ {
+  "id": "c05",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 3",
+  "src": "https://play-lh.googleusercontent.com/J9vOHbxgyvxhfsWBH9o1FKyaptPJMIRUaxhf9c2UOK2WYeMQzErvhChuvx_Z5e7Kw1xbjmxhKH-ld4Hu-oCbkg=w1280",
+  "file": "media/cands/c05.jpg",
+  "order": 3
+ },
+ {
+  "id": "c06",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 4",
+  "src": "https://play-lh.googleusercontent.com/rYxvNKHr4VV2gQ3ivFyD-1tMW5Q8W4Z--NnJJ3Jm8Xd7Zrn6gQHKH7DSqcwEBa_IdeTsJOL9yENsSpKRiY8_bQ=w1280",
+  "file": "media/cands/c06.jpg",
+  "order": 4
+ },
+ {
+  "id": "c07",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 5",
+  "src": "https://play-lh.googleusercontent.com/yh5vqxvy8oLpS9hCYB83bZyTjRzCWCf1h0aYqx1KUAuQRxIbmVWnSyilIJKCoNSNyF3CgY4puLGS1q1ksSgVng=w1280",
+  "file": "media/cands/c07.jpg",
+  "order": 5
+ },
+ {
+  "id": "c08",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 6",
+  "src": "https://play-lh.googleusercontent.com/FMJndK0G6Fum3WPnMiobVEMwVqnxOfyMOjez6mUaEvd8lZx99w8qE8J8qF321PAsW2V5RI2cN3SwWM-zoqxv=w1280",
+  "file": "media/cands/c08.jpg",
+  "order": 6
+ },
+ {
+  "id": "c09",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 7",
+  "src": "https://play-lh.googleusercontent.com/SsMsv4euBhPTK-IUWN6os0pXZ87Ba_Yd9g1x9nsfMRwHZeSP3BvcT6b1kKMa8dVKWo3_-cbz-tKEJ4v82a-ADzU=w1280",
+  "file": "media/cands/c09.jpg",
+  "order": 7
+ },
+ {
+  "id": "c10",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 8",
+  "src": "https://play-lh.googleusercontent.com/CvDtMOFQ9gHyE5G52JFmnIQ3Q6oJDq1UlBZ_PH-l3SnGvqsaF5eNORAyyzbd7c9NiOfrHPtGfXxbZBsQorCE=w1280",
+  "file": "media/cands/c10.jpg",
+  "order": 8
+ },
+ {
+  "id": "c01",
+  "kind": "youtube",
+  "label": "유튜브 · 운빨해적단 [화이트] 선장 갸루 썸네일",
+  "src": "https://www.youtube.com/watch?v=sSGSm5l5TPA",
+  "file": "media/cands/c01.jpg",
+  "origin": "운빨해적단 [화이트] 선장 갸루",
+  "order": 99
+ },
+ {
+  "id": "c02",
+  "kind": "youtube",
+  "label": "유튜브 · [9월 신작 모바일게임] 국산 로그라이… 썸네일",
+  "src": "https://www.youtube.com/watch?v=5p000AfZsbA",
+  "file": "media/cands/c02.jpg",
+  "origin": "[9월 신작 모바일게임] 국산 로그라이트 RPG '운빨 해적단 키우기' (Lucky Pirates - Ahoy!!) 플레이. 2D 픽셀 도트 그래픽 로그라이크 게임 기대작 추천?",
+  "order": 99
+ }
+]

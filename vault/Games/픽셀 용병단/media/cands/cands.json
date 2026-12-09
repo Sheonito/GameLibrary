@@ -1,0 +1,68 @@
+[
+ {
+  "id": "c03",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 1",
+  "src": "https://play-lh.googleusercontent.com/x0vCr6YZHlly3Opph8MNTCVOQ-rLg_Vz5ruB1vRQGgaBKLIgmWhatVdjC-fSwaL72cQvb3vJVOaSHI3NYvJwww=w1280",
+  "file": "media/cands/c03.jpg",
+  "order": 1
+ },
+ {
+  "id": "c04",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 2",
+  "src": "https://play-lh.googleusercontent.com/a2IPHGNQRBAM-fRm-X-unEpqgHdmaCDuXosolxLH2ZVde7L7QnCp5WOiOdjuoC99T51rP7TSdeaRy9MNNuu7PDw=w1280",
+  "file": "media/cands/c04.jpg",
+  "order": 2
+ },
+ {
+  "id": "c05",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 3",
+  "src": "https://play-lh.googleusercontent.com/WWJF35L6LLHdXj3IhcRr7FRoEXltOo-01HUUgOeteF_sp8ikdcYiB1cB9d-ctgT0CaBVhwsKb_ctN-2VRlYGTA=w1280",
+  "file": "media/cands/c05.jpg",
+  "order": 3
+ },
+ {
+  "id": "c06",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 4",
+  "src": "https://play-lh.googleusercontent.com/2bfxZ-_NqyFAF7H1ZKkhNFCITEAx_oAuob_HrtlJti4S33qDGnH8CZTrxnR7SdP3iKWyFcyfiSrhdAVfAxXG3A=w1280",
+  "file": "media/cands/c06.jpg",
+  "order": 4
+ },
+ {
+  "id": "c07",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 5",
+  "src": "https://play-lh.googleusercontent.com/_IaQ3nfCay3DrlCQbeQ87e8YXDYXbxloohA-DJxkhksMbRBFmNKbqFuVs90IdRiC8IPNAr3Hp9ohbo6wAaZrNC0=w1280",
+  "file": "media/cands/c07.jpg",
+  "order": 5
+ },
+ {
+  "id": "c08",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 6",
+  "src": "https://play-lh.googleusercontent.com/h-nH7BGiir-yVa2DA5I_ilH-DXWqf1rb-Oe0RnU1Tx_w8ffYwMCXgYaMmZGq_BhhKyxpfs-RsFSu5nrZGE7qOdM=w1280",
+  "file": "media/cands/c08.jpg",
+  "order": 6
+ },
+ {
+  "id": "c01",
+  "kind": "youtube",
+  "label": "유튜브 · 재미보장! 해볼만한 수집형 RPG 모바… 썸네일",
+  "src": "https://www.youtube.com/watch?v=TMsU3PCETZ4",
+  "file": "media/cands/c01.jpg",
+  "origin": "재미보장! 해볼만한 수집형 RPG 모바일게임 추천 8가지",
+  "order": 99
+ },
+ {
+  "id": "c02",
+  "kind": "youtube",
+  "label": "유튜브 · 픽셀용병단(2D 수집형 RPG) 플레이… 썸네일",
+  "src": "https://www.youtube.com/watch?v=nNQtOuN1RXM",
+  "file": "media/cands/c02.jpg",
+  "origin": "픽셀용병단(2D 수집형 RPG) 플레이 영상",
+  "order": 99
+ }
+]
