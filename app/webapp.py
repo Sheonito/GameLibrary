@@ -60,24 +60,8 @@ TOOL_NAMES = {"Read": "노트 읽는 중", "Glob": "노트 찾는 중", "Grep": 
               "Write": "노트 쓰는 중", "Bash": "위키 갱신 중"}
 
 
-def edge_path() -> str | None:
-    for base in [os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)"),
-                 os.environ.get("ProgramFiles", r"C:\Program Files")]:
-        p = Path(base) / "Microsoft" / "Edge" / "Application" / "msedge.exe"
-        if p.exists():
-            return str(p)
-    return None
-
-
 def open_url(url: str) -> None:
-    """앱처럼 보이는 창(주소창 없는 Edge)으로 연다. Edge가 없으면 기본 브라우저."""
-    edge = edge_path()
-    if edge:
-        try:
-            subprocess.Popen([edge, f"--app={url}"], creationflags=CREATE_NO_WINDOW)
-            return
-        except OSError:
-            pass
+    """기본 브라우저(크롬·엣지 등)의 새 탭으로 연다. 주소창이 있어서 즐겨찾기·탭 여러 개로 쓸 수 있다."""
     os.startfile(url)
 
 

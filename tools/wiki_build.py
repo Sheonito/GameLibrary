@@ -493,18 +493,49 @@ background:var(--paper);color:var(--text)}
 .pill{font-size:11.5px;padding:1px 8px;border-radius:10px;background:var(--soft);border:1px solid var(--line);color:var(--dim)}
 .pill.c{background:var(--chip);color:var(--chip-ink);border-color:var(--chip-line)}
 .drop{border:2px dashed var(--line);border-radius:10px;padding:22px 10px;text-align:center;color:var(--dim);font-size:13px}
-/* 그래프 */
-.gr-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:8px 0 10px;font-size:14px}
-.gr-bar label{display:flex;gap:5px;align-items:center;cursor:pointer}
-.gr-bar .lg{display:flex;gap:10px;flex-wrap:wrap;color:var(--dim);font-size:12.5px}
-.gr-bar .lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
-.gr-bar .z{display:flex;gap:4px;margin-left:auto;align-items:center}
-.gr-bar .z button{border:1px solid var(--line);background:var(--paper);border-radius:7px;width:34px;height:32px;cursor:pointer;color:var(--text)}
-.gr-bar .z output{min-width:48px;text-align:center;color:var(--dim);font-size:13px}
-#gc{width:100%;height:calc(100vh - 210px);min-height:440px;border:1px solid var(--line);border-radius:10px;background:var(--paper);display:block;cursor:grab;touch-action:none}
+/* 그래프: 왼쪽 고르기 · 가운데 그래프 · 오른쪽 이어진 캡처 */
+.gwrap{display:grid;grid-template-columns:230px minmax(0,1fr) 320px;gap:14px;align-items:start}
+.gside{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--soft)}
+.gside h3{margin:12px 0 6px;font-size:12.5px;color:var(--dim);font-weight:700}.gside h3:first-child{margin-top:0}
+#gq{width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--text)}
+#gsecs{display:flex;flex-wrap:wrap;gap:6px}
+.gsec{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--paper);color:var(--text);border-radius:999px;padding:4px 10px;cursor:pointer;display:flex;gap:5px;align-items:center}
+.gsec i{width:9px;height:9px;border-radius:50%;background:var(--c)}.gsec em{font-style:normal;color:var(--dim);font-size:11.5px}
+.gsec.on{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c);font-weight:700}
+.glist{max-height:260px;overflow:auto;margin:0 -4px;padding:0 4px}
+.git{display:flex;align-items:center;gap:8px;width:100%;font:inherit;font-size:13px;text-align:left;border:0;background:none;color:var(--text);padding:5px 6px;border-radius:6px;cursor:pointer}
+.git:hover,.git.on{background:var(--chip)}.git.on{font-weight:700}
+.git .n{margin-left:auto;color:var(--dim);font-size:11.5px;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.git .n i{height:5px;border-radius:3px;background:var(--concept);opacity:.55;display:inline-block}
+.gtg{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--dim);margin-top:6px;cursor:pointer}
+.gstage{border:1px solid var(--line);border-radius:10px;background:var(--paper);position:relative;overflow:hidden}
+#gcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 12px;border-bottom:1px solid var(--line);font-size:13.5px;min-height:46px}
+#gcrumb button,.gz button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--paper);color:var(--text);border-radius:7px;padding:4px 9px;cursor:pointer}
+#gcrumb .home{color:var(--brand);border:0;padding:4px 2px;font-weight:700}#gcrumb .sp{flex:1}#gcrumb .dim{color:var(--dim)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}#gcrumb .seg button{border:0;border-radius:0}#gcrumb .seg button.on{background:var(--brand);color:#fff}
+#gsv{display:block;width:100%;height:calc(100vh - 250px);min-height:440px;cursor:grab;touch-action:none;user-select:none}
+#gsv .nd{cursor:pointer}#gsv .lb{fill:var(--text);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round;font-family:inherit}
+.gz{position:absolute;right:10px;bottom:10px;display:flex;gap:4px;align-items:center;background:var(--paper);border-radius:8px}
+.gz button{width:34px;height:32px;padding:0}.gz output{min-width:46px;text-align:center;color:var(--dim);font-size:12.5px}
+#ghint{position:absolute;left:12px;bottom:14px;font-size:12px;color:var(--dim);pointer-events:none;max-width:calc(100% - 200px)}
+#gempty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:420px;text-align:center}
+#gpanel{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--paper);max-height:calc(100vh - 150px);overflow:auto;position:sticky;top:12px}
+#gpanel h2{margin:0;font-size:18px;border:0;padding:0}#gpanel .sub{color:var(--dim);font-size:12.5px;margin:2px 0 10px}#gpanel .dim{color:var(--dim);font-size:13px}
+.gopen{display:inline-block;margin:0 0 12px;font-size:13px}
+.gcard{border:1px solid var(--line);border-radius:8px;padding:9px 10px;margin-bottom:8px}
+.gcard .gt{display:flex;align-items:center;gap:6px;margin-bottom:3px}.gcard .gt .n{margin-left:auto;color:var(--dim);font-size:12px}
+.glink{font:inherit;font-weight:700;border:0;background:none;color:var(--text);padding:0;cursor:pointer;text-align:left}.glink:hover{color:var(--brand);text-decoration:underline}
+.gcard .dim .glink{font-weight:400;color:var(--link)}
+.gkw{font:inherit;font-size:12px;border:0;background:var(--chip);color:var(--concept);border-radius:5px;padding:1px 7px;cursor:pointer}
+.gkw.solo{color:var(--dim);background:var(--soft)}.gkws{display:flex;flex-wrap:wrap;gap:4px}
+.gcap{display:flex;gap:8px;margin-top:7px;font-size:13px;line-height:1.45;color:var(--text);text-decoration:none;border-radius:6px}
+.gcap:hover{background:var(--soft)}.gcap img{width:76px;height:43px;object-fit:cover;border-radius:4px;flex:none;background:var(--soft)}
+.gchip{font-size:11px;padding:1px 7px;border-radius:999px;color:#fff;white-space:nowrap}
+@media (max-width:1150px){.gwrap{grid-template-columns:210px minmax(0,1fr)}#gpanel{grid-column:1/-1;max-height:none;position:static}}
+@media (max-width:720px){.gwrap{grid-template-columns:minmax(0,1fr)}.glist{max-height:170px}#gsv{height:420px;min-height:0}#ghint{display:none}}
 #gtip{position:fixed;pointer-events:none;background:var(--paper);color:var(--text);border:1px solid var(--line);font-size:13px;padding:7px 9px;
 border-radius:8px;max-width:260px;z-index:40;box-shadow:0 8px 24px var(--shadow)}
-#gtip img{width:100%;border-radius:5px;display:block;margin-bottom:5px}#gtip .m{color:var(--dim);font-size:12px}
+#gtip .m{color:var(--dim);font-size:12px}
 @media (prefers-reduced-motion:reduce){.hl{animation:none}#drawer{transition:none}}
 """
 
@@ -1159,85 +1190,137 @@ document.getElementById('wsave').onclick=async()=>{const d=document.getElementBy
 
 GRAPH_JS = r"""
 (()=>{
-const G=JSON.parse(document.getElementById('gdata').textContent);const esc=window.esc;
-const SEC={'미분류':'#9aa0a6','훅':'#f29c38','핵심 재미':'#00a495','차별점':'#8e6cd8','장점':'#3b82f6','아쉬운 점':'#e5534b'};
-const cv=document.getElementById('gc'),ctx=cv.getContext('2d'),tip=document.getElementById('gtip');
-let C={};const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const readC=()=>{C={ink:css('--text'),dim:css('--dim'),brand:css('--brand'),concept:css('--concept'),paper:css('--paper')};};readC();
-try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readC);}catch(e){}
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));const TW=30,TH=TW*9/16;
-let N=[],L=[],by=new Map(),view={x:0,y:0,k:1},alpha=1,hover=null,drag=null,moved=false,showCaps=true,thumbs=true,W=0,H=0;
-const imgs={};function img(n){if(!n.img)return null;let i=imgs[n.id];if(!i){i=imgs[n.id]=new Image();i.src=n.img;}return i.complete&&i.naturalWidth?i:null;}
-function build(){const keep=G.nodes.filter(n=>showCaps||n.type!=='cap');const ids=new Set(keep.map(n=>n.id));
- const games=keep.filter(n=>n.type==='game');games.forEach((g,i)=>{const a=i/Math.max(1,games.length)*Math.PI*2-Math.PI/2;g.ix=Math.cos(a)*260;g.iy=Math.sin(a)*200;});
- const gpos=Object.fromEntries(games.map(g=>[g.id,g]));
- N=keep.map(n=>{const o=by.get(n.id);if(o)return Object.assign(o,n);const s=n.type==='game'?[n.ix,n.iy]:n.type==='cap'&&gpos[n.game]?[gpos[n.game].ix,gpos[n.game].iy]:[0,0];
-  return Object.assign({x:s[0]+(Math.random()-.5)*60,y:s[1]+(Math.random()-.5)*60,vx:0,vy:0},n);});
- by=new Map(N.map(n=>[n.id,n]));
- L=(showCaps?G.links:G.glinks).filter(l=>ids.has(l[0])&&ids.has(l[1])).map(l=>({a:by.get(l[0]),b:by.get(l[1]),w:l[2]||1}));
- const deg={};L.forEach(l=>{deg[l.a.id]=(deg[l.a.id]||0)+1;deg[l.b.id]=(deg[l.b.id]||0)+1;});
- N.forEach(n=>{const d=deg[n.id]||0;n.r=n.type==='game'?11+Math.min(9,d*.7):n.type==='kw'?6+Math.min(7,d*.9):4.5;});alpha=1;}
-function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d);ctx.setTransform(d,0,0,d,0,0);}
-const thumbT=()=>thumbs?clamp((view.k-1.25)/.25,0,1):0;
-function tick(){if(alpha<.004)return;const k=alpha,th=thumbT()>0;
- for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j];let dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy;
-  if(d2>160000)continue;if(d2<1){dx=Math.random()-.5;dy=Math.random()-.5;d2=1;}
-  const cc=a.type==='cap'&&b.type==='cap',gg=a.type==='game'&&b.type==='game';const s=gg?12000:cc?(th?700:420):2600;
-  const d=Math.sqrt(d2);const f=Math.min(10,s/d2)*k;dx/=d;dy/=d;a.vx-=dx*f;a.vy-=dy*f;b.vx+=dx*f;b.vy+=dy*f;}
- for(const l of L){const a=l.a,b=l.b;let dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)+.01;
-  const len=(a.type==='cap'||b.type==='cap')?((a.type==='kw'||b.type==='kw')?95:(th?58:46)):150;
-  const f=(d-len)*.05*k;dx/=d;dy/=d;a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f;}
- for(const n of N){n.vx-=n.x*.003*k;n.vy-=n.y*.003*k;if(n===drag){n.vx=n.vy=0;continue;}n.vx*=.55;n.vy*=.55;n.x+=n.vx;n.y+=n.vy;}
- alpha*=.993;}
-function fit(){if(!N.length||!W)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
- for(const n of N){const m=n.r+(n.type==='cap'?6:34);x0=Math.min(x0,n.x-m);x1=Math.max(x1,n.x+m);y0=Math.min(y0,n.y-m);y1=Math.max(y1,n.y+m+8);}
- const k=clamp(Math.min(W*.92/(x1-x0),H*.9/(y1-y0)),.3,1.3);view={k,x:-(x0+x1)/2*k,y:-(y0+y1)/2*k};zoomed();}
-function nb(n){const s=new Set([n.id]);for(const l of L){if(l.a===n)s.add(l.b.id);else if(l.b===n)s.add(l.a.id);}return s;}
-function draw(){if(!W)return;const c=ctx,k=view.k;c.clearRect(0,0,W,H);c.save();c.translate(W/2+view.x,H/2+view.y);c.scale(k,k);
- const hs=hover?nb(hover):null,tt=thumbT();c.lineCap='round';
- for(const l of L){const on=hs&&hs.has(l.a.id)&&hs.has(l.b.id);c.globalAlpha=hs&&!on?.1:.42;c.strokeStyle=on?C.brand:C.dim;
-  c.lineWidth=(on?1.8:Math.min(3.2,.7+l.w*.5))/k;c.beginPath();c.moveTo(l.a.x,l.a.y);c.lineTo(l.b.x,l.b.y);c.stroke();}
- const order=[...N].sort((a,b)=>(a.type==='cap'?0:1)-(b.type==='cap'?0:1));
- for(const n of order){const base=hs&&!hs.has(n.id)?.16:1;const col=n.type==='game'?C.brand:n.type==='kw'?C.concept:(SEC[n.sec]||'#999');
-  const im=n.type==='cap'&&tt>0?img(n):null;
-  if(im){const w=n.r*2+(TW-n.r*2)*tt,hh=w*9/16;c.globalAlpha=base*(1-tt);c.fillStyle=col;c.beginPath();c.arc(n.x,n.y,n.r,0,7);c.fill();
-   c.globalAlpha=base*tt;c.save();c.beginPath();c.roundRect(n.x-w/2,n.y-hh/2,w,hh,2.5);c.clip();c.drawImage(im,n.x-w/2,n.y-hh/2,w,hh);c.restore();
-   c.strokeStyle=col;c.lineWidth=(n===hover?2.4:1.4)/k;c.beginPath();c.roundRect(n.x-w/2,n.y-hh/2,w,hh,2.5);c.stroke();
-   const ca=clamp((k-2.2)/.5,0,1);if(ca>0&&n.label){c.globalAlpha=base*ca;c.fillStyle=C.ink;c.font='500 3.6px "Malgun Gothic",sans-serif';c.textAlign='center';
-    c.fillText(n.label.length>16?n.label.slice(0,16)+'…':n.label,n.x,n.y+hh/2+4.6);}}
-  else{c.globalAlpha=base;c.fillStyle=col;c.beginPath();c.arc(n.x,n.y,n.r,0,7);c.fill();if(n.type==='game'){c.strokeStyle=C.paper;c.lineWidth=2/k;c.stroke();}}
-  if(n.type!=='cap'){const fade=n.type==='game'?clamp((k-.3)/.25,0,1):clamp((k-.55)/.3,0,1);const la=fade*(hs?(hs.has(n.id)?1:.15):1);
-   if(la>0){c.globalAlpha=la;c.fillStyle=C.ink;const fs=n.type==='game'?12.5:11;c.font=(n.type==='game'?'700 ':'500 ')+fs+'px "Malgun Gothic",sans-serif';
-    c.textAlign='center';c.fillText((n.type==='kw'?'#':'')+n.label,n.x,n.y+n.r+fs+1);}}}
- c.restore();c.globalAlpha=1;}
-function world(e){const r=cv.getBoundingClientRect();return [(e.clientX-r.left-W/2-view.x)/view.k,(e.clientY-r.top-H/2-view.y)/view.k];}
-function hit(e){const [x,y]=world(e),k=view.k,th=thumbT()>.5;let best=null,bd=1e9;
- for(const n of N){let d;if(n.type==='cap'&&th){if(Math.abs(x-n.x)<=TW/2&&Math.abs(y-n.y)<=TH/2)d=-1;else continue;}else d=Math.hypot(n.x-x,n.y-y)-n.r;
-  if(d<5/k&&d<bd){bd=d;best=n;}}return best;}
-function showTip(n,e){if(!n){tip.hidden=true;return;}
- tip.innerHTML=n.type==='cap'?(n.img?`<img src="${esc(n.img)}" alt="">`:'')+`<div>${esc(n.label||'(의견 없음)')}</div><div class="m">${esc(n.gname)} · ${esc(n.sec)}</div>`
-  :`<b>${n.type==='kw'?'#':''}${esc(n.label)}</b><div class="m">${esc(n.tip||'')}</div>`;
+const G=JSON.parse(document.getElementById('gdata').textContent);const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SEC=G.secs;const caps=G.caps,games=G.games.map(g=>g.n),GI=Object.fromEntries(G.games.map(g=>[g.n,g]));
+const S={focus:null,secs:new Set(),hide:true,depth:1,hover:null,q:''};
+let pos={},M=null,anim=0,view={k:1,x:0,y:0},W=0,H=0;
+const sv=$('gsv'),vp=$('gvp'),tip=$('gtip');
+const vcaps=()=>S.secs.size?caps.filter(c=>S.secs.has(c.s)):caps;
+function idx(){const kg={},gk={},kc={};for(const c of vcaps())for(const k of c.k){(kg[k]??=new Set).add(c.g);(gk[c.g]??=new Set).add(k);(kc[k]??=[]).push(c);}return{kg,gk,kc};}
+// ---------------------------------------------------------------- 무엇을 그릴지
+function model(){const I=idx(),nodes=[],edges=[],ew={};
+ for(const c of vcaps())for(const k of c.k){const key=c.g+'\n'+k;ew[key]=(ew[key]||0)+1;}
+ const E=(g,k)=>edges.push({a:'g:'+g,b:'k:'+k,w:ew[g+'\n'+k]||1});const f=S.focus;
+ if(!f){const ks=Object.keys(I.kg).filter(k=>I.kg[k].size>1||!S.hide);const gs=new Set();ks.forEach(k=>I.kg[k].forEach(g=>gs.add(g)));
+  gs.forEach(g=>nodes.push({id:'g:'+g,t:'game',l:g,ring:0}));ks.forEach(k=>{nodes.push({id:'k:'+k,t:'kw',l:k,n:I.kg[k].size,ring:0,solo:I.kg[k].size<2});I.kg[k].forEach(g=>E(g,k));});}
+ else if(f.t==='kw'){const gs=[...(I.kg[f.id]||[])];nodes.push({id:'k:'+f.id,t:'kw',l:f.id,n:gs.length,ring:0});
+  gs.forEach(g=>{nodes.push({id:'g:'+g,t:'game',l:g,ring:1});E(g,f.id);});
+  if(S.depth>1){const seen=new Set([f.id]);gs.forEach(g=>(I.gk[g]||[]).forEach(k=>{if(seen.has(k)||I.kg[k].size<2)return;seen.add(k);
+   nodes.push({id:'k:'+k,t:'kw',l:k,n:I.kg[k].size,ring:2});I.kg[k].forEach(x=>{if(gs.includes(x))E(x,k);});}));}}
+ else{const ks=[...(I.gk[f.id]||[])].sort((a,b)=>I.kg[b].size-I.kg[a].size||a.localeCompare(b));nodes.push({id:'g:'+f.id,t:'game',l:f.id,ring:0});
+  ks.forEach(k=>{nodes.push({id:'k:'+k,t:'kw',l:k,n:I.kg[k].size,ring:1,solo:I.kg[k].size<2});E(f.id,k);});
+  if(S.depth>1){const seen=new Set([f.id]);ks.forEach(k=>I.kg[k].forEach(g=>{if(!seen.has(g)){seen.add(g);nodes.push({id:'g:'+g,t:'game',l:g,ring:2});}if(g!==f.id)E(g,k);}));}}
+ return{nodes,edges,I};}
+// ---------------------------------------------------------------- 어디에 둘지 (고르면 둥글게, 전체는 힘으로)
+function layout(m){const T={};
+ if(S.focus){const r1=m.nodes.filter(n=>n.ring===1),r2=m.nodes.filter(n=>n.ring===2);const many=r1.length>12;
+  const R1=Math.max(160,r1.length*(many?30:46)/(2*Math.PI)),R2=R1+(many?190:160);T[m.nodes[0].id]={x:0,y:0};
+  r1.forEach((n,i)=>{const a=i/Math.max(1,r1.length)*2*Math.PI-Math.PI/2,r=R1+(many&&i%2?48:0);T[n.id]={x:Math.cos(a)*r,y:Math.sin(a)*r,a};});
+  const ang=n=>{const ps=m.edges.filter(e=>e.a===n.id||e.b===n.id).map(e=>T[e.a===n.id?e.b:e.a]).filter(p=>p&&p.a!==undefined);
+   return ps.length?Math.atan2(ps.reduce((s,p)=>s+Math.sin(p.a),0),ps.reduce((s,p)=>s+Math.cos(p.a),0)):0;};
+  r2.map(n=>({n,a:ang(n)})).sort((x,y)=>x.a-y.a).forEach((o,i,arr)=>{const a=o.a*.35+(i/arr.length*2*Math.PI-Math.PI)*.65,r=R2+(arr.length>16&&i%2?50:0);T[o.n.id]={x:Math.cos(a)*r,y:Math.sin(a)*r};});
+  return T;}
+ const P=m.nodes.map((n,i)=>{const o=pos[n.id],a=i*2.4;return{n,x:o?o.x:Math.cos(a)*(120+i*6),y:o?o.y:Math.sin(a)*(120+i*6),vx:0,vy:0};});
+ const pb=Object.fromEntries(P.map(p=>[p.n.id,p]));const L=m.edges.map(e=>[pb[e.a],pb[e.b]]).filter(l=>l[0]&&l[1]);
+ for(let it=0;it<500;it++){const k=1-it/500;
+  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j];let dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy+.01;if(d2>250000)continue;
+   const f=Math.min(8,5200/d2),d=Math.sqrt(d2);a.vx-=dx/d*f;a.vy-=dy/d*f;b.vx+=dx/d*f;b.vy+=dy/d*f;}
+  for(const [a,b] of L){const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)+.01,f=(d-120)*.04;a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f;}
+  for(const p of P){p.vx-=p.x*.006;p.vy-=p.y*.006;p.x+=p.vx*k;p.y+=p.vy*k;p.vx*=.6;p.vy*=.6;}}
+ P.forEach(p=>T[p.n.id]={x:p.x,y:p.y});return T;}
+// ---------------------------------------------------------------- 그리기
+const nr=n=>n.t==='game'?(n.ring===0&&S.focus?20:13):(n.ring===0&&S.focus?16:5+Math.min(9,(n.n||1)*1.8));
+function draw(){const hs=S.hover?new Set([S.hover,...M.edges.filter(e=>e.a===S.hover||e.b===S.hover).map(e=>e.a===S.hover?e.b:e.a)]):null;let h='';
+ for(const e of M.edges){const a=pos[e.a],b=pos[e.b];if(!a||!b)continue;const on=hs&&hs.has(e.a)&&hs.has(e.b);
+  h+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${on?'var(--brand)':'var(--dim)'}" stroke-opacity="${hs&&!on?.08:on?.9:.32}" stroke-width="${on?2.4:.8+Math.min(4,e.w*.7)}"/>`;}
+ for(const n of [...M.nodes].sort((a,b)=>(b.ring||0)-(a.ring||0))){const p=pos[n.id];if(!p)continue;const r=nr(n),dim=hs&&!hs.has(n.id),fade=n.ring===2&&!(hs&&hs.has(n.id));
+  const col=n.t==='game'?'var(--brand)':n.solo?'var(--dim)':'var(--concept)',fs=n.ring===0&&S.focus?15:n.t==='game'?13:12;
+  h+=`<g class="nd" data-id="${esc(n.id)}" opacity="${dim?.15:fade?.55:1}"><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${col}" stroke="var(--paper)" stroke-width="2"/>`+
+   `<text class="lb" x="${p.x}" y="${p.y+r+fs+1}" text-anchor="middle" style="font-size:${fs}px;font-weight:${n.t==='game'||n.ring===0?700:500}">${esc((n.t==='kw'?'#':'')+n.l)}</text></g>`;}
+ vp.innerHTML=h;}
+function place(){vp.setAttribute('transform',`translate(${W/2+view.x} ${H/2+view.y}) scale(${view.k})`);$('zr').textContent=Math.round(view.k*100)+'%';}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function fit(T){const ps=Object.values(T||pos);if(!ps.length||!W)return;
+ const x0=Math.min(...ps.map(p=>p.x))-90,x1=Math.max(...ps.map(p=>p.x))+90,y0=Math.min(...ps.map(p=>p.y))-40,y1=Math.max(...ps.map(p=>p.y))+50;
+ const k=clamp(Math.min(W/(x1-x0),H/(y1-y0)),.25,1.1);view={k,x:-(x0+x1)/2*k,y:-(y0+y1)/2*k};place();}
+function size(){const r=sv.getBoundingClientRect();W=r.width;H=r.height;place();}
+function go(refit=true){M=model();const T=layout(M);const from={...pos};const c=S.focus&&T[M.nodes[0]?.id];
+ for(const n of M.nodes)if(!from[n.id])from[n.id]=c?{...c}:{...T[n.id]};
+ if(refit)fit(T);const t0=performance.now();cancelAnimationFrame(anim);
+ const quick=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const step=t=>{const k=quick?1:Math.min(1,(t-t0)/420),e=1-Math.pow(1-k,3);pos={};for(const n of M.nodes){const a=from[n.id],b=T[n.id];pos[n.id]={x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*e};}draw();if(k<1)anim=requestAnimationFrame(step);};
+ anim=requestAnimationFrame(step);side();crumb();panel();save();
+ const none=!M.nodes.length;$('gempty').hidden=!none;
+ if(none)$('gempty').textContent=!caps.length?'아직 그래프에 그릴 캡처가 없어요.':S.focus?'고른 분류에는 여기에 이어진 것이 없어요.':S.hide?'여러 게임에 걸친 키워드가 아직 없어요. 왼쪽 \'한 게임에만 있는 키워드 숨기기\'를 끄면 전부 보여요.':'고른 분류에 키워드가 붙은 캡처가 없어요.';}
+// ---------------------------------------------------------------- 주소에 지금 보는 것을 남긴다 (문서를 보고 뒤로 오면 그대로)
+function save(){const p=new URLSearchParams();if(S.focus)p.set(S.focus.t==='kw'?'k':'g',S.focus.id);if(S.secs.size)p.set('s',[...S.secs].join(','));
+ if(S.depth>1)p.set('d','2');if(!S.hide)p.set('all','1');const h=p.toString();
+ if(h!==location.hash.slice(1))history.replaceState(null,'',h?'#'+h:location.pathname+location.search);}
+function load(){const p=new URLSearchParams(location.hash.slice(1));S.focus=p.get('k')?{t:'kw',id:p.get('k')}:p.get('g')?{t:'game',id:p.get('g')}:null;
+ S.secs=new Set((p.get('s')||'').split(',').filter(s=>SEC[s]));S.depth=p.get('d')==='2'?2:1;S.hide=p.get('all')!=='1';$('gsolo').checked=S.hide;}
+function focus(t,id){S.focus=t?{t,id}:null;S.hover=null;tip.hidden=true;go();}
+// ---------------------------------------------------------------- 왼쪽 · 위 · 오른쪽
+function side(){const I=idx(),q=S.q.trim().toLowerCase(),sc={};caps.forEach(c=>sc[c.s]=(sc[c.s]||0)+1);
+ $('gsecs').innerHTML=Object.keys(SEC).filter(s=>sc[s]).map(s=>`<button class="gsec${S.secs.has(s)?' on':''}" data-s="${esc(s)}" style="--c:${SEC[s]}" aria-pressed="${S.secs.has(s)}"><i></i>${esc(s)}<em>${sc[s]}</em></button>`).join('');
+ const all=Object.keys(I.kg),solo=all.filter(k=>I.kg[k].size<2).length;
+ const ks=all.filter(k=>(!S.hide||I.kg[k].size>1)&&(!q||k.toLowerCase().includes(q))).sort((a,b)=>I.kg[b].size-I.kg[a].size||a.localeCompare(b));
+ $('gkwn').textContent=`${ks.length}`+(S.hide&&solo&&!q?` · ${solo}개 숨김`:'');const mx=Math.max(1,...ks.map(k=>I.kg[k].size));
+ const cur=(t,id)=>S.focus&&S.focus.t===t&&S.focus.id===id?' on':'';
+ $('gkwl').innerHTML=ks.map(k=>`<button class="git${cur('kw',k)}" data-k="${esc(k)}"><span>#${esc(k)}</span><span class="n"><i style="width:${I.kg[k].size/mx*34}px"></i>게임 ${I.kg[k].size}</span></button>`).join('')||'<div class="zero">없어요</div>';
+ const gs=games.filter(g=>!q||g.toLowerCase().includes(q)).map(g=>({g,n:[...(I.gk[g]||[])].filter(k=>I.kg[k].size>1).length})).sort((a,b)=>b.n-a.n||a.g.localeCompare(b.g));
+ $('ggl').innerHTML=gs.map(o=>`<button class="git${cur('game',o.g)}" data-g="${esc(o.g)}"><span>${esc(o.g)}</span><span class="n">겹치는 키워드 ${o.n}</span></button>`).join('')||'<div class="zero">없어요</div>';}
+function crumb(){const f=S.focus,secs=[...S.secs];let h=`<button class="home" data-home>전체</button>`;
+ if(f)h+=`<span>›</span><b>${f.t==='kw'?'#':''}${esc(f.id)}</b>`;
+ if(secs.length)h+=`<span class="dim">· ${secs.map(esc).join(', ')} 캡처만</span>`;h+='<span class="sp"></span>';
+ if(f)h+=`<span class="seg"><button data-d="1" class="${S.depth===1?'on':''}">바로 이어진 것</button><button data-d="2" class="${S.depth===2?'on':''}">한 단계 더</button></span><button data-home>✕ 전체로</button>`;
+ $('gcrumb').innerHTML=h;$('ghint').textContent=f?'다른 동그라미를 누르면 그쪽으로 옮겨 가요 · 가운데를 한 번 더 누르면 문서 열기 · Esc: 전체':'키워드나 게임을 누르면 거기에 이어진 것만 남아요 · 휠: 확대 · 끌기: 이동';}
+const chip=s=>`<span class="gchip" style="background:${SEC[s]||'#999'}">${esc(s)}</span>`;
+const capRow=c=>`<a class="gcap" href="${esc(c.h)}">${c.i?`<img src="${esc(c.i)}" alt="" loading="lazy">`:''}<span>${chip(c.s)} ${esc(c.t||'(의견 없음)')}</span></a>`;
+function panel(){const I=M.I,f=S.focus,secs=S.secs.size?[...S.secs].map(esc).join(', '):'';let h='';
+ const shared=Object.keys(I.kg).filter(k=>I.kg[k].size>1).sort((a,b)=>I.kg[b].size-I.kg[a].size||a.localeCompare(b));
+ if(!f){h=`<h2>${secs?secs+'에서':'전체'}</h2><div class="sub">게임 ${new Set(vcaps().map(c=>c.g)).size}개 · 캡처 ${vcaps().length}개 · 여러 게임에 걸친 키워드 ${shared.length}개</div>`+
+   (shared.length?`<div class="dim" style="margin-bottom:8px">가장 많이 겹치는 키워드</div>`+shared.slice(0,10).map(k=>`<div class="gcard"><div class="gt"><button class="gkw" data-k="${esc(k)}">#${esc(k)}</button><span class="n">게임 ${I.kg[k].size}</span></div><div class="dim">${[...I.kg[k]].map(esc).join(' · ')}</div></div>`).join(''):'')+
+   `<div class="dim" style="margin-top:12px;line-height:1.7"><b>이렇게 써 보세요</b><br>· 왼쪽에서 <b>#키워드</b>를 누르면 그 키워드를 쓴 게임과 캡처만 남아요<br>· <b>분류</b>를 켜면 그 분류의 캡처로 이어진 것만 봐요 (예: 아쉬운 점)<br>· <b>한 단계 더</b>로 그 게임들이 함께 가진 다른 키워드까지 펼쳐요</div>`;}
+ else if(f.t==='kw'){const by={};(I.kc[f.id]||[]).forEach(c=>(by[c.g]??=[]).push(c));const n=(I.kc[f.id]||[]).length;
+  h=`<h2>#${esc(f.id)}</h2><div class="sub">게임 ${Object.keys(by).length}개 · 캡처 ${n}개${secs?' · '+secs+'만':''}</div>`+(G.kws[f.id]?`<a class="gopen" href="${esc(G.kws[f.id])}">키워드 문서 열기 →</a>`:'')+
+   (n?Object.entries(by).sort((a,b)=>b[1].length-a[1].length).map(([g,l])=>`<div class="gcard"><div class="gt"><button class="glink" data-g="${esc(g)}">${esc(g)}</button><span class="n">캡처 ${l.length}</span></div>${l.map(capRow).join('')}</div>`).join(''):'<div class="zero">고른 분류에는 이 키워드가 붙은 캡처가 없어요.</div>');}
+ else{const g=f.id,gi=GI[g]||{},cs=vcaps().filter(c=>c.g===g),ks=[...(I.gk[g]||[])],sh=ks.filter(k=>I.kg[k].size>1).sort((a,b)=>I.kg[b].size-I.kg[a].size);
+  h=`<h2>${esc(g)}</h2><div class="sub">캡처 ${cs.length}개${gi.sc?' · 점수 '+esc(gi.sc):''} · 키워드 ${ks.length}개 중 다른 게임과 겹치는 것 ${sh.length}개</div>`+(gi.h?`<a class="gopen" href="${esc(gi.h)}">게임 문서 열기 →</a>`:'')+
+   (sh.length?sh.map(k=>`<div class="gcard"><div class="gt"><button class="gkw" data-k="${esc(k)}">#${esc(k)}</button><span class="n">게임 ${I.kg[k].size}</span></div><div class="dim">같이 가진 게임: ${[...I.kg[k]].filter(x=>x!==g).map(x=>`<button class="glink" data-g="${esc(x)}">${esc(x)}</button>`).join(' · ')}</div></div>`).join(''):'<div class="zero">다른 게임과 겹치는 키워드가 아직 없어요.</div>')+
+   (ks.length>sh.length?`<div class="dim" style="margin:10px 0 4px">이 게임에만 있는 키워드</div><div class="gkws">${ks.filter(k=>I.kg[k].size<2).map(k=>`<button class="gkw solo" data-k="${esc(k)}">#${esc(k)}</button>`).join('')}</div>`:'');}
+ $('gpanel').innerHTML=h;$('gpanel').scrollTop=0;}
+// ---------------------------------------------------------------- 손으로 다루기
+document.querySelector('.gwrap').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.s!==undefined){const s=b.dataset.s;S.secs.has(s)?S.secs.delete(s):S.secs.add(s);go();}
+ else if(b.dataset.k!==undefined)focus('kw',b.dataset.k);else if(b.dataset.g!==undefined)focus('game',b.dataset.g);
+ else if(b.dataset.d){S.depth=+b.dataset.d;go();}else if(b.hasAttribute('data-home'))focus(null);});
+$('gq').addEventListener('input',e=>{S.q=e.target.value;side();});
+$('gq').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=document.querySelector('#gkwl [data-k],#ggl [data-g]');if(b)b.click();}});
+$('gsolo').onchange=e=>{S.hide=e.target.checked;go();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.focus&&!/INPUT|TEXTAREA/.test(e.target.tagName)&&!$('modal')?.classList.contains('open'))focus(null);});
+const nodeOf=e=>{const g=e.target.closest&&e.target.closest('.nd');return g&&M.nodes.find(n=>n.id===g.dataset.id);};
+function showTip(n,e){if(!n){tip.hidden=true;return;}const I=M.I;
+ tip.innerHTML=n.t==='kw'?`<b>#${esc(n.l)}</b><div class="m">키워드 · 게임 ${I.kg[n.l]?I.kg[n.l].size:0}개 · 캡처 ${(I.kc[n.l]||[]).length}개</div>`
+  :`<b>${esc(n.l)}</b><div class="m">게임 · 캡처 ${vcaps().filter(c=>c.g===n.l).length}개${GI[n.l]&&GI[n.l].sc?' · 점수 '+esc(GI[n.l].sc):''}</div>`;
  tip.hidden=false;const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;
  tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px';}
-const zr=document.getElementById('zr'),zt=document.getElementById('zt');
-function zoomed(){zr.textContent=Math.round(view.k*100)+'%';zt.textContent=!thumbs?'':view.k>=1.5?'썸네일로 보는 중 · 더 확대하면 캡처 글도 보여요':'150% 이상 확대하면 캡처가 썸네일로 바뀌어요';}
-function zoomAt(f,sx,sy){const nk=clamp(view.k*f,.2,5);const wx=(sx-W/2-view.x)/view.k,wy=(sy-H/2-view.y)/view.k;view.x+=wx*(view.k-nk);view.y+=wy*(view.k-nk);view.k=nk;zoomed();}
 let down=null;
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const n=hit(e);down={x:e.clientX,y:e.clientY,n,vx:view.x,vy:view.y,moved:false};if(n)drag=n;cv.style.cursor='grabbing';});
-cv.addEventListener('pointermove',e=>{if(down){const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.abs(dx)+Math.abs(dy)>4)down.moved=true;
-  if(drag){const [x,y]=world(e);drag.x=x;drag.y=y;alpha=Math.max(alpha,.25);}else{view.x=down.vx+dx;view.y=down.vy+dy;}showTip(null);return;}
- const n=hit(e);hover=n;cv.style.cursor=n?'pointer':'grab';showTip(n,e);});
-cv.addEventListener('pointerup',()=>{if(!down)return;const d=down;down=null;drag=null;cv.style.cursor='grab';if(!d.moved&&d.n&&d.n.href)location.href=d.n.href;});
-cv.addEventListener('pointercancel',()=>{down=null;drag=null;});
-cv.addEventListener('pointerleave',()=>{if(!down){hover=null;showTip(null);}});
-cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top);},{passive:false});
-document.getElementById('zi').onclick=()=>zoomAt(1.25,W/2,H/2);document.getElementById('zo').onclick=()=>zoomAt(1/1.25,W/2,H/2);
-document.getElementById('zf').onclick=fit;
-document.getElementById('gcap').onchange=e=>{showCaps=e.target.checked;build();for(let i=0;i<300;i++)tick();fit();};
-document.getElementById('gthumb').onchange=e=>{thumbs=e.target.checked;zoomed();};
-new ResizeObserver(size).observe(cv);size();build();for(let i=0;i<400;i++)tick();fit();
-(function loop(){tick();draw();requestAnimationFrame(loop);})();
-if(!G.nodes.length)document.getElementById('gempty').hidden=false;
+sv.addEventListener('pointerdown',e=>{sv.setPointerCapture(e.pointerId);down={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,moved:false,n:nodeOf(e)};});
+sv.addEventListener('pointermove',e=>{if(down){const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.abs(dx)+Math.abs(dy)>4)down.moved=true;
+  if(down.moved){view.x=down.vx+dx;view.y=down.vy+dy;place();sv.style.cursor='grabbing';tip.hidden=true;}return;}
+ const n=nodeOf(e),id=n?n.id:null;if(id!==S.hover){S.hover=id;draw();}sv.style.cursor=n?'pointer':'grab';showTip(n,e);});
+sv.addEventListener('pointerup',e=>{const d=down;down=null;sv.style.cursor='grab';if(!d||d.moved||!d.n)return;const n=d.n;
+ if(S.focus&&S.focus.id===n.l&&S.focus.t===n.t){const href=n.t==='kw'?G.kws[n.l]:(GI[n.l]||{}).h;if(href)location.href=href;return;}
+ focus(n.t,n.l);});
+sv.addEventListener('pointercancel',()=>{down=null;});
+sv.addEventListener('pointerleave',()=>{if(!down&&S.hover){S.hover=null;draw();}tip.hidden=true;});
+function zoomAt(f,sx,sy){const nk=clamp(view.k*f,.2,4),wx=(sx-W/2-view.x)/view.k,wy=(sy-H/2-view.y)/view.k;view.x+=wx*(view.k-nk);view.y+=wy*(view.k-nk);view.k=nk;place();}
+sv.addEventListener('wheel',e=>{e.preventDefault();const r=sv.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top);},{passive:false});
+$('zi').onclick=()=>zoomAt(1.25,W/2,H/2);$('zo').onclick=()=>zoomAt(1/1.25,W/2,H/2);$('zf').onclick=()=>fit();
+new ResizeObserver(()=>{const w=W;size();if(!w)fit();}).observe(sv);
+addEventListener('hashchange',()=>{load();go();});
+size();load();go();
 })();
 """
 
@@ -1957,39 +2040,32 @@ def build_gallery(ctx: Ctx) -> str:
 
 
 def build_graph(ctx: Ctx) -> str:
-    nodes, links, gk = [], [], {}
+    games, caps = [], []
     for g in ctx.games:
-        caps = ctx.caps[g]
-        nodes.append({"id": "g:" + g, "type": "game", "label": g, "href": href(g),
-                      "tip": f"게임 · 캡처 {len(caps)}개" + (f" · 점수 {rs.fmt_score(ctx.info[g].get('score'))}"
-                                                        if rs.fmt_score(ctx.info[g].get('score')) != "–" else "")})
-        for c in caps:
-            cid = "c:" + g + "/" + c["id"]
-            nodes.append({"id": cid, "type": "cap", "label": plain(c["comment"], 40), "sec": c["section"], "game": "g:" + g,
-                          "gname": g, "img": rel_media(g, c["marked_image"]) if c["marked_image"] else "",
-                          "href": href(g) + "#c" + quote(c["id"])})
-            links.append(["g:" + g, cid])
-            for k in c["concepts"]:
-                links.append([cid, "k:" + k])
-                gk[("g:" + g, "k:" + k)] = gk.get(("g:" + g, "k:" + k), 0) + 1
-    for k, caps in ctx.kws.items():
-        if caps:
-            nodes.append({"id": "k:" + k, "type": "kw", "label": k, "href": kw_href(k),
-                          "tip": f"키워드 · 게임 {len({c['game'] for c in caps})}개 · 캡처 {len(caps)}개"})
-    glinks = [[a, b, w] for (a, b), w in gk.items()]
-    legend = "".join(f'<span><i style="background:{c}"></i>{esc(s)}</span>' for s, c in SEC_COLORS.items())
+        sc = rs.fmt_score(ctx.info[g].get("score"))
+        games.append({"n": g, "h": href(g), **({"sc": sc} if sc != "–" else {})})
+        for c in ctx.caps[g]:
+            caps.append({"g": g, "s": c["section"], "t": plain(c["comment"], 90), "k": list(c["concepts"]),
+                         "i": ctx.thumb(g, c["marked_image"]) if c["marked_image"] else "",
+                         "h": href(g) + "#c" + quote(c["id"])})
+    kws = {k: kw_href(k) for k, cs in ctx.kws.items() if cs}
+    data = {"games": games, "caps": caps, "kws": kws, "secs": SEC_COLORS}
     body = (f'<article class="paper"><div class="dhead"><h1>그래프</h1></div>'
-            f'<div class="meta">게임 · 키워드 · 캡처가 어떻게 이어지는지 봅니다. 휠로 확대 · 끌어서 이동 · 누르면 그 문서로 가요.</div>'
-            f'<div class="gr-bar"><label><input type="checkbox" id="gcap" checked>캡처 보기</label>'
-            f'<label><input type="checkbox" id="gthumb" checked>확대하면 썸네일</label>'
-            f'<span class="lg"><span><i style="background:var(--brand)"></i>게임</span><span><i style="background:var(--concept)"></i>키워드</span>{legend}</span>'
-            f'<span class="z"><span class="zero" id="zt" style="font-size:12.5px"></span>'
-            f'<button id="zo" title="축소">{ic("zoomout")}</button><output id="zr">100%</output>'
-            f'<button id="zi" title="확대">{ic("zoomin")}</button><button id="zf" title="한눈에 보기">{ic("fit")}</button></span></div>'
-            f'<canvas id="gc" aria-label="게임·키워드·캡처 연결 그래프"></canvas>'
-            f'<div class="notice empty" id="gempty" hidden>아직 그래프에 그릴 문서가 없어요.</div>'
-            f'<div id="gtip" hidden></div><script type="application/json" id="gdata">'
-            f'{_json({"nodes": nodes, "links": links, "glinks": glinks})}</script></article>')
+            f'<div class="meta">키워드나 게임을 고르면 거기에 이어진 것만 남습니다. 분류로 거르면 그 분류의 캡처로 이어진 연결만 봅니다.</div>'
+            f'<div class="gwrap"><aside class="gside" aria-label="고르기">'
+            f'<h3>찾기</h3><input id="gq" type="search" placeholder="게임·키워드 이름" autocomplete="off">'
+            f'<h3>분류로 거르기</h3><div id="gsecs"></div>'
+            f'<h3>키워드 <span id="gkwn"></span></h3><div class="glist" id="gkwl"></div>'
+            f'<label class="gtg"><input type="checkbox" id="gsolo" checked>한 게임에만 있는 키워드 숨기기</label>'
+            f'<h3>게임</h3><div class="glist" id="ggl"></div></aside>'
+            f'<section class="gstage"><div id="gcrumb"></div>'
+            f'<svg id="gsv" role="img" aria-label="게임과 키워드 연결 그래프"><g id="gvp"></g></svg>'
+            f'<div class="notice empty" id="gempty" hidden></div><div id="ghint"></div>'
+            f'<div class="gz"><button id="zo" title="축소" aria-label="축소">{ic("zoomout")}</button><output id="zr">100%</output>'
+            f'<button id="zi" title="확대" aria-label="확대">{ic("zoomin")}</button>'
+            f'<button id="zf" title="한눈에 보기" aria-label="한눈에 보기">{ic("fit")}</button></div></section>'
+            f'<aside id="gpanel" aria-live="polite"></aside></div>'
+            f'<div id="gtip" hidden></div><script type="application/json" id="gdata">{_json(data)}</script></article>')
     return shell(ctx, "그래프", body, {"type": "graph", "title": "그래프"}, active="graph", wide=True, extra_js=GRAPH_JS)
 
 
