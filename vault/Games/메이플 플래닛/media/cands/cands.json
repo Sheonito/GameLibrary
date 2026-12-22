@@ -1,0 +1,116 @@
+[
+ {
+  "id": "c01",
+  "kind": "youtube",
+  "label": "유튜브 · 200찍은 기념 어빌 탕진...｜메이플… 썸네일",
+  "src": "https://www.youtube.com/watch?v=ZMs7KXc7UTo",
+  "file": "media/cands/c01.jpg",
+  "origin": "200찍은 기념 어빌 탕진...｜메이플플래닛",
+  "order": 99
+ },
+ {
+  "id": "c02",
+  "kind": "youtube",
+  "label": "유튜브 · 메이플 리메이크 🔴1부 플래닛 반레온 … 썸네일",
+  "src": "https://www.youtube.com/watch?v=Qj_7w6k_ju0",
+  "file": "media/cands/c02.jpg",
+  "origin": "메이플 리메이크 🔴1부 플래닛 반레온 근격팟연모 / 2부 \" 테스터훈 \"님 서버 [2026.12.22]",
+  "order": 99
+ },
+ {
+  "id": "c03",
+  "kind": "youtube",
+  "label": "유튜브 · 타임리스 람피온 종결잠재 띄웠습니다 [… 썸네일",
+  "src": "https://www.youtube.com/watch?v=4v26lkwMC44",
+  "file": "media/cands/c03.jpg",
+  "origin": "타임리스 람피온 종결잠재 띄웠습니다 [메이플플래닛]",
+  "order": 99
+ },
+ {
+  "id": "c04",
+  "kind": "youtube",
+  "label": "유튜브 · 템 다 터뜨리고 플래닛 접습니다 썸네일",
+  "src": "https://www.youtube.com/watch?v=EqqCHty6Z30",
+  "file": "media/cands/c04.jpg",
+  "origin": "템 다 터뜨리고 플래닛 접습니다",
+  "order": 99
+ },
+ {
+  "id": "c08",
+  "kind": "youtube",
+  "label": "유튜브 · 유입+찍먹+복귀+부캐+본캐 변경 하기 … 썸네일",
+  "src": "https://www.youtube.com/watch?v=n5M9MBkdj4U",
+  "file": "media/cands/c08.jpg",
+  "origin": "유입+찍먹+복귀+부캐+본캐 변경 하기 ㄹㅇ 좋은 이벤트 [무자본 나로 키우기 EP.1] ㅣ메이플 플래닛",
+  "order": 99
+ },
+ {
+  "id": "c09",
+  "kind": "youtube",
+  "label": "유튜브 · 메이플플래닛) 뉴비, 복귀 지금이 기회… 썸네일",
+  "src": "https://www.youtube.com/watch?v=BtlLXTip1s4",
+  "file": "media/cands/c09.jpg",
+  "origin": "메이플플래닛) 뉴비, 복귀 지금이 기회입니다! 역대급 말 안 되는 아이템 보상 지급?!",
+  "order": 99
+ },
+ {
+  "id": "c10",
+  "kind": "youtube",
+  "label": "유튜브 · 무자본을 위한 메소 파밍 전용 육성 루… 썸네일",
+  "src": "https://www.youtube.com/watch?v=WD6z16lvAeI",
+  "file": "media/cands/c10.jpg",
+  "origin": "무자본을 위한 메소 파밍 전용 육성 루트 | 메이플플래닛",
+  "order": 99
+ },
+ {
+  "id": "c11",
+  "kind": "youtube",
+  "label": "유튜브 · 역대급 개꿀통 사냥터 찾았다ㅋㅋㅋ시간당… 썸네일",
+  "src": "https://www.youtube.com/watch?v=O6Tlel736JA",
+  "file": "media/cands/c11.jpg",
+  "origin": "역대급 개꿀통 사냥터 찾았다ㅋㅋㅋ시간당 경험치 8000만 순메소 1000만메소ㅋㅋㅋㅋ : 메이플플래닛",
+  "order": 99
+ },
+ {
+  "id": "c12",
+  "kind": "youtube",
+  "label": "유튜브 · 메이플 플래닛 6월 2주차 수요일 경매… 썸네일",
+  "src": "https://www.youtube.com/watch?v=EaEIsC89x2c",
+  "file": "media/cands/c12.jpg",
+  "origin": "메이플 플래닛 6월 2주차 수요일 경매장 시세 - 1",
+  "order": 99
+ },
+ {
+  "id": "c13",
+  "kind": "youtube",
+  "label": "유튜브 · 메이플플래닛, 시작 전 꼭 알아야 할 … 썸네일",
+  "src": "https://www.youtube.com/watch?v=qFqlE4roqvU",
+  "file": "media/cands/c13.jpg",
+  "origin": "메이플플래닛, 시작 전 꼭 알아야 할 꿀팁 20가지",
+  "order": 99
+ },
+ {
+  "id": "c05",
+  "kind": "web",
+  "label": "웹 · 게임메카",
+  "src": "https://cdn.gamemeca.com/data_center/331/717/20260506172007.jpg",
+  "file": "media/cands/c05.jpg",
+  "order": 0
+ },
+ {
+  "id": "c06",
+  "kind": "web",
+  "label": "웹 · 게임메카",
+  "src": "https://cdn.gamemeca.com/data_center/331/718/20260506172007.jpg",
+  "file": "media/cands/c06.jpg",
+  "order": 0
+ },
+ {
+  "id": "c07",
+  "kind": "web",
+  "label": "웹 · 게임메카",
+  "src": "https://cdn.gamemeca.com/data_center/331/719/20260506172053.jpg",
+  "file": "media/cands/c07.jpg",
+  "order": 0
+ }
+]

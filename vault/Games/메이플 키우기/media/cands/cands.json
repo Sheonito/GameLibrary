@@ -1,0 +1,120 @@
+[
+ {
+  "id": "c01",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 1",
+  "src": "https://play-lh.googleusercontent.com/qe_F3ls6BqRZCTnSD4GansDVWWQQaBFxT2qeAPzQ9QqWzpQegVax202jMrX6dfVRtj_RzOwbzQeQbJ-krs1dxg=w1280",
+  "file": "media/cands/c01.jpg",
+  "order": 1
+ },
+ {
+  "id": "c02",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 2",
+  "src": "https://play-lh.googleusercontent.com/I6ESYxAo_QQbQpJpc9LAzxjoHHSOMQTjPVCCpYb6SAXam7f4ejoHvX_uWhyKhDGr52UYhDmZYAYBGEBtnByMHg=w1280",
+  "file": "media/cands/c02.jpg",
+  "order": 2
+ },
+ {
+  "id": "c03",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 3",
+  "src": "https://play-lh.googleusercontent.com/VZwg0rP4PegO7QOp0NCkZUApbj0kKMegaazHzeb2YFyRu6JIKy5jdoIWSpMjxzK-_QVpYzNyz88fVr9joN_Sy8U=w1280",
+  "file": "media/cands/c03.jpg",
+  "order": 3
+ },
+ {
+  "id": "c04",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 4",
+  "src": "https://play-lh.googleusercontent.com/JiQYQBTu4_TG95pXvU5EiZO_pUsIXDReTqfdEyV6u5_v-njuVrszOnj0dAN45bk_zNfmiBpdSx1eCJWGh3z-4w=w1280",
+  "file": "media/cands/c04.jpg",
+  "order": 4
+ },
+ {
+  "id": "c05",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 5",
+  "src": "https://play-lh.googleusercontent.com/K6JOYltxAjs_hN_gXmShUX5dETjIkFb3waEFLdmLJ1lvuN_zDGZWdIqrdTON6CpNMmVaMpqYNCpcoCgf6B43AQ=w1280",
+  "file": "media/cands/c05.jpg",
+  "order": 5
+ },
+ {
+  "id": "c06",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 6",
+  "src": "https://play-lh.googleusercontent.com/rA-zbDhQ9dYbZbkMqIDObZIRZipT4VlP76lWlagqNuy9WIvEhQCy8kEpGHQnXVLALPqIRPWDRzslhzl595joQw=w1280",
+  "file": "media/cands/c06.jpg",
+  "order": 6
+ },
+ {
+  "id": "c07",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 7",
+  "src": "https://play-lh.googleusercontent.com/wHYhBqjsNPPYxoztErtfXmqlpf8YZiAqRlBUXfEQqDZE-KqOjhREZGr2hsrVwMycV5FRcRBWF3rVKa6eHIAopg=w1280",
+  "file": "media/cands/c07.jpg",
+  "order": 7
+ },
+ {
+  "id": "c08",
+  "kind": "store",
+  "label": "구글 플레이 스크린샷 8",
+  "src": "https://play-lh.googleusercontent.com/mVDtfnOFqGF5heAPiK0uM78C9bGVn6nIbgzACZdn92m8aXhOR8AT-KqYQbdDeqXcGwC8e5MTMZs4l433XnerjHs=w1280",
+  "file": "media/cands/c08.jpg",
+  "order": 8
+ },
+ {
+  "id": "c09",
+  "kind": "youtube",
+  "label": "유튜브 · 모두가 하지말라던 그 게임 ‘메이플 키… 썸네일",
+  "src": "https://www.youtube.com/watch?v=CTjckgCqrFk",
+  "file": "media/cands/c09.jpg",
+  "origin": "모두가 하지말라던 그 게임 ‘메이플 키우기’ 직접 해봤습니다ㅋㅋㅋ",
+  "order": 99
+ },
+ {
+  "id": "c10",
+  "kind": "youtube",
+  "label": "유튜브 · 10분마다 현질 해야 한다는 메이플 키… 썸네일",
+  "src": "https://www.youtube.com/watch?v=c5-mIZwQ7xk",
+  "file": "media/cands/c10.jpg",
+  "origin": "10분마다 현질 해야 한다는 메이플 키우기 해봤습니다 ㅋㅋㅋㅋㅋ [테스터훈]",
+  "order": 99
+ },
+ {
+  "id": "c11",
+  "kind": "youtube",
+  "label": "유튜브 · 메이플 키우기 - 초보자 가이드 A부터… 썸네일",
+  "src": "https://www.youtube.com/watch?v=0nJMzI4JGEI",
+  "file": "media/cands/c11.jpg",
+  "origin": "메이플 키우기 - 초보자 가이드 A부터 Z까지 총정리!",
+  "order": 99
+ },
+ {
+  "id": "c12",
+  "kind": "youtube",
+  "label": "유튜브 · [시알좋] 메이플 키우기: 시작하기 전… 썸네일",
+  "src": "https://www.youtube.com/watch?v=VOttB9jCvoY",
+  "file": "media/cands/c12.jpg",
+  "origin": "[시알좋] 메이플 키우기: 시작하기 전에 알면 좋은 12가지",
+  "order": 99
+ },
+ {
+  "id": "c13",
+  "kind": "youtube",
+  "label": "유튜브 · 【메이플 키우기】 본격 현질 시작! 패… 썸네일",
+  "src": "https://www.youtube.com/watch?v=XCQdF9Q-Fe8",
+  "file": "media/cands/c13.jpg",
+  "origin": "【메이플 키우기】 본격 현질 시작! 패키지+스타포스로 투력 3000만 돌파 [캡틴 육성기 2편]",
+  "order": 99
+ },
+ {
+  "id": "c14",
+  "kind": "youtube",
+  "label": "유튜브 · 【메이플 키우기】 이 꿀팁들 꼭 아셔야… 썸네일",
+  "src": "https://www.youtube.com/watch?v=RBN56GD9x60",
+  "file": "media/cands/c14.jpg",
+  "origin": "【메이플 키우기】  이 꿀팁들 꼭 아셔야합니다! 스테이지, 모든 던전 공략 (동료, 팁 다수 포함)",
+  "order": 99
+ }
+]
