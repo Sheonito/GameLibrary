@@ -64,13 +64,13 @@ let menu=null;GL.closeMenu=()=>{if(menu){menu.remove();menu=null;}};
 document.addEventListener('mousedown',e=>{if(menu&&!menu.contains(e.target))GL.closeMenu();},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')GL.closeMenu();});
 window.addEventListener('scroll',GL.closeMenu,{passive:true});window.addEventListener('resize',GL.closeMenu);
-/* opt: {sec, memo, zoom:fn|null, move(sec), edit(), detail(), trash()} */
+/* opt: {sec, memo, zoom:fn|null, pic:{label,fn}|null, move(sec), edit(), detail(), trash()} */
 GL.blockMenu=(x,y,o)=>{GL.closeMenu();menu=document.createElement('div');menu.className='bmenu';menu.setAttribute('role','menu');
  const order=['훅','핵심 재미','차별점','장점','아쉬운 점','미분류'];
  const main=`<button data-a="moveto" aria-haspopup="true">다른 분류로 이동<span class="k">▸</span></button>
   <button data-a="edit">의견 고치기<span class="k">더블클릭</span></button>
   <button data-a="detail">키워드 · 자세히</button>
-  ${o.zoom?'<button data-a="zoom">크게 보기</button>':''}<div class="sep"></div>
+  ${o.pic?`<button data-a="pic">${o.pic.label}</button>`:''}${o.zoom?'<button data-a="zoom">크게 보기</button>':''}<div class="sep"></div>
   <button data-a="trash" class="danger">휴지통으로</button>`;
  const sub=order.map(s=>(s==='미분류'?'<div class="sep"></div>':'')+`<button data-s="${h(s)}" ${s===o.sec?'disabled':''}><i class="dot" style="background:${GL.SC[s]}"></i>${h(s)}${s===o.sec?'<span class="k">지금</span>':''}</button>`).join('');
  const show=html=>{menu.innerHTML=html;};
@@ -81,7 +81,7 @@ GL.blockMenu=(x,y,o)=>{GL.closeMenu();menu=document.createElement('div');menu.cl
   if(b.dataset.a==='moveto'){show(`<button data-a="back"><span class="k" style="margin:0">◂</span>다른 분류로 이동</button><div class="sep"></div>`+sub);place();menu.querySelector('[data-s]:not([disabled])').focus();return;}
   if(b.dataset.a==='back'){show(main);place();return;}
   const a=b.dataset.a,s=b.dataset.s;GL.closeMenu();
-  try{if(s)await o.move(s);else if(a==='edit')o.edit();else if(a==='detail')o.detail();else if(a==='zoom')o.zoom();else if(a==='trash')await o.trash();}
+  try{if(s)await o.move(s);else if(a==='edit')o.edit();else if(a==='detail')o.detail();else if(a==='zoom')o.zoom();else if(a==='pic')await o.pic.fn();else if(a==='trash')await o.trash();}
   catch(err){GL.toast(err.message);}});
  menu.querySelector('button').focus();
  menu.addEventListener('keydown',e=>{const bs=[...menu.querySelectorAll('button:not([disabled])')];const i=bs.indexOf(document.activeElement);
@@ -149,7 +149,7 @@ GL.ready.then(live=>{if(!live||GL.page.type!=='game')return;
   GL.undo(`"${GL.short(el.dataset.raw)}"을 휴지통으로 옮겼어요`,async()=>{await GL.api('/api/capture/restore',{game,id});
    const box=boxOf(sec)||from;box.insertBefore(el,nextOf(box,el));emptyFix(box);counts();});};
  const open=(el,x,y)=>{const img=el.querySelector('img.zoom');
-  GL.blockMenu(x,y,{sec:el.dataset.sec,zoom:img?()=>img.click():null,move:s=>move(el,s),edit:()=>edit(el),
+  GL.blockMenu(x,y,{sec:el.dataset.sec,zoom:img?()=>img.click():null,pic:el.dataset.review?{label:img?'그림 바꾸기':'그림 넣기',fn:()=>openPicker(el)}:null,move:s=>move(el,s),edit:()=>edit(el),
    detail:()=>GL.openCap(game,el.dataset.id,()=>location.reload()),trash:()=>trash(el)});};
  const blk=t=>t.closest&&t.closest('.caps[data-sec]>.cap');
  document.addEventListener('contextmenu',e=>{const el=blk(e.target);if(!el||e.target.closest('textarea'))return;e.preventDefault();open(el,e.clientX,e.clientY);});
@@ -330,7 +330,7 @@ GL.ready.then(live=>{if(live&&GL.page.type==='game'&&location.hash==='#review'){
 const KIND={capture:'내 캡처',store:'스토어',trailer:'트레일러',youtube:'유튜브',web:'웹'};
 async function setImage(el,cand){await GL.api('/api/block/image',{game:GL.page.game,id:el.dataset.id,cand});}
 async function unimg(el){const old=el.dataset.cand;try{await setImage(el,null);}catch(e){GL.toast(e.message);return;}
- const im=el.querySelector('.im');if(im)im.outerHTML='<div class="im add"><button data-pick>+ 그림 넣기</button></div>';el.dataset.cand='';
+ el.querySelector('.im')?.remove();el.classList.add('txt');el.dataset.cand='';
  GL.undo('그림을 뺐어요',old?async()=>{await setImage(el,old);location.reload();}:null);}
 async function openPicker(el){const game=GL.page.game,cur=el.dataset.cand||'';let data;
  try{data=await GL.api('/api/media?game='+encodeURIComponent(game));}catch(e){GL.toast(e.message);return;}

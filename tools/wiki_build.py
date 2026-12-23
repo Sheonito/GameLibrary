@@ -169,7 +169,7 @@ background:var(--soft);font-size:14px}
 .cap .im .p{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.7);color:#fff;border-radius:4px;padding:0 6px;font-size:12px;pointer-events:none}
 .cap .tx{min-width:0;flex:1}
 .cap .cm{font-size:15px;white-space:pre-wrap;word-break:keep-all}
-.cap .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:12.5px}
+.cap .tg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:12.5px}
 .cap .tg a,.cap .tg span{border:1px solid var(--line);border-radius:10px;padding:0 8px}
 .cap .tg .sec{border:0;color:#fff;font-weight:700}
 .cap .when{font-size:12px;color:var(--dim);margin-top:4px;display:flex;gap:8px;align-items:center}
@@ -235,15 +235,12 @@ background:rgba(0,0,0,.68);color:#fff;border-radius:4px;padding:1px 7px;font-siz
 .cap .im .ia button{border:0;border-radius:5px;background:rgba(0,0,0,.72);color:#fff;font:inherit;font-size:12px;padding:3px 8px;cursor:pointer}
 .cap .im .ia button:hover{background:var(--brand)}
 @media(hover:none){.cap .im .ia{opacity:1}}
-.cap .im.add{display:flex}.cap .im.add[hidden]{display:none}
-.cap .im.add button{width:100%;aspect-ratio:16/9;border:1.5px dashed var(--line);border-radius:4px;background:var(--soft);
-color:var(--dim);font:inherit;font-size:13.5px;cursor:pointer}
-.cap .im.add button:hover{border-color:var(--brand);color:var(--brand)}
-details.orig{font-size:12.5px;margin-top:4px}
-details.orig summary{cursor:pointer;color:var(--link);width:max-content;list-style:none}
-details.orig summary::-webkit-details-marker{display:none}
-details.orig summary::before{content:"❝ "}
-details.orig blockquote{margin:4px 0 0;padding:6px 10px;border-left:3px solid var(--line);background:var(--soft);color:var(--dim);white-space:pre-wrap;font-size:13.5px}
+/* 그림 없는 블록: 옅은 바탕에 글을 넓게, 태그는 아래 한 줄로 */
+.cap.txt{background:var(--soft);border:1px solid transparent;padding-top:11px;padding-bottom:10px}
+.cap.txt .tx{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px}
+.cap.txt .cm{flex:0 0 100%;font-size:16px;line-height:1.6}
+.cap.txt .tg,.cap.txt .when{margin-top:0}
+.cap.txt .tg a,.cap.txt .tg span{background:var(--paper)}
 #mdim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:60;display:none}#mdim.open{display:block}
 #modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:61;width:min(680px,calc(100vw - 24px));max-height:calc(100vh - 40px);
 background:var(--paper);border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.35);display:none;flex-direction:column}
@@ -692,13 +689,13 @@ let menu=null;GL.closeMenu=()=>{if(menu){menu.remove();menu=null;}};
 document.addEventListener('mousedown',e=>{if(menu&&!menu.contains(e.target))GL.closeMenu();},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')GL.closeMenu();});
 window.addEventListener('scroll',GL.closeMenu,{passive:true});window.addEventListener('resize',GL.closeMenu);
-/* opt: {sec, memo, zoom:fn|null, move(sec), edit(), detail(), trash()} */
+/* opt: {sec, memo, zoom:fn|null, pic:{label,fn}|null, move(sec), edit(), detail(), trash()} */
 GL.blockMenu=(x,y,o)=>{GL.closeMenu();menu=document.createElement('div');menu.className='bmenu';menu.setAttribute('role','menu');
  const order=['훅','핵심 재미','차별점','장점','아쉬운 점','미분류'];
  const main=`<button data-a="moveto" aria-haspopup="true">다른 분류로 이동<span class="k">▸</span></button>
   <button data-a="edit">의견 고치기<span class="k">더블클릭</span></button>
   <button data-a="detail">키워드 · 자세히</button>
-  ${o.zoom?'<button data-a="zoom">크게 보기</button>':''}<div class="sep"></div>
+  ${o.pic?`<button data-a="pic">${o.pic.label}</button>`:''}${o.zoom?'<button data-a="zoom">크게 보기</button>':''}<div class="sep"></div>
   <button data-a="trash" class="danger">휴지통으로</button>`;
  const sub=order.map(s=>(s==='미분류'?'<div class="sep"></div>':'')+`<button data-s="${h(s)}" ${s===o.sec?'disabled':''}><i class="dot" style="background:${GL.SC[s]}"></i>${h(s)}${s===o.sec?'<span class="k">지금</span>':''}</button>`).join('');
  const show=html=>{menu.innerHTML=html;};
@@ -709,7 +706,7 @@ GL.blockMenu=(x,y,o)=>{GL.closeMenu();menu=document.createElement('div');menu.cl
   if(b.dataset.a==='moveto'){show(`<button data-a="back"><span class="k" style="margin:0">◂</span>다른 분류로 이동</button><div class="sep"></div>`+sub);place();menu.querySelector('[data-s]:not([disabled])').focus();return;}
   if(b.dataset.a==='back'){show(main);place();return;}
   const a=b.dataset.a,s=b.dataset.s;GL.closeMenu();
-  try{if(s)await o.move(s);else if(a==='edit')o.edit();else if(a==='detail')o.detail();else if(a==='zoom')o.zoom();else if(a==='trash')await o.trash();}
+  try{if(s)await o.move(s);else if(a==='edit')o.edit();else if(a==='detail')o.detail();else if(a==='zoom')o.zoom();else if(a==='pic')await o.pic.fn();else if(a==='trash')await o.trash();}
   catch(err){GL.toast(err.message);}});
  menu.querySelector('button').focus();
  menu.addEventListener('keydown',e=>{const bs=[...menu.querySelectorAll('button:not([disabled])')];const i=bs.indexOf(document.activeElement);
@@ -777,7 +774,7 @@ GL.ready.then(live=>{if(!live||GL.page.type!=='game')return;
   GL.undo(`"${GL.short(el.dataset.raw)}"을 휴지통으로 옮겼어요`,async()=>{await GL.api('/api/capture/restore',{game,id});
    const box=boxOf(sec)||from;box.insertBefore(el,nextOf(box,el));emptyFix(box);counts();});};
  const open=(el,x,y)=>{const img=el.querySelector('img.zoom');
-  GL.blockMenu(x,y,{sec:el.dataset.sec,zoom:img?()=>img.click():null,move:s=>move(el,s),edit:()=>edit(el),
+  GL.blockMenu(x,y,{sec:el.dataset.sec,zoom:img?()=>img.click():null,pic:el.dataset.review?{label:img?'그림 바꾸기':'그림 넣기',fn:()=>openPicker(el)}:null,move:s=>move(el,s),edit:()=>edit(el),
    detail:()=>GL.openCap(game,el.dataset.id,()=>location.reload()),trash:()=>trash(el)});};
  const blk=t=>t.closest&&t.closest('.caps[data-sec]>.cap');
  document.addEventListener('contextmenu',e=>{const el=blk(e.target);if(!el||e.target.closest('textarea'))return;e.preventDefault();open(el,e.clientX,e.clientY);});
@@ -958,7 +955,7 @@ GL.ready.then(live=>{if(live&&GL.page.type==='game'&&location.hash==='#review'){
 const KIND={capture:'내 캡처',store:'스토어',trailer:'트레일러',youtube:'유튜브',web:'웹'};
 async function setImage(el,cand){await GL.api('/api/block/image',{game:GL.page.game,id:el.dataset.id,cand});}
 async function unimg(el){const old=el.dataset.cand;try{await setImage(el,null);}catch(e){GL.toast(e.message);return;}
- const im=el.querySelector('.im');if(im)im.outerHTML='<div class="im add"><button data-pick>+ 그림 넣기</button></div>';el.dataset.cand='';
+ el.querySelector('.im')?.remove();el.classList.add('txt');el.dataset.cand='';
  GL.undo('그림을 뺐어요',old?async()=>{await setImage(el,old);location.reload();}:null);}
 async function openPicker(el){const game=GL.page.game,cur=el.dataset.cand||'';let data;
  try{data=await GL.api('/api/media?game='+encodeURIComponent(game));}catch(e){GL.toast(e.message);return;}
@@ -1707,8 +1704,6 @@ def cap_html(ctx: Ctx, doc: Doc, game: str, c: dict, show_sec: bool = False, sho
     comment = esc(c["comment"]) if c["comment"] else '<span class="zero">(의견 없음)</span>'
     rv = bool(c.get("review"))  # 플레이 후 리뷰에서 나온 블록 (그림은 스토어·영상·웹 후보에서)
     memo = c.get("memo") and not rv
-    if rv:
-        tags.append('<span class="zero">리뷰에서</span>')
     attrs = (f' data-game="{esc(game)}" data-id="{esc(c["id"])}" data-sec="{esc(c["section"])}" data-by="{esc(c["section_by"])}"'
              f' data-raw="{esc(c["comment"])}"' if block else "")
     if rv and block:
@@ -1721,20 +1716,22 @@ def cap_html(ctx: Ctx, doc: Doc, game: str, c: dict, show_sec: bool = False, sho
             + ('<button data-srcopen>출처 열기</button>' if rv and str(c.get("source_url", "")).startswith("http") else "")
             + '<button data-unimg>빼기</button></span>') if rv and block else ""
     if rv and (c.get("memo") or not img):
-        media = ('<div class="im add live-only" hidden><button data-pick>+ 그림 넣기</button></div>' if block else "")
+        media = ""
     else:
         media = "" if memo or not img else (
             f'<div class="im"><img class="zoom" loading="lazy" src="{ctx.thumb(game, c["marked_image"])}" data-full="{img}"'
             + (f' data-clip="{clip}"' if clip else "") + ' alt="">'
             + ('<span class="p">▶ 영상</span>' if clip else "") + chip + acts + '</div>')
-    orig = (f'<details class="orig"><summary>원문</summary><blockquote>{esc(c["quote"])}</blockquote></details>'
-            if rv and c.get("quote") else "")
+    # 그림이 없으면 빈 칸을 두지 않고 글 중심 배치(.txt)로. 그림 넣기는 손잡이 메뉴에
+    edit = (f'<button class="lnk live-only edit-cap" data-game="{esc(game)}" data-id="{esc(c["id"])}" hidden>편집</button>')
+    # 리뷰 블록은 태그와 편집만 (날짜·원문은 문서 위 리뷰 줄에 있다)
+    foot = (f'<div class="tg">{"".join(tags)}{edit}</div>' if rv else
+            f'<div class="tg">{"".join(tags)}</div><div class="when">{"메모" if memo else "캡처"} {esc(_when(c["id"]))}{edit}</div>')
+    cls = "cap" + (" memo" if memo else "") + ("" if media else " txt")
     handle = ('<button class="hd live-only" hidden title="끌어서 다른 분류로 옮기기 · 누르면 메뉴" aria-label="블록 메뉴"></button>'
               if block else "")
-    return (f'<div class="cap{" memo" if memo else ""}" id="c{esc(c["id"])}"{attrs}>{handle}{media}'
-            f'<div class="tx"><div class="cm">{comment}</div>{orig}<div class="tg">{"".join(tags)}</div>'
-            f'<div class="when">{"리뷰" if rv else "메모" if memo else "캡처"} {esc(_when(c["id"]))}<button class="lnk live-only edit-cap" data-game="{esc(game)}" '
-            f'data-id="{esc(c["id"])}" hidden>편집</button></div></div></div>')
+    return (f'<div class="{cls}" id="c{esc(c["id"])}"{attrs}>{handle}{media}'
+            f'<div class="tx"><div class="cm">{comment}</div>{foot}</div></div>')
 
 
 def backlinks_html(ctx: Ctx, name: str) -> str:

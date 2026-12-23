@@ -107,7 +107,7 @@ background:var(--soft);font-size:14px}
 .cap .im .p{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.7);color:#fff;border-radius:4px;padding:0 6px;font-size:12px;pointer-events:none}
 .cap .tx{min-width:0;flex:1}
 .cap .cm{font-size:15px;white-space:pre-wrap;word-break:keep-all}
-.cap .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:12.5px}
+.cap .tg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:12.5px}
 .cap .tg a,.cap .tg span{border:1px solid var(--line);border-radius:10px;padding:0 8px}
 .cap .tg .sec{border:0;color:#fff;font-weight:700}
 .cap .when{font-size:12px;color:var(--dim);margin-top:4px;display:flex;gap:8px;align-items:center}
@@ -173,15 +173,12 @@ background:rgba(0,0,0,.68);color:#fff;border-radius:4px;padding:1px 7px;font-siz
 .cap .im .ia button{border:0;border-radius:5px;background:rgba(0,0,0,.72);color:#fff;font:inherit;font-size:12px;padding:3px 8px;cursor:pointer}
 .cap .im .ia button:hover{background:var(--brand)}
 @media(hover:none){.cap .im .ia{opacity:1}}
-.cap .im.add{display:flex}.cap .im.add[hidden]{display:none}
-.cap .im.add button{width:100%;aspect-ratio:16/9;border:1.5px dashed var(--line);border-radius:4px;background:var(--soft);
-color:var(--dim);font:inherit;font-size:13.5px;cursor:pointer}
-.cap .im.add button:hover{border-color:var(--brand);color:var(--brand)}
-details.orig{font-size:12.5px;margin-top:4px}
-details.orig summary{cursor:pointer;color:var(--link);width:max-content;list-style:none}
-details.orig summary::-webkit-details-marker{display:none}
-details.orig summary::before{content:"❝ "}
-details.orig blockquote{margin:4px 0 0;padding:6px 10px;border-left:3px solid var(--line);background:var(--soft);color:var(--dim);white-space:pre-wrap;font-size:13.5px}
+/* 그림 없는 블록: 옅은 바탕에 글을 넓게, 태그는 아래 한 줄로 */
+.cap.txt{background:var(--soft);border:1px solid transparent;padding-top:11px;padding-bottom:10px}
+.cap.txt .tx{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px}
+.cap.txt .cm{flex:0 0 100%;font-size:16px;line-height:1.6}
+.cap.txt .tg,.cap.txt .when{margin-top:0}
+.cap.txt .tg a,.cap.txt .tg span{background:var(--paper)}
 #mdim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:60;display:none}#mdim.open{display:block}
 #modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:61;width:min(680px,calc(100vw - 24px));max-height:calc(100vh - 40px);
 background:var(--paper);border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.35);display:none;flex-direction:column}
